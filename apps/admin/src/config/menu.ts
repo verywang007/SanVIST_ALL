@@ -17,6 +17,7 @@ const leaf = (name: string, path?: string): MenuNode => ({ name, path });
 const leaves = (...names: string[]): MenuNode[] => names.map((n) => leaf(n));
 
 export const MENU: MenuNode[] = [
+  { name: '共享业务中心', path: '/unified' },
   {
     name: '活动管理模块',
     children: [{ name: '人群管理', children: leaves('人群圈选') }, leaf('活动列表')],

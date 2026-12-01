@@ -22,6 +22,7 @@ export interface MenuNode {
 }
 
 export const MENU: MenuNode[] = [
+  { key: 'unified', label: '共享业务中心', path: '/unified' },
   {
     key: 'workbench',
     label: '工作台',

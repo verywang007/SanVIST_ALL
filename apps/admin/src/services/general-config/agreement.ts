@@ -1,3 +1,4 @@
+import { persistentMap, persistentRows } from '@/unified/shared';
 import { CURRENT_USER as CURRENT_PROFILE } from '@/config/app';
 import dayjs from 'dayjs';
 import { delay, exact, fuzzy, inRange, paginate } from '@/mock/utils';
@@ -162,10 +163,11 @@ function defaultContent(): AgreementContent {
 const clone = <T>(v: T): T => JSON.parse(JSON.stringify(v)) as T;
 
 // ---- 内存数据 ----
-const rows: AgreementRelease[] = clone(agreementSeed);
-const contents = new Map<string, AgreementContent>(rows.map((r) => [r.id, defaultContent()]));
-const logs = new Map<string, AgreementLog[]>(Object.entries(clone(agreementLogSeed)));
-let seq = 100;
+const rowsCollection = persistentRows('admin.general-config.agreement.rows', clone(agreementSeed));
+const rows: AgreementRelease[] = rowsCollection.rows;
+const contents = persistentMap('admin.agreement.contents', new Map<string, AgreementContent>(rows.map((r) => [r.id, defaultContent()])));
+const logs = persistentMap('admin.agreement.logs', new Map<string, AgreementLog[]>(Object.entries(clone(agreementLogSeed))));
+let seq = Date.now();
 
 const find = (id: string) => {
   const row = rows.find((r) => r.id === id);

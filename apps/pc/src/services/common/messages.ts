@@ -1,3 +1,4 @@
+import { sharedRead, sharedWrite, sharedAction, sharedContext } from '@/unified/shared';
 import dayjs from 'dayjs';
 import { MESSAGES } from '@/mock/common/messages';
 import { delay } from '@/mock/utils';
@@ -56,7 +57,14 @@ export function formatMessageTime(time: string) {
 /** 全部消息，按接收时间倒序 */
 export async function listMessages(): Promise<Message[]> {
   await delay(0);
-  return MESSAGES.map((m) => (m.comment ? { ...m, title: commentTitle(m.comment) } : m)).sort(
+  const reads=sharedRead<string[]>('pc.messageReads.'+(sharedContext().user||'demo-user'),[]);
+  const live: Message[]=sharedRead<{id:string;title:string;created:string;readBy:string[]}[]>('ms_shared_messages',[]).map(m=>({id:m.id,type:'system' as const,title:m.title,content:m.title,time:m.created,read:m.readBy.includes(sharedContext().user||'demo-user')}));
+  return [...live,...MESSAGES.map(m=>({...m,read:m.read||reads.includes(m.id)}))].map((m) => (m.comment ? { ...m, title: commentTitle(m.comment) } : m)).sort(
     (a, b) => b.time.localeCompare(a.time),
   );
+}
+
+export function markMessagesRead(ids:string[]) {
+ const live=sharedRead<{id:string}[]>('ms_shared_messages',[]);for(const id of ids)if(live.some(x=>x.id===id))sharedAction('message.read',{id});
+ const key='pc.messageReads.'+(sharedContext().user||'demo-user');sharedWrite(key,[...new Set([...sharedRead<string[]>(key,[]),...ids])]);
 }

@@ -1,3 +1,4 @@
+import { sharedRead } from '@/unified/shared';
 import dayjs from 'dayjs';
 import {
   DEFAULT_USER_DATA,
@@ -138,9 +139,9 @@ export function initUserStore(): void {
 /* ---------------- 值集（原型代码常量） ---------------- */
 
 export const getOrganizations = () => ORGANIZATIONS;
-export const getRoles = () => ROLES;
+export const getRoles = () => sharedRead<{name:string}[]>('ms_role_management_demo',[]).map(x=>x.name).concat(ROLES.filter(name=>!sharedRead<{name:string}[]>('ms_role_management_demo',[]).some(x=>x.name===name)));
 export const getResponsibilities = () => RESPONSIBILITIES;
-export const getDevices = () => DEVICES;
+export const getDevices = (): Device[] => sharedRead<{id:string;type:string;organization:string}[]>('ms_devices',[]).map(x=>({id:x.id,name:x.id,type:x.type,org:x.organization}));
 
 /** 设备范围由角色推导：含管理员 → 全部设备；否则含机手 → 个人设备；否则 → 组织+项目 */
 export function deriveScope(roles: string[]): DeviceScope {

@@ -1,3 +1,4 @@
+import { persistentRows } from '@/unified/shared';
 import type { Dayjs } from 'dayjs';
 import { delay, paginate } from '@/mock/utils';
 import { customerStatExtra, customerStatSeed } from '@/mock/customer/customerAnalysis';
@@ -23,10 +24,11 @@ export interface CustomerStatQuery {
 }
 
 // 原型共 221 行：样本 10 行 + 其余国家补齐
-const rows: CustomerStat[] = [
+const rowsCollection = persistentRows('admin.customer.customerAnalysis.rows', [
   ...customerStatSeed,
   ...customerStatExtra.map((r, i) => ({ ...r, id: String(customerStatSeed.length + i + 1) })),
-];
+]);
+const rows: CustomerStat[] = rowsCollection.rows;
 
 /** 国家 LOV 的候选项：把合并行拆开 */
 export const COUNTRY_LIST: string[] = Array.from(

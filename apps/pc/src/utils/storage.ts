@@ -1,3 +1,4 @@
+import { sharedRead, sharedWrite } from '@/unified/shared';
 /**
  * 本地存储：所有 localStorage 键名集中在这里，页面和组件不要直接读写 localStorage。
  * 键名沿用旧版 HTML 原型，已有的本地偏好和演示数据升级后继续生效。
@@ -40,40 +41,17 @@ export const STORAGE_KEYS = {
 
 export type StorageKey = (typeof STORAGE_KEYS)[keyof typeof STORAGE_KEYS];
 
+const LOCAL_KEYS = new Set<string>(['mysany.avatarUse.v1','mysany.avatarDisplay.v1','mysany.directoryLayout.v1','mysany.notificationPermission.v1','ms_cookie_consent','mysany_lang','ms_collapsed','ms_open','ms_route','mysany.policy.agreedVersion']);
 export function readText(key: StorageKey): string | null {
-  try {
-    return localStorage.getItem(key);
-  } catch {
-    return null;
-  }
+ if (LOCAL_KEYS.has(key)) return localStorage.getItem(key);
+ const value = sharedRead<unknown>(key, null);
+ return value == null ? null : typeof value === 'string' ? value : JSON.stringify(value);
 }
-
 export function writeText(key: StorageKey, value: string): void {
-  try {
-    localStorage.setItem(key, value);
-  } catch {
-    /* 忽略 */
-  }
+ if (LOCAL_KEYS.has(key)) { localStorage.setItem(key,value);return; }
+ let data: unknown = value;try { data=JSON.parse(value); } catch { /* text data */ }
+ sharedWrite(key,data);
 }
-
-export function readJSON<T>(key: StorageKey, fallback: T): T {
-  const raw = readText(key);
-  if (!raw) return fallback;
-  try {
-    return JSON.parse(raw) as T;
-  } catch {
-    return fallback;
-  }
-}
-
-export function writeJSON(key: StorageKey, value: unknown): void {
-  writeText(key, JSON.stringify(value));
-}
-
-export function removeItem(key: StorageKey): void {
-  try {
-    localStorage.removeItem(key);
-  } catch {
-    /* 忽略 */
-  }
-}
+export function writeJSON(key: StorageKey, value: unknown): void { if (LOCAL_KEYS.has(key))localStorage.setItem(key,JSON.stringify(value));else sharedWrite(key,value); }
+export function removeItem(key: StorageKey): void {if (LOCAL_KEYS.has(key))localStorage.removeItem(key);else sharedWrite(key,null);}
+export function readJSON<T>(key: StorageKey, fallback: T): T { const raw=readText(key);if(!raw)return structuredClone(fallback);try{return JSON.parse(raw) as T;}catch{return structuredClone(fallback);} }

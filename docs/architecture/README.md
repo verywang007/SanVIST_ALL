@@ -1,6 +1,13 @@
-# 架构与边界
+# 架构
 
-采用单仓库独立应用结构，保留三端锁文件及原框架版本。控制台/Mock API 在 127.0.0.1:5180，三个 Vite 服务分别在 5181–5183，iframe 按 origin 隔离 CSS、路由与 localStorage。
-公共联调服务采用 Node.js 内置 SQLite 和 SSE。写操作通过公共权限与状态机，SQLite 保存申请与审计日志，SSE 断线重连后发送最新全量状态。
-演示角色为客户端选择的模拟身份，不作为生产认证机制。服务仅绑定回环地址，拒绝外部 origin。严禁将此服务直接部署公网或连接生产数据。
-后续接入需逐个核对原页面字段、状态与 PRD，建立模型适配再替换 service/mock，不覆盖原设计。
+- apps/app、pc、admin：保留各自锁文件、UI、CSS 与 HashRouter；5181/5182/5183 三个 origin 隔离。
+- apps/portal：5180 控制台；同屏、场景管理、版本比较；新增业务中心由独立 iframe 承载，不替换原页面。
+- packages/business/core.mjs：数据库事务、业务规则、租户/设备范围、场景时钟与快照。
+- packages/models：公共类型；packages/api：异步客户端；packages/store：SSE 订阅；packages/scenarios：预设场景。
+- services/mock-server：HTTP、SSE、旧模型适配、CORS 与固定静态资源路由。
+- 各端 src/main.tsx：先初始化业务上下文，再动态加载 src/render.tsx，保证同步旧 service 读到正确场景。
+- 各端 src/unified/shared.ts：兼容原同步签名、缓存与 revision、同步本地写入、深集合代理。同步 XHR 只用于旧原型兼容，数据量大时会短暂阻塞界面；后续新模块优先使用异步 API。
+
+控制台切换保留已创建 iframe 的路由。远端变更触发原页面刷新，用户正在输入时延后。跨端同步不是原项目目录间的文件同步。
+
+不接生产环境。SQLite 运行库与 JSON 快照不提交 Git。旧仓库与原历史留存，单仓库采用可追溯的迁移基线和后续提交。

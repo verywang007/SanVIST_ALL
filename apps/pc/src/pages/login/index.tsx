@@ -1,3 +1,4 @@
+import { sharedRead } from '@/unified/shared';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { App, Button, Checkbox, Dropdown, Input, Modal } from 'antd';
@@ -105,6 +106,8 @@ export default function Login({
   const submit = (e?: FormEvent) => {
     e?.preventDefault();
     if (!canSubmit) return;
+    if(sharedRead<{status:string}>('pc.profile',{status:'UNLOCK'}).status==='LOCK'){message.error('账号已锁定');return;}
+    if(sharedRead<{status:string}|null>('mysany.cancelPrototype.v1',null)?.status==='CANCELLED'){message.error('账号已注销，无法登录');return;}
     if (!agreePrivacy || !agreeService) {
       message.warning(t.needAgree);
       return;

@@ -1,3 +1,4 @@
+import { persistentRows } from '@/unified/shared';
 import { profileAt } from '@/mock/privacy-workflows/profiles';
 import dayjs from 'dayjs';
 import { delay, expand, fuzzy, paginate } from '@/mock/utils';
@@ -39,14 +40,15 @@ export interface OrganizationForm {
 const FMT = 'YYYY-MM-DD HH:mm:ss';
 
 // 原型共 19407 条：样本 20 条，其余复制补齐；副本时间顺延到更早，保持按创建时间倒序
-const rows: Organization[] = expand(organizationSeed, 19407, (r, n, i) => ({
+const rowsCollection = persistentRows('admin.customer.organization.rows', expand(organizationSeed, 19407, (r, n, i) => ({
   ...r,
   id: String(i + 1),
   crmCustomerNo: String(Number(r.crmCustomerNo) - n * 37).padStart(10, '0'),
   creationDate: dayjs(r.creationDate)
     .subtract(n * 3, 'day')
     .format(FMT),
-}));
+})));
+const rows: Organization[] = rowsCollection.rows;
 
 export const fetchOrganizationList: ListFetcher<Organization, OrganizationQuery> = async (q) => {
   await delay();

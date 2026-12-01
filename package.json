@@ -8,6 +8,14 @@
     "typecheck": "node scripts/check.mjs typecheck",
     "lint": "node scripts/check.mjs lint",
     "test": "node --test tests/cross-platform/*.test.mjs",
-    "start": "node services/mock-server/server.mjs"
+    "start": "node scripts/dev.mjs",
+    "server": "node services/mock-server/server.mjs",
+    "setup": "node scripts/install.mjs",
+    "dev:app": "node scripts/dev.mjs app",
+    "dev:pc": "node scripts/dev.mjs pc",
+    "dev:admin": "node scripts/dev.mjs admin"
+  },
+  "engines": {
+    "node": ">=24"
   }
 }

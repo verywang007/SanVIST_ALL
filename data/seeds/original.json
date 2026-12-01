@@ -1,0 +1,912 @@
+{
+  "initialDevices": [
+    {
+      "id": "12SY0216K3018",
+      "type": "挖掘机",
+      "online": false,
+      "running": "离线",
+      "updated": "2026-11-16 17:21:36",
+      "asset": "",
+      "alias": "",
+      "ownership": "自有",
+      "organization": "5656",
+      "project": "",
+      "brand": "Sany",
+      "contact": "",
+      "phone": "",
+      "supplier": "",
+      "dailyHours": 0,
+      "hours": 32824.84,
+      "stops": [],
+      "maintenance": [
+        {
+          "id": "maintenance-0",
+          "date": "2026-10-27",
+          "person": "",
+          "hours": 31500,
+          "project": "",
+          "fee": 0
+        },
+        {
+          "id": "maintenance-1",
+          "date": "2026-10-27",
+          "person": "",
+          "hours": 31500,
+          "project": "",
+          "fee": 0
+        },
+        {
+          "id": "maintenance-2",
+          "date": "2026-10-27",
+          "person": "",
+          "hours": 31600,
+          "project": "",
+          "fee": 0
+        },
+        {
+          "id": "maintenance-3",
+          "date": "2026-10-27",
+          "person": "",
+          "hours": 31605,
+          "project": "",
+          "fee": 0
+        },
+        {
+          "id": "maintenance-4",
+          "date": "2026-10-27",
+          "person": "",
+          "hours": 31606,
+          "project": "",
+          "fee": 0
+        },
+        {
+          "id": "maintenance-5",
+          "date": "2026-10-27",
+          "person": "",
+          "hours": 31606,
+          "project": "",
+          "fee": 0
+        },
+        {
+          "id": "maintenance-6",
+          "date": "2026-06-12",
+          "person": "mike",
+          "hours": 31490.248,
+          "project": "",
+          "fee": 0
+        }
+      ]
+    },
+    {
+      "id": "EV4600CD0095",
+      "type": "纯电动牵引车",
+      "online": true,
+      "running": "行驶",
+      "updated": "2026-11-16 17:21:36",
+      "asset": "",
+      "alias": "",
+      "ownership": "",
+      "organization": "5656",
+      "project": "",
+      "brand": "Sany",
+      "contact": "",
+      "phone": "",
+      "supplier": "",
+      "dailyHours": 0,
+      "hours": 0,
+      "stops": [],
+      "maintenance": []
+    },
+    {
+      "id": "HSZX4541015706",
+      "type": "电动自卸车",
+      "online": false,
+      "running": "离线",
+      "updated": "2026-11-16 17:21:36",
+      "asset": "",
+      "alias": "",
+      "ownership": "",
+      "organization": "5656",
+      "project": "",
+      "brand": "Sany",
+      "contact": "",
+      "phone": "",
+      "supplier": "",
+      "dailyHours": 0,
+      "hours": 0,
+      "stops": [],
+      "maintenance": []
+    },
+    {
+      "id": "LFXAH69W4S3080783",
+      "type": "半挂牵引车",
+      "online": false,
+      "running": "离线",
+      "updated": "2026-11-16 17:21:36",
+      "asset": "",
+      "alias": "",
+      "ownership": "",
+      "organization": "5656",
+      "project": "",
+      "brand": "Sany",
+      "contact": "",
+      "phone": "",
+      "supplier": "",
+      "dailyHours": 0,
+      "hours": 0,
+      "stops": [],
+      "maintenance": []
+    },
+    {
+      "id": "PY5723CA0673",
+      "type": "平地机",
+      "online": false,
+      "running": "离线",
+      "updated": "2024-08-23 16:31:18",
+      "asset": "",
+      "alias": "",
+      "ownership": "",
+      "organization": "5656",
+      "project": "",
+      "brand": "Sany",
+      "contact": "",
+      "phone": "",
+      "supplier": "",
+      "dailyHours": 0,
+      "hours": 0,
+      "stops": [],
+      "maintenance": []
+    },
+    {
+      "id": "SY0058CA96828",
+      "type": "挖掘机",
+      "online": true,
+      "running": "工作",
+      "updated": "2026-11-16 17:21:36",
+      "asset": "",
+      "alias": "",
+      "ownership": "",
+      "organization": "5656",
+      "project": "",
+      "brand": "Sany",
+      "contact": "",
+      "phone": "",
+      "supplier": "",
+      "dailyHours": 0,
+      "hours": 0,
+      "stops": [],
+      "maintenance": []
+    }
+  ],
+  "initialEvents": [
+    {
+      "id": "0",
+      "category": "device",
+      "title": "SOC过低",
+      "summary": "电量低于15%，请及时充电。",
+      "device": "HSZX4541015706",
+      "deviceType": "电动自卸车",
+      "time": "2026-10-01 17:45:53",
+      "fresh": false,
+      "status": "待处理",
+      "operator": "-",
+      "handledAt": "-",
+      "records": []
+    },
+    {
+      "id": "1",
+      "category": "device",
+      "title": "蓄电池电压低",
+      "summary": "蓄电池电压低于24V，请关注。",
+      "device": "HSZX4541015706",
+      "deviceType": "电动自卸车",
+      "time": "2026-09-18 08:22:57",
+      "fresh": false,
+      "status": "待处理",
+      "operator": "-",
+      "handledAt": "-",
+      "records": []
+    },
+    {
+      "id": "2",
+      "category": "device",
+      "title": "蓄电池电压低",
+      "summary": "蓄电池电压低于24V，请关注。",
+      "device": "HSZX4541015706",
+      "deviceType": "电动自卸车",
+      "time": "2026-09-07 16:59:37",
+      "fresh": true,
+      "status": "待处理",
+      "operator": "-",
+      "handledAt": "-",
+      "records": []
+    },
+    {
+      "id": "3",
+      "category": "device",
+      "title": "蓄电池电压低",
+      "summary": "蓄电池电压低于24V，请关注。",
+      "device": "HSZX4541015706",
+      "deviceType": "电动自卸车",
+      "time": "2026-09-05 11:14:07",
+      "fresh": true,
+      "status": "待处理",
+      "operator": "-",
+      "handledAt": "-",
+      "records": []
+    },
+    {
+      "id": "4",
+      "category": "device",
+      "title": "蓄电池电压低",
+      "summary": "蓄电池电压低于24V，请关注。",
+      "device": "HSZX4541015706",
+      "deviceType": "电动自卸车",
+      "time": "2026-09-02 06:53:37",
+      "fresh": true,
+      "status": "待处理",
+      "operator": "-",
+      "handledAt": "-",
+      "records": []
+    },
+    {
+      "id": "5",
+      "category": "device",
+      "title": "蓄电池电压低",
+      "summary": "蓄电池电压低于24V，请关注。",
+      "device": "HSZX4541015706",
+      "deviceType": "电动自卸车",
+      "time": "2026-08-16 06:28:11",
+      "fresh": true,
+      "status": "待处理",
+      "operator": "-",
+      "handledAt": "-",
+      "records": []
+    }
+  ],
+  "DEFAULT_USER_DATA": {
+    "users": [
+      {
+        "id": "u9",
+        "name": "xhh",
+        "prefix": "",
+        "phone": "",
+        "email": "xhh@qq.com",
+        "username": "xhh",
+        "orgs": [
+          "2603181012测试客户"
+        ],
+        "roles": [
+          "管理员"
+        ],
+        "deviceScope": "0",
+        "responsibility": "",
+        "created": "2026-05-14 09:15:18",
+        "assignedDevices": [
+          "d2",
+          "d3"
+        ],
+        "personalDevices": [],
+        "forcePassword": false
+      },
+      {
+        "id": "u8",
+        "name": "测试邮箱用户abc1",
+        "prefix": "",
+        "phone": "",
+        "email": "847189223@qq.com",
+        "username": "测试邮箱用户abc1",
+        "orgs": [
+          "2603181012测试客户"
+        ],
+        "roles": [
+          "管理员"
+        ],
+        "deviceScope": "0",
+        "responsibility": "Equipment Manager",
+        "created": "2026-05-09 19:51:51",
+        "assignedDevices": [
+          "d1",
+          "d2"
+        ],
+        "personalDevices": [],
+        "forcePassword": false
+      },
+      {
+        "id": "u7",
+        "name": "测试手机用户abc1",
+        "prefix": "+86",
+        "phone": "17673451222",
+        "email": "847189111@qq.com",
+        "username": "测试手机用户abc1",
+        "orgs": [
+          "2603181012测试客户"
+        ],
+        "roles": [
+          "管理员"
+        ],
+        "deviceScope": "0",
+        "responsibility": "Equipment Manager",
+        "created": "2026-05-09 19:51:50",
+        "assignedDevices": [
+          "d3"
+        ],
+        "personalDevices": [],
+        "forcePassword": false
+      },
+      {
+        "id": "u6",
+        "name": "测试手动新增邮箱用户45665",
+        "prefix": "",
+        "phone": "",
+        "email": "84715555@qq.com",
+        "username": "测试手动新增邮箱用户45665",
+        "orgs": [
+          "2603181012测试客户"
+        ],
+        "roles": [
+          "车队长"
+        ],
+        "deviceScope": "1",
+        "responsibility": "",
+        "created": "2026-05-09 19:21:28",
+        "assignedDevices": [
+          "d4"
+        ],
+        "personalDevices": [],
+        "forcePassword": false
+      },
+      {
+        "id": "u5",
+        "name": "测试aaa",
+        "prefix": "+86",
+        "phone": "176734561122",
+        "email": "",
+        "username": "测试aaa",
+        "orgs": [
+          "2603181012测试客户"
+        ],
+        "roles": [
+          "车队长"
+        ],
+        "deviceScope": "1",
+        "responsibility": "",
+        "created": "2026-05-09 16:40:48",
+        "assignedDevices": [
+          "d5"
+        ],
+        "personalDevices": [],
+        "forcePassword": false
+      },
+      {
+        "id": "u4",
+        "name": "测试用户导入1昵称",
+        "prefix": "+49",
+        "phone": "17610001111",
+        "email": "",
+        "username": "测试用户导入1昵称",
+        "orgs": [
+          "2603181012测试客户",
+          "aa"
+        ],
+        "roles": [
+          "维修工"
+        ],
+        "deviceScope": "1",
+        "responsibility": "Service Technician",
+        "created": "2026-05-08 17:43:35",
+        "assignedDevices": [
+          "d6"
+        ],
+        "personalDevices": [],
+        "forcePassword": false
+      },
+      {
+        "id": "u2",
+        "name": "杨大明",
+        "prefix": "+86",
+        "phone": "15673290484",
+        "email": "",
+        "username": "杨大明",
+        "orgs": [
+          "测试组织1"
+        ],
+        "roles": [
+          "管理员"
+        ],
+        "deviceScope": "0",
+        "responsibility": "Equipment Owner",
+        "created": "2026-04-28 17:15:00",
+        "assignedDevices": [
+          "d1",
+          "d6"
+        ],
+        "personalDevices": [],
+        "forcePassword": false
+      },
+      {
+        "id": "u3",
+        "name": "大绿",
+        "prefix": "+62",
+        "phone": "1777777",
+        "email": "",
+        "username": "大绿",
+        "orgs": [
+          "2603181012测试客户"
+        ],
+        "roles": [
+          "维修工"
+        ],
+        "deviceScope": "1",
+        "responsibility": "",
+        "created": "2026-04-16 17:58:23",
+        "assignedDevices": [
+          "d2"
+        ],
+        "personalDevices": [],
+        "forcePassword": false
+      },
+      {
+        "id": "u1",
+        "name": "大红",
+        "prefix": "+66",
+        "phone": "1666666",
+        "email": "",
+        "username": "大红",
+        "orgs": [
+          "测试组织1"
+        ],
+        "roles": [
+          "维修工"
+        ],
+        "deviceScope": "1",
+        "responsibility": "",
+        "created": "2026-04-16 17:54:56",
+        "assignedDevices": [
+          "d1"
+        ],
+        "personalDevices": [],
+        "forcePassword": false
+      },
+      {
+        "id": "u10",
+        "name": "大紫",
+        "prefix": "+65",
+        "phone": "1565656",
+        "email": "",
+        "username": "大紫",
+        "orgs": [
+          "测试组织2"
+        ],
+        "roles": [
+          "机手"
+        ],
+        "deviceScope": "2",
+        "responsibility": "",
+        "created": "2026-04-16 17:51:31",
+        "assignedDevices": [
+          "d4",
+          "d8"
+        ],
+        "personalDevices": [
+          "d4"
+        ],
+        "forcePassword": false
+      },
+      {
+        "id": "u0",
+        "name": "5656",
+        "prefix": "+86",
+        "phone": "19955665566",
+        "email": "iii@qq.com",
+        "username": "5656",
+        "orgs": [
+          "2603181012测试客户"
+        ],
+        "roles": [
+          "管理员"
+        ],
+        "deviceScope": "0",
+        "responsibility": "设备管理员",
+        "created": "2026-04-16 17:23:24",
+        "assignedDevices": [
+          "d1",
+          "d2",
+          "d3"
+        ],
+        "personalDevices": [],
+        "forcePassword": false
+      },
+      {
+        "id": "u12",
+        "name": "测试设备用户",
+        "prefix": "+86",
+        "phone": "13800138000",
+        "email": "device@test.com",
+        "username": "测试设备用户",
+        "orgs": [
+          "2603181012测试客户"
+        ],
+        "roles": [
+          "机手"
+        ],
+        "deviceScope": "2",
+        "responsibility": "Equipment Manager",
+        "created": "2026-04-16 16:30:00",
+        "assignedDevices": [
+          "d7"
+        ],
+        "personalDevices": [
+          "d7"
+        ],
+        "forcePassword": false
+      }
+    ],
+    "invites": []
+  },
+  "DEFAULT_ROLES": [
+    {
+      "id": "r1",
+      "name": "车队长",
+      "type": "system",
+      "description": "车队管理人",
+      "scope": "1",
+      "assignedUserIds": [
+        "u5",
+        "u6"
+      ],
+      "created": "2026-04-16 09:32:48",
+      "permissions": [
+        "machine",
+        "machine.bind",
+        "machine.import",
+        "machine.export",
+        "machine.sync",
+        "machine.unbind",
+        "machine.detail",
+        "machine.detail.edit",
+        "machine.detail.stop",
+        "machine.detail.archive",
+        "machine.detail.realtime",
+        "machine.detail.track",
+        "machine.detail.track.export",
+        "machine.detail.report",
+        "machine.detail.warning",
+        "machine.detail.warning.handle",
+        "machine.detail.warning.export",
+        "report",
+        "report.view",
+        "report.export",
+        "project",
+        "project.view",
+        "project.add",
+        "project.edit",
+        "project.delete",
+        "project.export",
+        "monitor",
+        "monitor.map",
+        "monitor.warn"
+      ],
+      "defaultPermissions": [
+        "machine",
+        "machine.bind",
+        "machine.import",
+        "machine.export",
+        "machine.sync",
+        "machine.unbind",
+        "machine.detail",
+        "machine.detail.edit",
+        "machine.detail.stop",
+        "machine.detail.archive",
+        "machine.detail.realtime",
+        "machine.detail.track",
+        "machine.detail.track.export",
+        "machine.detail.report",
+        "machine.detail.warning",
+        "machine.detail.warning.handle",
+        "machine.detail.warning.export",
+        "report",
+        "report.view",
+        "report.export",
+        "project",
+        "project.view",
+        "project.add",
+        "project.edit",
+        "project.delete",
+        "project.export",
+        "monitor",
+        "monitor.map",
+        "monitor.warn"
+      ]
+    },
+    {
+      "id": "r2",
+      "name": "机手",
+      "type": "system",
+      "description": "设备操作人员，使用分配的设备",
+      "scope": "2",
+      "assignedUserIds": [
+        "u10"
+      ],
+      "created": "2026-04-16 09:32:47",
+      "permissions": [
+        "machine",
+        "machine.bind",
+        "machine.import",
+        "machine.export",
+        "machine.sync",
+        "machine.unbind",
+        "machine.detail",
+        "machine.detail.edit",
+        "machine.detail.stop",
+        "machine.detail.archive",
+        "machine.detail.realtime",
+        "machine.detail.track",
+        "machine.detail.track.export",
+        "machine.detail.report",
+        "machine.detail.warning",
+        "machine.detail.warning.handle",
+        "machine.detail.warning.export"
+      ],
+      "defaultPermissions": [
+        "machine",
+        "machine.bind",
+        "machine.import",
+        "machine.export",
+        "machine.sync",
+        "machine.unbind",
+        "machine.detail",
+        "machine.detail.edit",
+        "machine.detail.stop",
+        "machine.detail.archive",
+        "machine.detail.realtime",
+        "machine.detail.track",
+        "machine.detail.track.export",
+        "machine.detail.report",
+        "machine.detail.warning",
+        "machine.detail.warning.handle",
+        "machine.detail.warning.export"
+      ]
+    },
+    {
+      "id": "r3",
+      "name": "维修工",
+      "type": "system",
+      "description": "设备维修人员，负责设备维护",
+      "scope": "1",
+      "assignedUserIds": [
+        "u1",
+        "u3",
+        "u4"
+      ],
+      "created": "2026-04-16 09:32:46",
+      "permissions": [
+        "machine",
+        "machine.bind",
+        "machine.import",
+        "machine.export",
+        "machine.sync",
+        "machine.unbind",
+        "machine.detail",
+        "machine.detail.edit",
+        "machine.detail.stop",
+        "machine.detail.archive",
+        "machine.detail.realtime",
+        "machine.detail.track",
+        "machine.detail.track.export",
+        "machine.detail.report",
+        "machine.detail.warning",
+        "machine.detail.warning.handle",
+        "machine.detail.warning.export",
+        "maintenance",
+        "maintenance.list",
+        "maintenance.strategy",
+        "maintenance.book",
+        "maintenance.record",
+        "repair",
+        "repair.list",
+        "repair.dispatch",
+        "repair.close"
+      ],
+      "defaultPermissions": [
+        "machine",
+        "machine.bind",
+        "machine.import",
+        "machine.export",
+        "machine.sync",
+        "machine.unbind",
+        "machine.detail",
+        "machine.detail.edit",
+        "machine.detail.stop",
+        "machine.detail.archive",
+        "machine.detail.realtime",
+        "machine.detail.track",
+        "machine.detail.track.export",
+        "machine.detail.report",
+        "machine.detail.warning",
+        "machine.detail.warning.handle",
+        "machine.detail.warning.export",
+        "maintenance",
+        "maintenance.list",
+        "maintenance.strategy",
+        "maintenance.book",
+        "maintenance.record",
+        "repair",
+        "repair.list",
+        "repair.dispatch",
+        "repair.close"
+      ]
+    },
+    {
+      "id": "r4",
+      "name": "管理员",
+      "type": "system",
+      "description": "系统管理员，拥有租户内所有权限",
+      "scope": "0",
+      "assignedUserIds": [
+        "u9",
+        "u8",
+        "u7",
+        "u2",
+        "u0"
+      ],
+      "created": "2026-04-16 09:32:44",
+      "permissions": [
+        "machine",
+        "machine.bind",
+        "machine.import",
+        "machine.export",
+        "machine.sync",
+        "machine.unbind",
+        "machine.detail",
+        "machine.detail.edit",
+        "machine.detail.stop",
+        "machine.detail.archive",
+        "machine.detail.realtime",
+        "machine.detail.track",
+        "machine.detail.track.export",
+        "machine.detail.report",
+        "machine.detail.warning",
+        "machine.detail.warning.handle",
+        "machine.detail.warning.export",
+        "audit",
+        "audit.view",
+        "audit.handle",
+        "audit.task",
+        "screen",
+        "report",
+        "report.view",
+        "report.export",
+        "project",
+        "project.view",
+        "project.add",
+        "project.edit",
+        "project.delete",
+        "project.export",
+        "monitor",
+        "monitor.map",
+        "monitor.warn",
+        "maintenance",
+        "maintenance.list",
+        "maintenance.strategy",
+        "maintenance.book",
+        "maintenance.record",
+        "repair",
+        "repair.list",
+        "repair.dispatch",
+        "repair.close",
+        "cost",
+        "cost.detail",
+        "cost.stats",
+        "audio",
+        "audio.terminal",
+        "audio.realtime",
+        "audio.playback",
+        "enterprise",
+        "enterprise.tenant",
+        "enterprise.org",
+        "enterprise.user",
+        "enterprise.role",
+        "truck",
+        "truck.dashboard",
+        "truck.analysis",
+        "truck.energy",
+        "truck.report"
+      ],
+      "defaultPermissions": [
+        "machine",
+        "machine.bind",
+        "machine.import",
+        "machine.export",
+        "machine.sync",
+        "machine.unbind",
+        "machine.detail",
+        "machine.detail.edit",
+        "machine.detail.stop",
+        "machine.detail.archive",
+        "machine.detail.realtime",
+        "machine.detail.track",
+        "machine.detail.track.export",
+        "machine.detail.report",
+        "machine.detail.warning",
+        "machine.detail.warning.handle",
+        "machine.detail.warning.export",
+        "audit",
+        "audit.view",
+        "audit.handle",
+        "audit.task",
+        "screen",
+        "report",
+        "report.view",
+        "report.export",
+        "project",
+        "project.view",
+        "project.add",
+        "project.edit",
+        "project.delete",
+        "project.export",
+        "monitor",
+        "monitor.map",
+        "monitor.warn",
+        "maintenance",
+        "maintenance.list",
+        "maintenance.strategy",
+        "maintenance.book",
+        "maintenance.record",
+        "repair",
+        "repair.list",
+        "repair.dispatch",
+        "repair.close",
+        "cost",
+        "cost.detail",
+        "cost.stats",
+        "audio",
+        "audio.terminal",
+        "audio.realtime",
+        "audio.playback",
+        "enterprise",
+        "enterprise.tenant",
+        "enterprise.org",
+        "enterprise.user",
+        "enterprise.role",
+        "truck",
+        "truck.dashboard",
+        "truck.analysis",
+        "truck.energy",
+        "truck.report"
+      ]
+    }
+  ],
+  "DEFAULT_TENANT_DEMO": {
+    "tenant": {
+      "tenantType": "企业客户",
+      "contactName": "2603181012测试客户1212",
+      "customerCode": "0214006482",
+      "phoneCountryCode": "385",
+      "contactPhone": "93101803",
+      "companyName": "2603181012测试客户",
+      "contactEmail": "9310180326icsoi@test.com",
+      "registrationNo": "1666",
+      "address": "2603181012测试客户详细地址",
+      "activationTime": "2026-04-16 09:32:49",
+      "orgCount": 4,
+      "userCount": 12,
+      "deviceCount": 233,
+      "ownerId": "u0"
+    },
+    "authentications": [
+      {
+        "id": "auth-1",
+        "customerName": "EDIFICE ENGINEERING ENTERPRISE PVT. LTD",
+        "customerCode": "0214007279",
+        "customerCategory": "公司",
+        "customerClassification": "三一终端客户",
+        "country": "印度",
+        "phone": "-",
+        "email": "-",
+        "address": "-",
+        "creationDate": "2026-07-01 22:59:05"
+      }
+    ]
+  }
+}

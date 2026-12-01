@@ -296,7 +296,7 @@ function Community() {
       <div className="com-tabs" role="tablist">
         {COMMUNITY_TABS.map((t, i) => <button type="button" role="tab" aria-selected={on === i} key={t} className={'com-tab' + (on === i ? ' on' : '')} onClick={() => setOn(i)}>{t}</button>)}
       </div>
-      {on === 2 ? <div className="topic-list">{['故障求助', '经验分享'].map((t, i) => <button className="topic-card" key={t} onClick={() => { setSub(i); setOn(i); }}><span className="topic-icon">⚐</span><span><b>{t}</b><small>◎ {i ? '1769' : '8976'}　♙ {i ? '21' : '27'}</small></span><span>›</span></button>)}<p className="community-end">— 已经到底了，看看其他版块的信息吧 —</p></div> : <>
+      {on === 2 ? <div className="topic-list">{['故障求助', '经验分享'].map((t, i) => <button className="topic-card" key={t} onClick={() => { setSub(i); setOn(i); }}><span className="topic-icon">⚐</span><span><b>{t}</b><small>◎ {i ? '1769' : '8976'} ♙ {i ? '21' : '27'}</small></span><span>›</span></button>)}<p className="community-end">— 已经到底了，看看其他版块的信息吧 —</p></div> : <>
         {on === 4 && <button className="interaction-card" onClick={() => setInteractions(true)}> <span>☏</span><div>社区互动<small>暂无新的互动，查看历史记录</small></div><span>›</span></button>}
         <div className="feed">{posts.map(([name, user, date, views, likes], i) => <article className="post" key={name} onClick={() => setDetail([name,user,date,String(views),String(likes)])}>
           <div className={'p-img ' + (i ? 'b' : 'a')}><span className="views"><EyeSvg />{views}</span></div>
@@ -316,7 +316,6 @@ function Community() {
 }
 
 function TabBar() {
-  const toast = useToast();
   const navigate = useNavigate();
   return (
     <nav className="tabbar">
@@ -326,7 +325,7 @@ function TabBar() {
         </svg>
         首页
       </div>
-      <div className="tab" onClick={() => toast('设备（原型暂未实现）')}>
+      <div className="tab" onClick={() => { location.hash = '/unified'; }}>
         <svg
           viewBox="0 0 24 24"
           fill="none"
@@ -376,7 +375,8 @@ function TabBar() {
   );
 }
 
-export function HomeScreen({ onLegal: _onLegal }: { onLegal?: (kind: 'privacy' | 'service') => void } = {}) {
+export function HomeScreen(_props: { onLegal?: (kind: 'privacy' | 'service') => void } = {}) {
+  void _props;
   return (
     <div className="home-screen">
       <TopBar />

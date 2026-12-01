@@ -1,3 +1,4 @@
+import { persistentRows } from '@/unified/shared';
 import dayjs from 'dayjs';
 import { CURRENT_USER } from '@/config/app';
 import { tenantCancelOptions, tenantCancelSeed } from '@/mock/customer/tenantCancel';
@@ -34,14 +35,15 @@ export interface CancelRecord extends CancelInput {
   operator: string;
   status: string;
 }
-let rows: CancelRecord[] = [...tenantCancelSeed];
+const rowsCollection = persistentRows('admin.customer.tenantCancel.rows', [...tenantCancelSeed]);
+let rows: CancelRecord[] = rowsCollection.rows;
 const challenges = new Map<
   string,
   { expires: number; sent: number; attempts: number; verifiedAt?: string }
 >();
 export async function fetchCancelableTenants() {
   await delay();
-  return tenantCancelOptions.filter((t) => !rows.some((r) => r.tenantId === t.id));
+  return [{id:'SHARED-DEMO',name:'共享演示租户',contact:'演示用户',phone:'13812345678',fullPhone:'13812345678',email:'',username:'演示用户',userId:'demo-user',nickname:'演示用户'},...tenantCancelOptions].filter((t) => !rows.some((r) => r.tenantId === t.id));
 }
 export const fetchTenantCancelList: ListFetcher<CancelRecord> = async (q) => {
   await delay();
@@ -106,7 +108,7 @@ export async function cancelTenant(input: CancelInput, { userMode = false }: { u
       operator: CURRENT_USER.name,
       status: userMode ? '冷静期' : '已注销',
   };
-  if (!userMode) rows = [record, ...rows];
+  if (!userMode) rows = rowsCollection.replace([record, ...rows]);
   challenges.delete(input.tenantId);
   return record;
 }

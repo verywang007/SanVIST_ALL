@@ -1,3 +1,4 @@
+import { sharedRead, sharedWrite, sharedAction, sharedContext } from '@/unified/shared';
 import { readJSON, writeJSON, STORAGE_KEYS } from '@/services/storage';
 import { useCallback, useMemo, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
@@ -66,9 +67,11 @@ export function Mine() {
   const [params] = useSearchParams();
 
   const [tab, setTab] = useState<TabKey>('me');
-  const [accs, setAccs] = useState(ACCOUNTS);
+  const [accs, updateAccounts] = useState(()=>{const profile=sharedRead<{name:string}>('pc.profile',{name:ACCOUNTS[0].name});return ACCOUNTS.map((a,i)=>i===0?{...a,name:profile.name}:a);});
+  const setAccs=(next: typeof ACCOUNTS | ((previous:typeof ACCOUNTS)=>typeof ACCOUNTS))=>{const value=typeof next==='function'?next(accs):next;sharedAction('profile.update',{name:value[0].name});updateAccounts(value);};
   const [accId, setAccId] = useState('a1');
-  const [profile, setProfile] = useState<Profile>(PROFILE_INIT);
+  const [profile, updateProfile] = useState<Profile>(()=>sharedRead('mysany.mineProfile.'+(sharedContext().user||'demo-user'),PROFILE_INIT));
+  const setProfile=(next: Profile | ((previous:Profile)=>Profile))=>{const value=typeof next==='function'?next(profile):next;sharedWrite('mysany.mineProfile.'+(sharedContext().user||'demo-user'),value);updateProfile(value);};
   const [settings, setSettings] = useState<Settings>(() => {
     const cookies = readConsentChoices();
     return { lang: '跟随系统', push: true, ads: cookies.marketing, force: true, avatarUse: readJSON<boolean>(STORAGE_KEYS.avatarUse) ?? false, showAvatar: readJSON<boolean>(STORAGE_KEYS.avatarDisplay) ?? false, cookies };

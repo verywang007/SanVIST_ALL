@@ -1,3 +1,4 @@
+import { persistentRows } from '@/unified/shared';
 import { delay, expand, fuzzy, inRange, paginate } from '@/mock/utils';
 import { tenantApplySeed } from '@/mock/customer/tenantAudit';
 import type { ListFetcher } from '@/types/common';
@@ -28,11 +29,12 @@ export interface TenantApplyQuery {
 }
 
 // 原型共 45 条：样本 20 条，其余复制补齐
-const rows = expand(tenantApplySeed, 45, (r, n, i) => ({
+const rowsCollection = persistentRows('admin.customer.tenantAudit.rows', expand(tenantApplySeed, 45, (r, n, i) => ({
   ...r,
   id: String(i + 1),
   applyNo: `${r.applyNo}-${n}`,
-}));
+})));
+const rows = rowsCollection.rows;
 
 export const fetchTenantApplyList: ListFetcher<TenantApply, TenantApplyQuery> = async (q) => {
   await delay();

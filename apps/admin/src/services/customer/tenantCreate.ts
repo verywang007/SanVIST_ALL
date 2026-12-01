@@ -1,3 +1,4 @@
+import { persistentRows } from '@/unified/shared';
 import dayjs from 'dayjs';
 import { delay, exact, fuzzy, inRange, paginate } from '@/mock/utils';
 import { tenantCreateSeed } from '@/mock/customer/tenantCreate';
@@ -49,7 +50,8 @@ export const TENANT_TYPE_TEXT: Record<TenantType, string> = {
 };
 
 // 原型共 16 条，与样本一致
-let rows: TenantCreateRecord[] = [...tenantCreateSeed];
+const rowsCollection = persistentRows('admin.customer.tenantCreate.rows', [...tenantCreateSeed]);
+let rows: TenantCreateRecord[] = rowsCollection.rows;
 
 export const fetchTenantCreateList: ListFetcher<TenantCreateRecord, TenantCreateQuery> = async (
   q,
@@ -81,6 +83,6 @@ export async function createTenant(form: TenantCreateForm) {
     applicationDescription: form.applicationDescription ?? '',
   };
   // 列表按创建时间倒序
-  rows = [record, ...rows];
+  rows = rowsCollection.replace([record, ...rows]);
   return record;
 }

@@ -1,3 +1,4 @@
+import { persistentRows } from '@/unified/shared';
 import dayjs from 'dayjs';
 import { delay, exact, fuzzy, inRange, paginate } from '@/mock/utils';
 import { accountSeed, countryTree } from '@/mock/customer/account';
@@ -91,7 +92,8 @@ export interface AccountQuery {
   [key: string]: unknown;
 }
 
-const rows: Account[] = accountSeed.map((r) => ({ ...r, crmBindList: [...r.crmBindList] }));
+const rowsCollection = persistentRows('admin.customer.account.rows', accountSeed.map((r) => ({ ...r, crmBindList: [...r.crmBindList] })));
+const rows: Account[] = rowsCollection.rows;
 
 const find = (userId: string) => {
   const row = rows.find((r) => r.userId === userId);

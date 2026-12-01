@@ -1,3 +1,4 @@
+import Unified from '@/pages/Unified';
 import SystemPermissionPage from '@/pages/SystemPermissions';
 import AuditPage from '@/pages/Audit';
 import DeviceWarningsPage from '@/pages/DeviceWarnings';
@@ -34,6 +35,7 @@ export interface AppRoute {
 }
 
 export const ROUTES: AppRoute[] = [
+  {path:PATHS.unified,title:'共享业务中心',group:'设备与审核',entry:'统一控制台 → 共享业务',themeColor:'#ffffff',element:<Unified/>},
   { path: PATHS.wirelessPermission, title: '无线数据授权', group: '授权弹窗', entry: 'APP 首次使用无线数据时的系统授权弹窗', themeColor: '#C9CCD4', element: <SystemPermissionPage key="wireless" kind="wireless" /> },
   { path: PATHS.notificationPermission, title: '发送通知授权', group: '授权弹窗', entry: 'APP 首次申请通知权限', themeColor: '#C9CCD4', element: <SystemPermissionPage key="notifications" kind="notifications" /> },
   { path: PATHS.trackingPermission, title: '其他 App 活动追踪授权', group: '授权弹窗', entry: 'APP 首次申请跨 App 与网站活动追踪权限', themeColor: '#C9CCD4', element: <SystemPermissionPage key="tracking" kind="tracking" /> },

@@ -1,41 +1,479 @@
-import http from 'node:http';
-import { DatabaseSync } from 'node:sqlite';
-import { mkdirSync, readFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
-import { transition } from '../../packages/workflow/index.mjs';
-import { authorize } from '../../packages/permissions/index.mjs';
-const runtime=fileURLToPath(new URL('../../data/runtime/',import.meta.url));mkdirSync(runtime,{recursive:true});
-const db=new DatabaseSync(process.env.SANVIST_DB || runtime+'prototype.sqlite');
-db.exec(`CREATE TABLE IF NOT EXISTS requests(id TEXT PRIMARY KEY, tenant TEXT, device TEXT, status TEXT, created TEXT); CREATE TABLE IF NOT EXISTS logs(id INTEGER PRIMARY KEY, detail TEXT, created TEXT);`);
-const streams=new Set();
-const state=()=>({requests:db.prepare('SELECT * FROM requests ORDER BY created DESC').all(),logs:db.prepare('SELECT * FROM logs ORDER BY id DESC LIMIT 100').all()});
-function changed(detail){db.prepare('INSERT INTO logs(detail,created) VALUES(?,?)').run(detail,new Date().toISOString());for(const s of streams)s.write('data: '+JSON.stringify(state())+'\n\n');}
-function send(res,code,data){res.writeHead(code,{'Content-Type':'application/json; charset=utf-8'});res.end(JSON.stringify(data));}
-const server=http.createServer(async(req,res)=>{
- const url=new URL(req.url,'http://127.0.0.1');
- const origin=req.headers.origin;
- if(origin && !/^http:\/\/(127\.0\.0\.1|localhost):518[0-3]$/.test(origin))return send(res,403,{error:'仅允许本地原型访问'});
- if(origin)res.setHeader('Access-Control-Allow-Origin',origin);
- res.setHeader('Access-Control-Allow-Headers','Content-Type');res.setHeader('Access-Control-Allow-Methods','GET,POST,OPTIONS');
- if(req.method==='OPTIONS'){res.writeHead(204);return res.end();}
- try {
- if(req.method==='GET'&&url.pathname==='/api/state')return send(res,200,state());
- if(req.method==='GET'&&url.pathname==='/api/events'){res.writeHead(200,{'Content-Type':'text/event-stream','Cache-Control':'no-cache','Connection':'keep-alive'});res.write('data: '+JSON.stringify(state())+'\n\n');streams.add(res);const t=setInterval(()=>res.write(': heartbeat\n\n'),15000);req.on('close',()=>{clearInterval(t);streams.delete(res)});return;}
- if(req.method==='POST'&&url.pathname.startsWith('/api/')){
- let raw='';for await(const chunk of req){raw+=chunk;if(raw.length>65536)throw Object.assign(new Error('请求过大'),{status:413});}const body=JSON.parse(raw||'{}');
- if(url.pathname==='/api/reset'){db.exec('BEGIN; DELETE FROM requests; DELETE FROM logs; COMMIT;');changed('重置联调沙盒');return send(res,200,state());}
- if(url.pathname==='/api/requests'){
- authorize(body.role,'submit');if(!['personal','enterprise','multi'].includes(body.tenant)||typeof body.device!=='string'||!body.device.trim()||body.device.length>100)throw Object.assign(new Error('请选择租户并填写设备编号'),{status:400});
- if(db.prepare("SELECT id FROM requests WHERE tenant=? AND device=? AND status IN ('pending','approved')").get(body.tenant,body.device.trim()))throw Object.assign(new Error('该设备已有待审或通过的申请'),{status:409});
- const id=crypto.randomUUID();db.prepare('INSERT INTO requests VALUES(?,?,?,?,?)').run(id,body.tenant,body.device.trim(),'pending',new Date().toISOString());changed('提交设备绑定申请 '+body.device);return send(res,201,state());}
- const match=url.pathname.match(/^\/api\/requests\/([^/]+)\/(approve|reject|withdraw)$/);
- if(match){authorize(body.role,match[2]);const row=db.prepare('SELECT * FROM requests WHERE id=?').get(match[1]);if(!row)throw Object.assign(new Error('申请不存在'),{status:404});if(row.tenant!==body.tenant)throw Object.assign(new Error('不可操作其他租户申请'),{status:403});const next=transition(row.status,match[2]);db.prepare('UPDATE requests SET status=? WHERE id=?').run(next,row.id);changed(row.device+' '+next);return send(res,200,state());}
- return send(res,404,{error:'接口不存在'});
- }
- if(req.method==='GET'&&['/','/portal.js','/portal.css'].includes(url.pathname)){
- const path=url.pathname==='/'?'index.html':url.pathname.slice(1);res.writeHead(200,{'Content-Type':path.endsWith('.js')?'text/javascript':path.endsWith('.css')?'text/css':'text/html; charset=utf-8'});return res.end(readFileSync(new URL('../../apps/portal/'+path,import.meta.url)));}
- send(res,404,{error:'资源不存在'});
- }catch(e){send(res,e.status||400,{error:e.message});}
+import { scenarios, applyScenario } from "../../packages/scenarios/index.mjs";
+import http from "node:http";
+import { mkdirSync, readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { execFileSync } from "node:child_process";
+import { Business, fail } from "../../packages/business/core.mjs";
+const root = new URL("../../", import.meta.url);
+const runtime = fileURLToPath(new URL("data/runtime/", root));
+mkdirSync(runtime, { recursive: true });
+const business = new Business(
+  process.env.SANVIST_DB || runtime + "prototype.sqlite",
+);
+const streams = new Set();
+let serial = 0;
+function broadcast(source = "system") {
+  serial++;
+  const context = business.meta("context");
+  for (const s of streams)
+    s.write(
+      "data: " +
+        JSON.stringify({
+          serial,
+          source,
+          context,
+          epoch: business.meta("epoch"),
+        }) +
+        "\n\n",
+    );
+}
+function json(res, code, data) {
+  res.writeHead(code, {
+    "Content-Type": "application/json; charset=utf-8",
+    "Cache-Control": "no-store",
+  });
+  res.end(JSON.stringify(data ?? null));
+}
+const canonical = {
+  ms_shared_messages: "messages",
+  ms_devices: "devices",
+  ms_audit_events: "auditEvents",
+  ms_role_management_demo: "roles",
+  mysany_cancel: "cancellation",
+};
+function keyOf(key) {
+  return canonical[key] || "legacy:" + key;
+}
+function getValue(tenant, key, a) {
+  if (key === "pc.profile" && a) {
+    const stored = business.read(tenant, "legacy:pc.profile:" + a.user, {});
+    const person = business
+      .read(tenant, "users", [])
+      .value.find((x) => x.id === a.user);
+    return {
+      revision: business.read(tenant,"users").revision,
+      value: {
+        ...stored.value,
+        id: a.user,
+        name: person?.name || "演示用户",
+        phone: person?.phone || "",
+        email: person?.email || "",
+        role: person?.responsibility || "",
+        created: person?.created || "",
+        lastLogin: "-",
+        status: person?.status || "UNLOCK",
+      },
+    };
+  }
+  if (key === "ms_devices" && a) {
+    const record = business.read(tenant, "devices");
+    return {
+      ...record,
+      value: business.visibleDevices(tenant, a.user, a.role),
+    };
+  }
+  if (key === "ms_audit_events" && a) {
+    const record = business.read(tenant, "auditEvents");
+    const visible = new Set(
+      business.visibleDevices(tenant, a.user, a.role).map((x) => x.id),
+    );
+    const reads = business.read(tenant, "auditRead:" + a.user, {}).value;
+    return {
+      ...record,
+      value: record.value
+        .filter((x) => visible.has(x.device))
+        .map((x) => ({ ...x, fresh: reads[x.id] === true ? false : x.fresh })),
+    };
+  }
+
+  if (key === "admin.customer.account.rows") {
+    const stored = business.read(tenant, keyOf(key));
+    if (!stored.revision) return stored;
+    const sample = stored.value[0] || {};
+    const users = business.read(tenant, "users", []).value;
+    const projected = users.map((u) => ({
+      ...sample,
+      ...stored.value.find((x) => x.id === "unified:" + u.id),
+      id: "unified:" + u.id,
+      userId: u.id,
+      tenantId: tenant,
+      alias: u.name,
+      loginName: u.username || u.name,
+      contactPhone: u.phone,
+      email: u.email || "",
+      crmBindList: stored.value.find(x=>x.id==='unified:'+u.id)?.crmBindList || [],
+      lockStatusCode: business.read(tenant,'cancellation:'+u.id).value?.status==='CANCELLED'?'CANCELLED':(u.status||'UNLOCK'),
+      adoptTotal: business.read(tenant, "devices", []).value.length,
+    }));
+    return {
+      revision: stored.revision,
+      value: [
+        ...projected,
+        ...stored.value.filter((x) => !x.id.startsWith("unified:")),
+      ],
+    };
+  }
+  if (key === "ms_user_management_demo") {
+    const users = business.read(tenant, "users");
+    return {
+      value: {
+        users: users.value,
+        invites: business.read(tenant, "invites", []).value,
+      },
+      revision: users.revision,
+    };
+  }
+  if (key === "mysany.cancelPrototype.v1")
+    return business.read(tenant, "cancellation");
+  return business.read(tenant, keyOf(key));
+}
+function validateLegacy(key, previous, value) {
+  if (
+    ["devices", "roles", "users", "auditEvents"].includes(key) &&
+    !Array.isArray(value)
+  )
+    fail("数据结构必须为数组");
+  if (
+    key === "devices" &&
+    value.some(
+      (x) => !x.id || !Array.isArray(x.stops) || !Array.isArray(x.maintenance),
+    )
+  )
+    fail("设备数据格式错误");
+  if (key === "auditEvents") {
+    for (const row of value) {
+      if (!["待处理", "已处理", "已忽略"].includes(row.status))
+        fail("审核状态无效");
+      const old = previous?.find((x) => x.id === row.id);
+      if (old && old.status !== "待处理" && old.status !== row.status)
+        fail("审核事件已处置，不能重复处理", 409);
+    }
+  }
+}
+function saveValue(tenant, key, value, revision, body, init = false) {
+  const actual = keyOf(key);
+  if (key === "pc.profile") {
+    const a = business.actor(body);
+    if(revision!==undefined&&revision!==business.read(tenant,"users").revision)fail("用户资料已修改，请刷新后重试",409);
+    business.mutate({
+      ...body,
+      action: "profile.update",
+      name: value.name,
+      phone: value.phone,
+      email: value.email,
+      responsibility: value.role,
+    });
+    business.write(tenant, "legacy:pc.profile:" + a.user, value);
+    return getValue(tenant, key, a);
+  }
+  if (key === "mysany.cancelPrototype.v1") {
+    if (init) return getValue(tenant, key);
+    return {
+      value: business.mutate({
+        ...body,
+        tenant,
+        action: "cancellation.set",
+        record: value,
+      }),
+      revision: business.read(tenant, "cancellation").revision,
+    };
+  }
+  if (key === "ms_user_management_demo") {
+    if (!value || !Array.isArray(value.users) || !Array.isArray(value.invites))
+      fail("用户数据格式错误");
+    return business.transaction(() => {
+      const written = business.write(tenant, "users", value.users, revision);
+      business.write(tenant, "invites", value.invites);
+      return { value, revision: written.revision };
+    });
+  }
+  const a = business.actor(body);
+  const previous = business.read(tenant, actual);
+  if (key === "ms_devices" && Array.isArray(value)) {
+    const allowed = new Set(
+      business.visibleDevices(tenant, a.user, a.role).map((x) => x.id),
+    );
+    if (value.some((x) => !allowed.has(x.id))) fail("无此设备数据权限", 403);
+    value = [
+      ...value,
+      ...(previous.value || []).filter((x) => !allowed.has(x.id)),
+    ];
+  }
+  let auditReceipts;
+  if (key === "ms_audit_events" && Array.isArray(value)) {
+    if (revision !== undefined && revision !== previous.revision)
+      fail("数据已修改，请刷新后重试", 409);
+    const allowed = new Set(
+      business.visibleDevices(tenant, a.user, a.role).map((x) => x.id),
+    );
+    if (value.some((x) => !allowed.has(x.device)))
+      fail("无此审核事件权限", 403);
+    const reads = business.read(tenant, "auditRead:" + a.user, {}).value;
+    for (const row of value) {
+      if (row.fresh === false) reads[row.id] = true;
+      const old = previous.value?.find((x) => x.id === row.id);
+      if (old) row.fresh = old.fresh;
+    }
+    auditReceipts=reads;
+    value = [
+      ...value,
+      ...(previous.value || []).filter((x) => !allowed.has(x.device)),
+    ];
+  }
+  validateLegacy(actual, previous.value, value);
+  return business.transaction(() => {
+    const result = business.write(tenant, actual, value, revision);
+    if(auditReceipts)business.write(tenant,"auditRead:"+a.user,auditReceipts);
+    if (key === "admin.customer.account.rows" && Array.isArray(value)) {
+      const users = business.read(tenant, "users").value;
+      for (const row of value.filter((x) => x.id.startsWith("unified:"))) {
+        const user = users.find((x) => x.id === row.userId);
+        if (user)
+          Object.assign(user, {
+            name: row.alias,
+            username: row.loginName,
+            phone: row.contactPhone,
+            email: row.email,
+            status: row.lockStatusCode,
+          });
+      }
+      business.write(tenant, "users", users);
+    }
+    if (key === "admin.customer.tenantCreate.rows" && Array.isArray(value)) {
+      const tenants = business.read(tenant, "tenants").value;
+      for (const row of value) {
+        if (!tenants.some((x) => x.id === row.id))
+          tenants.push({
+            id: row.id,
+            name: row.companyName,
+            type: row.tenantType,
+            status: "active",
+          });
+      }
+      business.write(tenant, "tenants", tenants);
+    }
+    if (key === "ms_tenant_management_demo" && value?.tenant) {
+      const tenants = business.read(tenant, "tenants").value;
+      const row = tenants.find((x) => x.id === tenant);
+      if (row)
+        Object.assign(row, {
+          name: value.tenant.companyName,
+          contact: value.tenant.contactName,
+          phone: value.tenant.contactPhone,
+        });
+      business.write(tenant, "tenants", tenants);
+    }
+    return result;
+  });
+}
+const server = http.createServer(async (req, res) => {
+  const url = new URL(req.url, "http://127.0.0.1");
+  const origin = req.headers.origin;
+  if (origin && !/^http:\/\/(127\.0\.0\.1|localhost):518[0-3]$/.test(origin))
+    return json(res, 403, { error: "仅限本地原型访问" });
+  if (origin) res.setHeader("Access-Control-Allow-Origin", origin);
+  res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+  res.setHeader("Access-Control-Allow-Methods", "GET,POST,OPTIONS");
+  if (req.method === "OPTIONS") {
+    res.writeHead(204);
+    return res.end();
+  }
+  try {
+    const tenant =
+      url.searchParams.get("tenant") || business.meta("context").tenant;
+    if (req.method === "GET" && url.pathname === "/api/events") {
+      res.writeHead(200, {
+        "Content-Type": "text/event-stream",
+        "Cache-Control": "no-cache",
+        Connection: "keep-alive",
+      });
+      res.write(
+        "data: " +
+          JSON.stringify({
+            serial,
+            source: "initial",
+            context: business.meta("context"),
+            epoch: business.meta("epoch"),
+          }) +
+          "\n\n",
+      );
+      streams.add(res);
+      const timer = setInterval(() => res.write(": heartbeat\n\n"), 15000);
+      req.on("close", () => {
+        clearInterval(timer);
+        streams.delete(res);
+      });
+      return;
+    }
+    if (req.method === "GET" && url.pathname === "/api/state") {
+      if (!["personal", "enterprise", "multi"].includes(tenant))
+        fail("租户不存在");
+      return json(res, 200, business.state(tenant));
+    }
+    if (req.method === "GET" && url.pathname === "/api/scenarios")
+      return json(res, 200, scenarios);
+    if (req.method === "GET" && url.pathname === "/api/versions") {
+      const cwd = fileURLToPath(root);
+      const log = execFileSync(
+        "git",
+        ["log", "-20", "--format=%h%x09%aI%x09%s"],
+        { cwd, encoding: "utf8" },
+      )
+        .trim()
+        .split("\n")
+        .filter(Boolean)
+        .map((x) => {
+          const [id, date, ...title] = x.split("\t");
+          return { id, date, title: title.join("\t") };
+        });
+      return json(res, 200, log);
+    }
+    if (req.method === "GET" && url.pathname === "/api/version-diff") {
+      const ref = url.searchParams.get("ref");
+      if (!/^[a-f0-9]{7,40}$/.test(ref || "")) fail("版本号无效");
+      const output = execFileSync(
+        "git",
+        [
+          "diff",
+          "--no-ext-diff",
+          "--stat",
+          "--patch",
+          "--unified=2",
+          ref,
+          "HEAD",
+          "--",
+          "apps",
+          "packages",
+          "services",
+        ],
+        {
+          cwd: fileURLToPath(root),
+          encoding: "utf8",
+          maxBuffer: 8 * 1024 * 1024,
+        },
+      );
+      return json(res, 200, { ref, diff: output || "与当前提交无差异" });
+    }
+    if (req.method === "POST" && url.pathname.startsWith("/api/")) {
+      let raw = "";
+      for await (const chunk of req) {
+        raw += chunk;
+        if (raw.length > 8 * 1024 * 1024) fail("请求过大", 413);
+      }
+      const body = JSON.parse(raw || "{}");
+      const a = business.actor(body);
+      if(body.epoch!==undefined&&body.epoch!==business.meta('epoch')&&['/api/action','/api/storage'].includes(url.pathname)&&body.op!=='read')fail('演示场景已恢复或重置，请刷新后重试',409);
+      if (
+        business.meta("context").fault === "latency" &&
+        !["/api/context", "/api/reset"].includes(url.pathname)
+      )
+        await new Promise((r) => setTimeout(r, 1500));
+      let result;
+      if (url.pathname === "/api/action") {
+        result = business.mutate(body);
+      } else if (url.pathname === "/api/storage") {
+        if (
+          typeof body.key !== "string" ||
+          body.key.length > 180 ||
+          !/^(ms_|mysany\.|admin\.|pc\.|workflow:|system-)/.test(body.key)
+        )
+          fail("存储键无效");
+        business.seed(a.tenant);
+        const current = getValue(a.tenant, body.key, a);
+        if (body.op === "read") return json(res, 200, current);
+        if (body.op === "init") {
+          if (current.revision) return json(res, 200, current);
+          saveValue(a.tenant, body.key, body.value, 0, body, true);
+          result = getValue(a.tenant, body.key, a);
+        } else {
+          business.permit(
+            a,
+            body.key.startsWith("admin.") ||
+              body.key.startsWith("workflow:") ||
+              body.key.startsWith("system-")
+              ? ["reviewer", "owner"]
+              : [
+                    "ms_user_management_demo",
+                    "ms_role_management_demo",
+                    "ms_tenant_management_demo",
+                    "ms_org_management_demo",
+                  ].includes(body.key)
+                ? ["editor", "reviewer", "owner"]
+                : ["applicant", "editor", "reviewer", "owner"],
+          );
+          if (business.meta("context").fault === "unavailable")
+            fail("模拟服务不可用", 503);
+          result = saveValue(
+            a.tenant,
+            body.key,
+            body.value,
+            body.revision,
+            body,
+          );
+          business.log(a.tenant, a.role, "保存 " + body.key);
+        }
+      } else if (url.pathname === "/api/scenarios/apply") {
+        applyScenario(business, body.id);
+        result = { ok: true };
+      } else if (url.pathname === "/api/context") {
+        business.context(body);
+        result = business.meta("context");
+      } else if (url.pathname === "/api/reset") {
+        business.reset();
+        result = business.state("personal");
+      } else if (url.pathname === "/api/snapshots") {
+        result = { id: business.snapshot(body.name) };
+      } else if (url.pathname === "/api/snapshots/restore") {
+        business.restore(body.id);
+        result = business.state(business.meta("context").tenant);
+      } else if (url.pathname === "/api/snapshots/delete") {
+        business.db.prepare("DELETE FROM snapshots WHERE id=?").run(body.id);
+        result = { ok: true };
+      } else fail("接口不存在", 404);
+      json(res, 200, result);
+      broadcast(body.session || body.client);
+      return;
+    }
+    if (req.method === "GET") {
+      const files = {
+        "/": "apps/portal/index.html",
+        "/portal.js": "apps/portal/portal.js",
+        "/portal.css": "apps/portal/portal.css",
+        "/center.html": "apps/portal/center.html",
+        "/center.js": "apps/portal/center.js",
+        "/center.css": "apps/portal/center.css",
+      };
+      const path = files[url.pathname];
+      if (path) {
+        res.writeHead(200, {
+          "Content-Type": path.endsWith(".js")
+            ? "text/javascript"
+            : path.endsWith(".css")
+              ? "text/css"
+              : "text/html; charset=utf-8",
+        });
+        return res.end(readFileSync(new URL(path, root)));
+      }
+    }
+    fail("资源不存在", 404);
+  } catch (e) {
+    json(res, e.status || 400, { error: e.message });
+  }
 });
-server.listen(Number(process.env.PORT||5180),'127.0.0.1');
-function close(){for(const s of streams)s.end();server.close(()=>{db.close();process.exit()});}process.on('SIGTERM',close);process.on('SIGINT',close);
+const ticker = setInterval(() => {
+  const before = business.db.prepare("SELECT COUNT(*) AS n FROM audit").get().n;
+  business.tick();
+  if (before !== business.db.prepare("SELECT COUNT(*) AS n FROM audit").get().n)
+    broadcast();
+}, 1000);
+server.listen(Number(process.env.PORT || 5180), "127.0.0.1");
+function close() {
+  clearInterval(ticker);
+  for (const stream of streams) stream.end();
+  server.close(() => {
+    business.close();
+    process.exit();
+  });
+}
+process.on("SIGTERM", close);
+process.on("SIGINT", close);

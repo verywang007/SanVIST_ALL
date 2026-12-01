@@ -1,3 +1,5 @@
+import { sharedRead } from '@/unified/shared';
+import { readStoredRecord } from '@/mock/cancellation';
 import {
   useCallback,
   useEffect,
@@ -155,6 +157,8 @@ export function Login({ locked = false }: LoginProps = {}) {
   };
 
   const submit = () => {
+    if(sharedRead<{status:string}>('pc.profile',{status:'UNLOCK'}).status==='LOCK'){toast('账号已锁定');return;}
+    if(readStoredRecord()?.status==='CANCELLED'){toast('账号已注销，无法登录');return;}
     if (loading || locked) return;
     if (!requireAgreed()) return;
     const err = fieldError();

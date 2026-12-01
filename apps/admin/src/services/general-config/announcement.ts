@@ -1,3 +1,4 @@
+import { persistentRows } from '@/unified/shared';
 import { CURRENT_USER as CURRENT_PROFILE } from '@/config/app';
 import dayjs from 'dayjs';
 import { delay, exact, fuzzy, paginate } from '@/mock/utils';
@@ -80,8 +81,9 @@ export const confirmCountText = (r: Pick<Announcement, 'confirm'>) =>
 export const confirmRateText = (r: Pick<Announcement, 'confirm'>) =>
   r.confirm == null ? '—' : `${Math.round((r.confirm / ADMIN_USER_TOTAL) * 100)}%`;
 
-const rows: Announcement[] = JSON.parse(JSON.stringify(announcementSeed)) as Announcement[];
-let seq = 100;
+const rowsCollection = persistentRows('admin.general-config.announcement.rows', JSON.parse(JSON.stringify(announcementSeed)) as Announcement[]);
+const rows: Announcement[] = rowsCollection.rows;
+let seq = Date.now();
 
 const find = (id: string) => {
   const row = rows.find((r) => r.id === id);

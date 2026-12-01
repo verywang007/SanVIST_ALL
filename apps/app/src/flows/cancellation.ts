@@ -1,3 +1,4 @@
+import { simulatedNow } from '@/unified/shared';
 import {
   createRecord,
   formatDateTime,
@@ -108,7 +109,7 @@ export function settingsSummary(): string {
 
 /** 撤销申请：写入本机记录 */
 export function withdrawRecord(record: CancelRecord): CancelRecord {
-  const now = new Date().toISOString();
+  const now = simulatedNow().toISOString();
   const next: CancelRecord = { ...record, status: 'REVOKED', revokeTime: now, updatedTime: now };
   saveRecord(next);
   return next;

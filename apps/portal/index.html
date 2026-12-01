@@ -1,1 +1,112 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SanVIST · MySANY Unified</title><link rel="stylesheet" href="/portal.css"><body><header><div><strong>SanVIST</strong><span>MySANY Unified · 原型设计工作台</span></div><nav><button data-view="app">APP 端</button><button data-view="pc">PC 端</button><button data-view="admin">后管端</button><button data-view="all">三端同屏</button><button data-view="lab">业务联调沙盒</button></nav></header><section class="tools"><label>租户场景 <select id="tenant"><option value="personal">个人租户</option><option value="enterprise">企业租户</option><option value="multi">多租户</option></select></label><label>演示角色 <select id="role"><option value="applicant">申请人</option><option value="reviewer">审核员</option><option value="viewer">只读访客</option></select></label><button id="independent">独立打开当前端</button><button id="hide">隐藏控制台</button><button id="reset">重置沙盒数据</button><span id="connection">正在连接</span></section><p class="notice">三端保留原有页面与交互。租户和角色当前仅作用于业务联调沙盒；原页面数据尚未接入共享服务。</p><main id="frames"></main><section id="lab" hidden><h1>跨端业务联调沙盒</h1><p>验证共享 API、SQLite 持久化、事件同步与状态冲突。这里的示例数据独立于原型页面。</p><form id="submit"><label>设备编号 <input id="device" value="SANY-001" required maxlength="100"></label><button>提交绑定申请</button></form><p id="feedback" role="status"></p><div id="requests"></div><h2>数据流转日志</h2><pre id="logs"></pre></section><button id="show" hidden>显示控制台</button><script type="module" src="/portal.js"></script></body></html>
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>SanVIST · MySANY Unified</title
+  ><link rel="stylesheet" href="/portal.css" />
+  <body>
+    <header>
+      <div>
+        <strong>SanVIST</strong><span>MySANY Unified · 产品设计工作台</span>
+      </div>
+      <nav>
+        <button data-view="app">APP 端</button
+        ><button data-view="pc">PC 端</button
+        ><button data-view="admin">后管端</button
+        ><button data-view="all">三端同屏</button
+        ><button data-view="manage">演示管理</button>
+      </nav>
+    </header>
+    <section class="tools">
+      <label
+        >租户场景
+        <select id="tenant">
+          <option value="personal">个人租户</option>
+          <option value="enterprise">企业租户</option>
+          <option value="multi">多租户场景</option>
+        </select></label
+      ><label
+        >角色
+        <select id="role">
+          <option value="auto">各端默认角色</option>
+          <option value="applicant">申请人</option>
+          <option value="editor">企业管理员</option>
+          <option value="reviewer">平台审核员</option>
+          <option value="viewer">只读访客</option>
+          <option value="owner">演示管理员</option>
+        </select></label
+      ><label
+        >用户
+        <select id="user"></select></label
+      ><button id="original">原有页面</button
+      ><button id="business">共享业务</button
+      ><button id="independent">独立打开</button
+      ><button id="hide">隐藏控制台</button
+      ><span id="connection">正在连接</span>
+    </section>
+    <p class="notice" id="status">三端独立设计 · 统一业务服务 · 本地模拟环境</p>
+    <main id="frames"></main>
+    <section id="manage" hidden>
+      <h1>演示管理</h1>
+      <p id="feedback" role="status"></p>
+      <div class="management">
+        <section>
+          <h2>时间与异常</h2>
+          <label
+            >预设场景
+            <select id="scenario">
+              <option value="binding">绑定待审核</option>
+              <option value="withdrawn">撤销后审核冲突</option>
+              <option value="cooling">注销冷静期</option>
+              <option value="service">服务处理中</option>
+            </select></label
+          ><button id="apply-scenario">载入场景</button>
+          <p id="now"></p>
+          <label
+            >快进天数
+            <input
+              id="days"
+              type="number"
+              min="0"
+              max="365"
+              value="15" /></label
+          ><button id="advance">推进模拟时间</button
+          ><label
+            >异常场景
+            <select id="fault">
+              <option value="none">正常</option>
+              <option value="unavailable">业务写入失败</option>
+              <option value="latency">接口延迟 1.5 秒</option>
+            </select></label
+          ><button id="reset">重置全部业务数据</button>
+        </section>
+        <section>
+          <h2>场景快照</h2>
+          <label
+            >名称
+            <input
+              id="snapshot-name"
+              maxlength="100"
+              placeholder="例如：绑定申请待审核" /></label
+          ><button id="save-snapshot">保存当前场景</button>
+          <div id="snapshots"></div>
+        </section>
+        <section>
+          <h2>原型版本</h2>
+          <p>
+            按 Git 提交对比当前代码；恢复版本使用 Git，避免覆盖工作中的修改。
+          </p>
+          <div id="versions"></div>
+          <pre id="diff"></pre>
+        </section>
+        <section>
+          <h2>数据流转日志</h2>
+          <pre id="logs"></pre>
+        </section>
+      </div>
+    </section>
+    <button id="show" hidden>显示控制台</button>
+    <script type="module" src="/portal.js"></script>
+  </body>
+</html>

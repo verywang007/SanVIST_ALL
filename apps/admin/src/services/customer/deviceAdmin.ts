@@ -1,3 +1,4 @@
+import { persistentRows } from '@/unified/shared';
 import { delay, expand, fuzzy, paginate } from '@/mock/utils';
 import { deviceAdminSeed, telCodeSeed } from '@/mock/customer/deviceAdmin';
 import type { ListFetcher } from '@/types/common';
@@ -28,7 +29,8 @@ export const formatAdminPhone = (r: Pick<DeviceAdmin, 'internationalTelCode' | '
   (r.internationalTelCode ? `(${r.internationalTelCode})` : '') + (r.adminPhone ?? '');
 
 // 原型共 1282 条：样本 20 条，其余复制补齐
-let rows = expand(deviceAdminSeed, 1282, (r, _n, i) => ({ ...r, id: String(1014 + i) }));
+const rowsCollection = persistentRows('admin.customer.deviceAdmin.rows', expand(deviceAdminSeed, 1282, (r, _n, i) => ({ ...r, id: String(1014 + i) })));
+let rows = rowsCollection.rows;
 let seq = 1014 + rows.length;
 
 export const fetchDeviceAdminList: ListFetcher<DeviceAdmin, DeviceAdminQuery> = async (q) => {
@@ -46,15 +48,15 @@ export const fetchDeviceAdminList: ListFetcher<DeviceAdmin, DeviceAdminQuery> = 
 export async function saveDeviceAdmin(form: DeviceAdminForm) {
   await delay();
   if (form.id) {
-    rows = rows.map((r) => (r.id === form.id ? { ...r, ...form, id: r.id } : r));
+    rows = rowsCollection.replace(rows.map((r) => (r.id === form.id ? { ...r, ...form, id: r.id } : r)));
   } else {
-    rows = [{ ...form, id: String(seq++) }, ...rows];
+    rows = rowsCollection.replace([{ ...form, id: String(seq++) }, ...rows]);
   }
 }
 
 export async function deleteDeviceAdmin(id: string) {
   await delay();
-  rows = rows.filter((r) => r.id !== id);
+  rows = rowsCollection.replace(rows.filter((r) => r.id !== id));
 }
 
 /** 导入（原型：POST .../customer-device-managers/import，FormData 字段 file），mock 只校验后延迟 */

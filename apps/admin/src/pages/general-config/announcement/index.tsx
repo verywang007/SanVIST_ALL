@@ -116,7 +116,7 @@ export default function AnnouncementPage() {
             });
         }
       }),
-    [afterPublish, message, modal, reload],
+    [message, modal, reload],
   );
 
   return (

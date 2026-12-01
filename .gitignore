@@ -4,3 +4,5 @@
 data/runtime/*
 !data/runtime/.gitkeep
 .DS_Store
+
+data/snapshots/*.json

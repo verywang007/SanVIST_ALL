@@ -1,3 +1,4 @@
+import { sharedRead, sharedWrite } from '@/unified/shared';
 /* =========================================================
    本地存储
    ---------------------------------------------------------
@@ -24,43 +25,17 @@ export const STORAGE_KEYS = {
 
 export type StorageKey = (typeof STORAGE_KEYS)[keyof typeof STORAGE_KEYS];
 
-export function readJSON<T>(key: StorageKey): T | null {
-  try {
-    const raw = localStorage.getItem(key);
-    return raw ? (JSON.parse(raw) as T) : null;
-  } catch {
-    return null;
-  }
-}
-
-export function writeJSON(key: StorageKey, value: unknown): void {
-  try {
-    localStorage.setItem(key, JSON.stringify(value));
-  } catch {
-    /* 忽略：原型不依赖持久化成功 */
-  }
-}
-
+const LOCAL_KEYS = new Set<string>(['mysany.avatarUse.v1','mysany.avatarDisplay.v1','mysany.directoryLayout.v1','mysany.notificationPermission.v1','ms_cookie_consent','mysany_lang','ms_collapsed','ms_open','ms_route','mysany.policy.agreedVersion']);
 export function readText(key: StorageKey): string | null {
-  try {
-    return localStorage.getItem(key);
-  } catch {
-    return null;
-  }
+ if (LOCAL_KEYS.has(key)) return localStorage.getItem(key);
+ const value = sharedRead<unknown>(key, null);
+ return value == null ? null : typeof value === 'string' ? value : JSON.stringify(value);
 }
-
 export function writeText(key: StorageKey, value: string): void {
-  try {
-    localStorage.setItem(key, value);
-  } catch {
-    /* 忽略 */
-  }
+ if (LOCAL_KEYS.has(key)) { localStorage.setItem(key,value);return; }
+ let data: unknown = value;try { data=JSON.parse(value); } catch { /* text data */ }
+ sharedWrite(key,data);
 }
-
-export function removeItem(key: StorageKey): void {
-  try {
-    localStorage.removeItem(key);
-  } catch {
-    /* 忽略 */
-  }
-}
+export function writeJSON(key: StorageKey, value: unknown): void { if (LOCAL_KEYS.has(key))localStorage.setItem(key,JSON.stringify(value));else sharedWrite(key,value); }
+export function removeItem(key: StorageKey): void {if (LOCAL_KEYS.has(key))localStorage.removeItem(key);else sharedWrite(key,null);}
+export function readJSON<T>(key: StorageKey): T | null { const raw=readText(key);if(!raw)return null;try{return JSON.parse(raw) as T;}catch{return null;} }

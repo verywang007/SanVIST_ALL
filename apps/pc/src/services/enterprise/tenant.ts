@@ -1,3 +1,4 @@
+import { sharedRead } from '@/unified/shared';
 import dayjs from 'dayjs';
 import { DEFAULT_TENANT_DEMO, TENANT_USERS, VERIFY_CUSTOMERS } from '@/mock/enterprise/tenant';
 import { delay, paginate } from '@/mock/utils';
@@ -121,7 +122,7 @@ export async function loadTenantDemo(): Promise<TenantInfo> {
   return { ...current.tenant };
 }
 
-export const listTenantUsers = (): TenantUser[] => TENANT_USERS;
+export const listTenantUsers = (): TenantUser[] => sharedRead<{users:TenantUser[]}>('ms_user_management_demo',{users:TENANT_USERS}).users;
 
 /** 当前租户类型（如 `企业客户`、`代理商`）；用户管理等页面按此区分登录账户相关文案 */
 export function getTenantType(): string {
@@ -130,7 +131,7 @@ export function getTenantType(): string {
 
 /** 找不到时回退为第一个用户（5656），与原型一致 */
 export const findTenantUser = (id: string): TenantUser =>
-  TENANT_USERS.find((u) => u.id === id) ?? TENANT_USERS[0];
+  listTenantUsers().find((u) => u.id === id) ?? TENANT_USERS[0];
 
 export async function saveContact(form: ContactForm): Promise<TenantInfo> {
   await delay(0);

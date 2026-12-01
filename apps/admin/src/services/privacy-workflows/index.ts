@@ -1,3 +1,4 @@
+import { sharedStorage } from '@/unified/shared';
 import { profileAt } from '@/mock/privacy-workflows/profiles';
 import { workflowSamples } from '@/mock/privacy-workflows';
 export interface WorkflowRow {
@@ -8,7 +9,7 @@ export interface WorkflowRow {
 const key = (path: string) => `workflow:${path}`;
 export function readRows(path: string, fields: string[]): WorkflowRow[] {
   try {
-    const value = localStorage.getItem(key(path));
+    const value = sharedStorage.getItem(key(path));
     if (value) {
       const saved = JSON.parse(value) as WorkflowRow[];
       const samples = workflowSamples(path, fields);
@@ -41,7 +42,7 @@ export function readRows(path: string, fields: string[]): WorkflowRow[] {
   return workflowSamples(path, fields);
 }
 export function writeRows(path: string, rows: WorkflowRow[]) {
-  localStorage.setItem(key(path), JSON.stringify(rows));
+  sharedStorage.setItem(key(path), JSON.stringify(rows));
 }
 export function exportRows(name: string, fields: string[], rows: WorkflowRow[]) {
   const quote = (s: string) => `"${s.replace(/"/g, '""')}"`;

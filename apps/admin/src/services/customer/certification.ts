@@ -1,3 +1,4 @@
+import { persistentRows } from '@/unified/shared';
 import { delay, exact, fuzzy, inRange, paginate } from '@/mock/utils';
 import { certificationSeed, countrySeed } from '@/mock/customer/certification';
 import type { ListFetcher } from '@/types/common';
@@ -59,7 +60,8 @@ export interface ImportResult {
   failCount: number;
 }
 
-const rows: CrmCustomer[] = certificationSeed.map((r) => ({ ...r }));
+const rowsCollection = persistentRows('admin.customer.certification.rows', certificationSeed.map((r) => ({ ...r })));
+const rows: CrmCustomer[] = rowsCollection.rows;
 
 export async function fetchCountries(): Promise<Country[]> {
   await delay(100);

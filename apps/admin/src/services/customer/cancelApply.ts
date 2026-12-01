@@ -1,3 +1,5 @@
+import { sharedRead, sharedAction } from '@/unified/shared';
+import { persistentRows } from '@/unified/shared';
 import { CURRENT_USER } from '@/config/app';
 import type { CancelRecord } from './tenantCancel';
 import dayjs from 'dayjs';
@@ -59,11 +61,14 @@ export interface CancelApplyQuery {
 export type CancelAction = 'revoke';
 
 // 原型共 7 条，总数以实际数据为准（原型 HTML 静态写的 49 条不采用）
-const rows: CancelApply[] = cancelApplySeed.map((r) => ({ ...r }));
+const rowsCollection = persistentRows('admin.customer.cancelApply.rows', cancelApplySeed.map((r) => ({ ...r })));
+const rows: CancelApply[] = rowsCollection.rows;
 
 export const fetchCancelApplyList: ListFetcher<CancelApply, CancelApplyQuery> = async (q) => {
   await delay();
-  const list = rows.filter(
+  const current = sharedRead<{status: AccountCancelStatus;no:string;reason:string;source:'APP'|'MANUAL';applyTime:string;coolingEnd:string;finishTime:string} | null>('mysany.cancelPrototype.v1',null);
+  const live: CancelApply[] = current ? [{id:'shared-current',no:current.no,user:'演示用户',userId:'demo-user',login:'演示用户',phone:'13812345678',email:'',userType:'个人租户',operator:'',country:'',source:current.source,reason:current.reason,status:current.status,apply:current.applyTime,cool:current.coolingEnd,finish:current.finishTime}] : [];
+  const list = [...live, ...rows].filter(
     (r) =>
       fuzzy(r.no, q.no) &&
       (fuzzy(r.user, q.login) || fuzzy(r.login, q.login)) &&
@@ -81,6 +86,7 @@ export const fetchCancelApplyList: ListFetcher<CancelApply, CancelApplyQuery> = 
 /** 撤销注销（仅后管代客 + 冷静期）；note 为处理备注，选填 */
 export async function handleCancelApply(id: string, _action: CancelAction, note: string) {
   await delay();
+  if (id === 'shared-current') { sharedAction('cancellation.set',{record:{status:'REVOKED',reason:note}});return; }
   const row = rows.find((r) => r.id === id);
   if (!row || row.status !== 'COOLING') throw new Error('申请状态已变化，请刷新后重试');
   if (row.source !== 'MANUAL') throw new Error('仅允许撤销后管发起的注销');
@@ -98,6 +104,7 @@ export function assertNoActiveCancellation(userId: string) {
 /** 后管代客注销：生成冷静期申请（无平台审核），冷静期内管理员或客户本人可撤销。 */
 export function recordDirectUserCancellation(record: CancelRecord) {
   assertNoActiveCancellation(record.userId);
+  if(record.userId === 'demo-user') { sharedAction('cancellation.set',{record:{status:'COOLING',reason:record.reason,source:'MANUAL'}});return; }
   const prefix = `ZX-${dayjs().format('YYYYMMDD')}-`;
   const sequence = Math.max(0, ...rows.filter(r => r.no.startsWith(prefix)).map(r => Number(r.no.slice(-2)))) + 1;
   if (sequence > 99) throw new Error('当日申请编号已用完');

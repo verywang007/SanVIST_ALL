@@ -1,3 +1,4 @@
+import { sharedStorage } from '@/unified/shared';
 import { profileAt } from '@/mock/privacy-workflows/profiles';
 import { accountSeed, groupSeed, roleSeed, countrySeed } from '@/mock/system/users';
 export type Account = (typeof accountSeed)[number];
@@ -9,7 +10,7 @@ export interface PermissionRow {
 }
 const read = <T>(key: string, seed: T): T => {
   try {
-    return (JSON.parse(localStorage.getItem(key) ?? 'null') as T) ?? structuredClone(seed);
+    return (JSON.parse(sharedStorage.getItem(key) ?? 'null') as T) ?? structuredClone(seed);
   } catch {
     return structuredClone(seed);
   }
@@ -68,8 +69,8 @@ let accounts = read('system-accounts-v1', accountSeed).map((row) => {
 });
 let groups = read('system-groups-v1', groupSeed);
 const persist = () => {
-  localStorage.setItem('system-accounts-v1', JSON.stringify(accounts));
-  localStorage.setItem('system-groups-v1', JSON.stringify(groups));
+  sharedStorage.setItem('system-accounts-v1', JSON.stringify(accounts));
+  sharedStorage.setItem('system-groups-v1', JSON.stringify(groups));
 };
 export const getAccounts = () => structuredClone(accounts);
 export const getGroups = () => structuredClone(groups);
@@ -147,7 +148,7 @@ export function getPermissions(accountId: string, category: string): PermissionR
   return read(`system-permissions-${accountId}-${category}`, []);
 }
 export function savePermissions(accountId: string, category: string, rows: PermissionRow[]) {
-  localStorage.setItem(`system-permissions-${accountId}-${category}`, JSON.stringify(rows));
+  sharedStorage.setItem(`system-permissions-${accountId}-${category}`, JSON.stringify(rows));
 }
 export function downloadCsv(name: string, rows: object[]) {
   const keys = Object.keys(rows[0] ?? {});

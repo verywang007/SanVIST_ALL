@@ -1,3 +1,4 @@
+import { sharedRead, sharedWrite } from '@/unified/shared';
 import { useSyncExternalStore } from 'react';
 import { CURRENT_TENANT, TENANT_LIST } from '@/config/app';
 import { PROFILE } from '@/mock/common/account';
@@ -20,10 +21,11 @@ export interface Profile {
  * 当前用户信息的内存数据源：个人中心修改后，顶栏用户名、工作台问候语同步更新。
  * 与原型一致只存在内存中，刷新后恢复初始值。
  */
-let profile: Profile = { ...PROFILE };
+let profile: Profile = sharedRead('pc.profile', { ...PROFILE });
 const listeners = new Set<() => void>();
 
 function emit(next: Profile) {
+  sharedWrite('pc.profile', next);
   profile = next;
   listeners.forEach((l) => l());
 }

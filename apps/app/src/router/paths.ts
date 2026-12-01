@@ -1,5 +1,6 @@
 /** 所有页面路径。页面间跳转一律用这里的常量，不要手写字符串。 */
 export const PATHS = {
+  unified: '/unified',
   directory: '/',
   login: '/login',
   home: '/home',

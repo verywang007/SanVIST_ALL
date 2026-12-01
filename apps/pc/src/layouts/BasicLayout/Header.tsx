@@ -1,3 +1,4 @@
+import { markMessagesRead } from '@/services/common/messages';
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { App, Dropdown, Tooltip, type MenuProps } from 'antd';
@@ -67,6 +68,7 @@ export default function Header({ collapsed }: Props) {
   );
 
   const markRead = (ids: string[]) => {
+    markMessagesRead(ids);
     const set = new Set(ids);
     setMessages((prev) => prev.map((m) => (set.has(m.id) ? { ...m, read: true } : m)));
   };

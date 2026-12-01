@@ -1,3 +1,4 @@
+import { sharedRead, simulatedNow } from '@/unified/shared';
 import { readJSON, STORAGE_KEYS, writeJSON } from '@/services/storage';
 
 /* =========================================================
@@ -42,7 +43,7 @@ function dateKey(d: Date): string {
 }
 
 export function createRecord(status: CancelStatus = 'NORMAL', allocateNumber = false): CancelRecord {
-  const now = new Date();
+  const now = simulatedNow();
   const coolingEnd = new Date(now.getTime() + COOLING_DAYS * 24 * 60 * 60 * 1000);
   const day = dateKey(now);
   const sequence = readJSON<{ day: string; value: number }>(STORAGE_KEYS.cancellationSequence);
@@ -72,6 +73,7 @@ export function readRecord(): CancelRecord {
 
 export function saveRecord(record: CancelRecord): void {
   writeJSON(STORAGE_KEYS.cancellation, record);
+  Object.assign(record, sharedRead<CancelRecord>(STORAGE_KEYS.cancellation, record));
 }
 
 export function formatDateTime(value?: string | Date | null): string {

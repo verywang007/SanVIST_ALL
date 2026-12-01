@@ -1,11 +1,6 @@
-/** 当前原型会话中已撤销注销的账号；刷新后重置，便于重复评审独立场景。 */
-const withdrawnAccounts = new Set<string>();
-
-export function isAccountCancelling(account: string, initialStatus: 'active' | 'cancelling') {
-  return initialStatus === 'cancelling' && !withdrawnAccounts.has(account);
+import { sharedRead, sharedAction } from '@/unified/shared';
+export function isAccountCancelling(_account: string, initialStatus: 'active' | 'cancelling') {
+ const record=sharedRead<{status:string} | null>('mysany.cancelPrototype.v1',null);
+ return record ? record.status==='COOLING' : initialStatus==='cancelling';
 }
-
-/** 登录身份校验通过后才能调用；真实对接时替换为撤销注销接口。 */
-export function withdrawAccountCancellation(account: string): void {
-  withdrawnAccounts.add(account);
-}
+export function withdrawAccountCancellation(_account: string): void { void _account; sharedAction('cancellation.set',{record:{status:'REVOKED'}}); }

@@ -1,3 +1,4 @@
+import { simulatedNow } from '@/unified/shared';
 import { useEffect, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { StatusBar } from '@/components/StatusBar/StatusBar';
@@ -30,7 +31,7 @@ const TITLES: Partial<Record<CancelScreen, string>> = {
 };
 
 function remainingText(end: string): string {
-  const diff = Math.max(0, new Date(end).getTime() - Date.now());
+  const diff = Math.max(0, new Date(end).getTime() - simulatedNow().getTime());
   const days = Math.ceil(diff / 86400000);
   return days + '天';
 }

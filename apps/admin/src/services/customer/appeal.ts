@@ -1,3 +1,4 @@
+import { persistentRows } from '@/unified/shared';
 import dayjs from 'dayjs';
 import { delay, exact, fuzzy, inRange, paginate } from '@/mock/utils';
 import { appealSeed, appealReplySeed, problemTypeSeed } from '@/mock/customer/appeal';
@@ -67,8 +68,10 @@ export interface ReplyPayload {
   problemReplyImage: string[];
 }
 
-const rows: Appeal[] = appealSeed.map((r) => ({ ...r }));
-const replies: AppealReply[] = appealReplySeed.map((r) => ({ ...r }));
+const rowsCollection = persistentRows('admin.customer.appeal.rows', appealSeed.map((r) => ({ ...r })));
+const rows: Appeal[] = rowsCollection.rows;
+const repliesCollection = persistentRows('admin.customer.appeal.replies', appealReplySeed.map((r) => ({ ...r })));
+const replies: AppealReply[] = repliesCollection.rows;
 
 export async function fetchProblemTypes(): Promise<ProblemType[]> {
   await delay(100);
