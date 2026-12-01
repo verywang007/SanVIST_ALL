@@ -1,0 +1,15 @@
+const $=s=>document.querySelector(s);
+const apps={app:{label:'APP 端',url:'http://127.0.0.1:5181'},pc:{label:'PC 端',url:'http://127.0.0.1:5182'},admin:{label:'后管端',url:'http://127.0.0.1:5183'}};
+let view='app',current={requests:[],logs:[]};
+// Keep iframe nodes mounted when switching, preserving routes and in-page state.
+for(const [key,app] of Object.entries(apps)){const section=document.createElement('section');section.className='frame '+key;section.dataset.app=key;const title=document.createElement('h2');title.textContent=app.label;const iframe=document.createElement('iframe');iframe.title=app.label;iframe.src=app.url;section.append(title,iframe);$('#frames').append(section);}
+function show(next){view=next;$('#frames').hidden=next==='lab';$('#lab').hidden=next!=='lab';for(const el of document.querySelectorAll('[data-app]'))el.hidden=next!=='all'&&el.dataset.app!==next;for(const b of document.querySelectorAll('[data-view]'))b.classList.toggle('active',b.dataset.view===next);$('#independent').disabled=!apps[next];}
+for(const b of document.querySelectorAll('[data-view]'))b.onclick=()=>show(b.dataset.view);
+$('#independent').onclick=()=>{if(apps[view])window.open(apps[view].url,'_blank','noopener')};
+$('#hide').onclick=()=>{document.body.classList.add('hidden-controls');$('#show').hidden=false};$('#show').onclick=()=>{document.body.classList.remove('hidden-controls');$('#show').hidden=true};
+async function action(path,body={}){try{const r=await fetch('/api/'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...body,role:$('#role').value,tenant:$('#tenant').value})});const data=await r.json();if(!r.ok)throw Error(data.error);current=data;render();$('#feedback').textContent='操作成功';}catch(e){$('#feedback').textContent=e.message;}}
+$('#reset').onclick=()=>{if(confirm('重置业务联调沙盒？原页面本地数据不受影响。'))action('reset')};$('#submit').onsubmit=e=>{e.preventDefault();action('requests',{device:$('#device').value})};
+const statuses={pending:'待审核',approved:'已通过',rejected:'已驳回',withdrawn:'已撤销'};
+function render(){const host=$('#requests');host.replaceChildren();const rows=current.requests.filter(r=>r.tenant===$('#tenant').value);if(!rows.length)host.textContent='当前租户暂无绑定申请';for(const row of rows){const el=document.createElement('article');const text=document.createElement('span');text.textContent=row.device+' · '+statuses[row.status];el.append(text);if(row.status==='pending'){for(const [op,label,role] of [['withdraw','撤销','applicant'],['approve','审核通过','reviewer'],['reject','驳回','reviewer']]){const b=document.createElement('button');b.textContent=label;b.disabled=$('#role').value!==role;b.onclick=()=>action('requests/'+row.id+'/'+op);el.append(b)}}host.append(el)}$('#submit button').disabled=$('#role').value!=='applicant';$('#logs').textContent=current.logs.map(x=>x.created+' '+x.detail).join('\n')||'暂无操作记录';}
+$('#tenant').onchange=render;$('#role').onchange=render;
+const events=new EventSource('/api/events');events.onmessage=e=>{current=JSON.parse(e.data);render();$('#connection').textContent='共享服务已连接'};events.onerror=()=>{$('#connection').textContent='连接中断，正在重连'};show(view);

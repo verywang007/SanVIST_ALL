@@ -1,0 +1,16 @@
+.pg-system-permissions {
+ .permission-scrim {position:absolute;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;padding:34px 20px 0;background:rgba(80,88,105,.17)}
+ .permission-dialog {width:308px;max-width:100%;padding:22px 15px 15px;border-radius:32px;background:rgba(236,240,249,.86);backdrop-filter:blur(22px);box-shadow:inset 0 0 0 1px #ffffff80,0 2px 5px #0002;text-align:left;transform:translateY(28px)}
+ .permission-dialog h1 {font-size:17px;line-height:1.36;margin:0 14px 8px;font-weight:650;color:#050505}
+ .permission-dialog p {font-size:15px;line-height:1.4;margin:0 14px 20px;color:#777c85}
+ .permission-options {display:flex;flex-direction:column;gap:9px}
+ .permission-options button {width:100%;border-radius:26px;min-height:46px;padding:9px 8px;background:rgba(148,156,172,.35);font-size:18px;font-weight:600;color:#000;line-height:1.35}
+ .permission-options button:active {filter:brightness(.9)}
+ .permission-options button.blue {background:#0785fb;color:white}
+ .permission-dialog.notifications .permission-options {flex-direction:row;gap:8px}
+ .permission-dialog.notifications .permission-options button {flex:1;min-width:0}
+ .tracking-icon {width:68px;height:68px;position:relative;margin:0 10px 20px}
+ .tracking-icon svg {width:64px;height:64px}
+ .tracking-icon span {position:absolute;right:0;bottom:0;background:#1397ee;border-radius:8px;padding:3px;font-size:19px}
+ .permission-dialog.tracking p {margin-bottom:20px}
+}

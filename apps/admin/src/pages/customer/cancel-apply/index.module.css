@@ -1,0 +1,58 @@
+.userCell {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.4;
+  overflow: hidden;
+}
+
+.userCell strong {
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.userCell span {
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.cardNote {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.section {
+  margin: 16px 0 8px;
+  font-weight: 600;
+}
+
+.reason {
+  padding: 10px 12px;
+  background: var(--page-bg);
+  border-radius: 2px;
+}
+
+.attachSize {
+  margin-left: 12px;
+  color: var(--text-secondary);
+}
+
+.checkList {
+  border: 1px solid var(--border);
+}
+
+.checkItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+}
+
+.checkItem + .checkItem {
+  border-top: 1px solid var(--border);
+}
+
+.checkLabel {
+  width: 132px;
+  flex: none;
+}

@@ -1,0 +1,222 @@
+[
+  {
+    "name": "账号管理",
+    "sourceRoute": "/customer/account-table",
+    "privacy": "登录名(loginName)、昵称(userName/alias)、手机号(phone)、邮箱(email)、用户昵称/登录名/手机号(realName/contactPhone)"
+  },
+  {
+    "name": "租户审核",
+    "sourceRoute": "/customer/tenantApproval",
+    "privacy": "用户名(userName)、联系电话(contactPhone)、审批人"
+  },
+  {
+    "name": "客户组织成员管理",
+    "sourceRoute": "/customer/organization-member-table/:organizationId/:crmCustomerNo",
+    "privacy": "手机号(contactPhone)、邮箱(email)"
+  },
+  {
+    "name": "隐私授权记录",
+    "sourceRoute": "/customer/privacy-authorization-record",
+    "privacy": "客户昵称(userName)、手机号(phone)（含查询条件与导出）"
+  },
+  {
+    "name": "认证操作日志",
+    "sourceRoute": "/customer/authentication-operation-log",
+    "privacy": "客户名称(customerName)、用户名(userName)"
+  },
+  {
+    "name": "月活跃用户",
+    "sourceRoute": "/customer/monthActiveUsers",
+    "privacy": "登录名、联系电话、邮箱（报表列）"
+  },
+  {
+    "name": "用户留存率",
+    "sourceRoute": "/customer/userRetentionRate",
+    "privacy": "登录名、联系电话、邮箱（报表列）"
+  },
+  {
+    "name": "租户管理",
+    "sourceRoute": "/tenant/index",
+    "privacy": "企业地址(address)、联系人姓名(contactName)、联系人手机号、联系人邮箱、操作人(approvalUserName)"
+  },
+  {
+    "name": "设备管理员配置",
+    "sourceRoute": "/deviceAdminConfig",
+    "privacy": "管理员手机号、客户名称(crmCustomerName)"
+  },
+  {
+    "name": "设备审核管理",
+    "sourceRoute": "/deviceAuditConfig",
+    "privacy": "管理员手机号、客户名称"
+  },
+  {
+    "name": "设备审核人设置",
+    "sourceRoute": "/deviceAuditUser",
+    "privacy": "用户姓名、手机号、客户名称"
+  },
+  {
+    "name": "反馈管理列表",
+    "sourceRoute": "/feedback/list",
+    "privacy": "登录名(loginName)、联系方式(contactPhone)"
+  },
+  {
+    "name": "服务召请&配件询价评价",
+    "sourceRoute": "/appfeedback",
+    "privacy": "联系方式(contactPhone)、邮箱(email)"
+  },
+  {
+    "name": "NPS反馈列表",
+    "sourceRoute": "/npsFeedback",
+    "privacy": "登录名、联系电话、邮箱"
+  },
+  {
+    "name": "设备数据异常反馈",
+    "sourceRoute": "/deviceDataException",
+    "privacy": "联系方式(contactPhone)"
+  },
+  {
+    "name": "留言管理",
+    "sourceRoute": "/aftersale/message-manage",
+    "privacy": "用户名(userName)、昵称(nickName)、电话(phone)、邮箱(email)"
+  },
+  {
+    "name": "案例（新增/详情）",
+    "sourceRoute": "/aftersale/case-list/*",
+    "privacy": "工单用户字段（含性别 sex）"
+  },
+  {
+    "name": "服务网点",
+    "sourceRoute": "/aftersale/outlet",
+    "privacy": "网点地址(address)、用户名"
+  },
+  {
+    "name": "设备绑定",
+    "sourceRoute": "/aftersale/assets-bind",
+    "privacy": "用户名(userName)"
+  },
+  {
+    "name": "消息列表",
+    "sourceRoute": "/messageList",
+    "privacy": "收件地址(receiverAddress)"
+  },
+  {
+    "name": "客户活跃报表",
+    "sourceRoute": "/dataManagement/customerActivity",
+    "privacy": "客户名称(crmCustomerName)、联系电话(contactPhone)、邮箱(email)"
+  },
+  {
+    "name": "活跃用户详情/用户画像详情/用户角色分布详情/漏斗转化详情/流失用户详情/设备绑定下钻/大盘数据下钻",
+    "sourceRoute": "/dataManagement/useDetails、userPortrait/Detail、userRoleDistribution/Detail、userBehaviorAnalysis/detail、lostUserAnalysisDetails、boundByUsers*、bigDataDetails",
+    "privacy": "明细列均含 contactPhone（联系电话）、email（邮箱）"
+  },
+  {
+    "name": "设备审核",
+    "sourceRoute": "/auth/:nickName/:userName/:phone/:userId/:tenantId",
+    "privacy": "昵称(nickName)、用户名(userName)、电话(phone) 经 URL 透传并展示"
+  },
+  {
+    "name": "用户组-组成员",
+    "sourceRoute": "/user-group-management",
+    "privacy": "用户账号(loginName)、用户名称(realName)"
+  },
+  {
+    "name": "内容管理",
+    "sourceRoute": "/friends/contentManagement",
+    "privacy": "手机号（官方账号绑定按手机号查询用户：get-user-by-phone）、发送人手机号/邮箱"
+  },
+  {
+    "name": "内容审核",
+    "sourceRoute": "/friends/contentAuditManagement",
+    "privacy": "昵称"
+  },
+  {
+    "name": "数据统计",
+    "sourceRoute": "/friends/dataStatistics",
+    "privacy": "昵称(nickName)"
+  },
+  {
+    "name": "反馈联系方式配置",
+    "sourceRoute": "/contactConfig/list",
+    "privacy": "邮箱(email)、电话(phone)"
+  },
+  {
+    "name": "账户国家权限配置",
+    "sourceRoute": "/accountCountry",
+    "privacy": "名称(realName)、邮箱(email)、手机号码(phone)、详细地址(addressDetail)"
+  },
+  {
+    "name": "运营活动-订单详情",
+    "sourceRoute": "/operate-activity/*",
+    "privacy": "买家用户姓名(contactName)、收货地址(address)、用户昵称(userNickname)"
+  },
+  {
+    "name": "运营活动-订单列表",
+    "sourceRoute": "/operate-activity/order",
+    "privacy": "用户名(username)"
+  },
+  {
+    "name": "积分商城-订单",
+    "sourceRoute": "/integral-mall/order/*",
+    "privacy": "买家用户姓名、收货地址、用户名"
+  },
+  {
+    "name": "询价单/整机交付",
+    "sourceRoute": "/marketing/inquiry-order、/marketing/contracts",
+    "privacy": "客户名称(customerName)"
+  },
+  {
+    "name": "配件订单/中心仓",
+    "sourceRoute": "/parts/parts-order-table、/parts/central-warehouse-*",
+    "privacy": "客户名称、联系人信息"
+  },
+  {
+    "name": "代金券发放/统计",
+    "sourceRoute": "/voucherList、/vocherStatistics",
+    "privacy": "客户名称(crmCustomerName/customerName)"
+  },
+  {
+    "name": "宣传活动报名数据",
+    "sourceRoute": "/activityManagement/promotionActivities*",
+    "privacy": "手机号(phone)、邮箱(email)、客户名称(customerName)；活动表单可配置收集 姓名/手机号/邮箱"
+  },
+  {
+    "name": "渠道分析",
+    "sourceRoute": "/activityManagement/channelAnalysis",
+    "privacy": "昵称(nickName)、联系电话(phone)、邮箱(email)"
+  },
+  {
+    "name": "邀请有礼（组队礼包）",
+    "sourceRoute": "/activity/group-gift",
+    "privacy": "联系电话(contactPhone)、邮箱(email)、昵称"
+  },
+  {
+    "name": "问卷详情（填写人信息）",
+    "sourceRoute": "/questionnaireManage/detail",
+    "privacy": "手机号码、邮箱(email)"
+  },
+  {
+    "name": "意见反馈",
+    "sourceRoute": "/message-center/feeaback",
+    "privacy": "留言人电话(phone)、邮箱(email)（模型 label 含\"姓名\"）"
+  },
+  {
+    "name": "机群订阅记录（触发日志）",
+    "sourceRoute": "/systemSettings/triggerLog",
+    "privacy": "收件人账户/邮箱（用户侧邮箱）"
+  },
+  {
+    "name": "机群邮件设置",
+    "sourceRoute": "/systemSettings/emailServiceConfig",
+    "privacy": "SMTP 系统邮箱账户 username（系统配置，非终端用户隐私，仅备注）"
+  },
+  {
+    "name": "PC快速链接-可见范围选择",
+    "sourceRoute": "/configurationManagement/PCQuickLinks",
+    "privacy": "搜索用户姓名（人员选择器内部逻辑，不落库展示）"
+  },
+  {
+    "name": "CRM系统配置管理",
+    "sourceRoute": "/crmConfig/list、/crmUserList",
+    "privacy": "页面本身未检出隐私字段；实际 CRM 用户数据由后端接口承载，建议结合后端接口进一步确认 crmUserList（CRM 用户列表）中的用户信息展示"
+  }
+]

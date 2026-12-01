@@ -1,0 +1,6 @@
+**/node_modules/
+**/dist/
+**/*.tsbuildinfo
+data/runtime/*
+!data/runtime/.gitkeep
+.DS_Store

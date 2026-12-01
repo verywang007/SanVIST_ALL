@@ -1,0 +1,13 @@
+{
+  "name": "sanvist-unified",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "node scripts/check.mjs build",
+    "typecheck": "node scripts/check.mjs typecheck",
+    "lint": "node scripts/check.mjs lint",
+    "test": "node --test tests/cross-platform/*.test.mjs",
+    "start": "node services/mock-server/server.mjs"
+  }
+}

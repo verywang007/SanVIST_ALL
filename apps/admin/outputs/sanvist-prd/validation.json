@@ -1,0 +1,12 @@
+{
+  "native_file": "20261125114211-fsfcs07.sy",
+  "archive": "SanVIST账户开通与设备绑定审批PRD.sy.zip",
+  "block_count": 161,
+  "headings": 36,
+  "tables": 16,
+  "images": 3,
+  "acceptance_cases": 20,
+  "pending_decisions": 12,
+  "archive_bytes": 538468,
+  "checks": "JSON、ID、原生层级、图片引用、ZIP完整性均通过；未执行思源客户端导入"
+}

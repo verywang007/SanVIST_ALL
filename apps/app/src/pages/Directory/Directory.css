@@ -1,0 +1,104 @@
+/* 场景目录（原型入口，不属于 APP 界面） */
+:where(.pg-directory) {
+  min-height: 100vh;
+  padding: 40px 16px 64px;
+  color: var(--text-body);
+
+  .dir-wrap {
+    max-width: 880px;
+    margin: 0 auto;
+  }
+  .dir-head h1 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 700;
+  }
+  .dir-head p {
+    margin: 8px 0 0;
+    font-size: 13px;
+    line-height: 1.7;
+    color: #6b6b73;
+  }
+  .dir-section {
+    margin-top: 28px;
+  }
+  .dir-section h2 {
+    margin: 0 0 4px;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .dir-section > p {
+    margin: 0 0 10px;
+    font-size: 12px;
+    color: #8a8a92;
+  }
+  .dir-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 10px;
+  }
+  .dir-card {
+    display: block;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: #fff;
+    border: 1px solid #e3e4e8;
+    color: inherit;
+    text-decoration: none;
+    transition:
+      border-color 0.15s ease,
+      box-shadow 0.15s ease;
+  }
+  .dir-card:hover {
+    border-color: var(--brand-red);
+    box-shadow: 0 4px 14px rgba(20, 20, 30, 0.06);
+  }
+  .dir-card strong {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .dir-card span {
+    display: block;
+    margin-top: 4px;
+    font-size: 12px;
+    line-height: 1.55;
+    color: #8a8a92;
+  }
+  .dir-card code {
+    display: block;
+    margin-top: 6px;
+    font-family: 'SFMono-Regular', Consolas, monospace;
+    font-size: 11px;
+    color: #a0a2a9;
+    overflow-wrap: anywhere;
+  }
+}
+.pg-directory {padding-left:272px}
+.pg-directory .dir-sidebar {position:fixed;left:16px;top:24px;bottom:24px;width:232px;padding:18px 12px;background:#fff;border:1px solid #e3e4e8;border-radius:16px;overflow:auto}
+.pg-directory button {font:inherit;cursor:pointer;border:0;background:transparent;color:inherit}
+.pg-directory .dir-sidebar>p {font-size:12px;color:#999}
+.pg-directory .dir-nav-row {display:flex;align-items:center;border-radius:8px;margin-top:4px;font-size:13px}
+.pg-directory .dir-nav-row>button:first-child {flex:1;text-align:left;padding:10px;min-width:0;overflow-wrap:anywhere}
+.pg-directory .dir-nav-row.active {background:#fff0ed;color:#c53129}
+.pg-directory .dir-nav-row>button:last-child {padding:8px;color:#999}
+.pg-directory .dir-section {scroll-margin-top:24px;min-height:80px;border-radius:12px}
+.pg-directory .drop-target {outline:2px dashed #cf3c32;background:#fff4f1}
+.pg-directory .dir-card-wrap {position:relative;display:flex;cursor:grab}
+.pg-directory .dir-card-wrap .dir-card {flex:1;padding-right:36px}
+.pg-directory .dir-more {position:absolute;right:7px;top:7px;padding:4px 8px}
+.pg-directory .dir-menu-mask {position:fixed;inset:0;z-index:99}
+.pg-directory .dir-menu {position:fixed;z-index:100;width:250px;padding:8px;background:white;border:1px solid #ddd;border-radius:12px;box-shadow:0 8px 32px #0002}
+.pg-directory .dir-menu>button,.pg-directory .dir-menu label {display:block;width:100%;padding:10px;text-align:left;font-size:13px}
+.pg-directory .dir-menu select {display:block;width:100%;margin-top:8px;padding:7px;border:1px solid #ddd;border-radius:6px;font:inherit}
+@media(max-width:760px){.pg-directory{padding:20px 14px}.pg-directory .dir-sidebar{position:static;width:auto;max-height:220px;margin-bottom:24px}}
+
+.pg-directory .dir-add-group {display:block;width:100%;margin-top:14px;padding:9px;border:1px dashed #cf3c32;border-radius:8px;color:#c53129;font-size:13px}
+.pg-directory .dir-nav-row>button:not(:first-child) {flex-shrink:0;padding:5px;color:#777}
+.pg-directory button:disabled {opacity:.25;cursor:not-allowed}
+.pg-directory .dir-parent-name {color:#8a8a92;font-weight:400}
+.pg-directory .dir-nav-row>button:first-child em {margin-left:6px;font-style:normal;font-size:11px;color:#a0a2a9}
+.pg-directory .dir-card-wrap.is-dragging {opacity:.4}
+.pg-directory .dir-card-wrap.drop-before::before,.pg-directory .dir-card-wrap.drop-after::after {content:'';position:absolute;top:4px;bottom:4px;width:3px;border-radius:2px;background:#cf3c32}
+.pg-directory .dir-card-wrap.drop-before::before {left:-7px}
+.pg-directory .dir-card-wrap.drop-after::after {right:-7px}

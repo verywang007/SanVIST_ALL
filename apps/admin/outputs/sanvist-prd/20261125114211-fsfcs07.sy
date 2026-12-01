@@ -1,0 +1,7344 @@
+{
+  "Type": "NodeDocument",
+  "ID": "20261125114211-fsfcs07",
+  "Properties": {
+    "id": "20261125114211-fsfcs07",
+    "updated": "20261125114211",
+    "title": "SanVIST 账户开通与设备绑定审批 PRD",
+    "type": "doc",
+    "icon": "1f4cb"
+  },
+  "Spec": "2",
+  "Children": [
+    {
+      "Type": "NodeTable",
+      "ID": "20261125114211-aj7cef6",
+      "Properties": {
+        "id": "20261125114211-aj7cef6",
+        "updated": "20261125114211"
+      },
+      "TableAligns": [
+        0,
+        0
+      ],
+      "Children": [
+        {
+          "Type": "NodeTableHead",
+          "Data": "thead",
+          "Children": [
+            {
+              "Type": "NodeTableRow",
+              "Data": "tr",
+              "Children": [
+                {
+                  "Type": "NodeTableCell",
+                  "Data": "th",
+                  "Children": [
+                    {
+                      "Type": "NodeText",
+                      "Data": "项目"
+                    }
+                  ]
+                },
+                {
+                  "Type": "NodeTableCell",
+                  "Data": "th",
+                  "Children": [
+                    {
+                      "Type": "NodeText",
+                      "Data": "内容"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "版本"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "V1.0 评审稿"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "日期"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "2026-11-25"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "产品范围"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "SanVIST 后管、SanVIST 用户端、飞书、IMP、D365"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "后管入口"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "系统管理 → 用户管理 → 子账户管理"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "核心目标"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "统一域账户开通审批，并让设备审批人在飞书内完成设备绑定审核"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "需求依据"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "本次需求描述、已确认的三条泳道流程，以及现有系统管理用户管理页面规格"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "评审说明"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "已明确需求直接作为约束；交互与异常处理补全列为建议规则；参数及跨系统口径见第 13 节"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Type": "NodeHeading",
+      "ID": "20261125114211-df6ngfi",
+      "Properties": {
+        "id": "20261125114211-df6ngfi",
+        "updated": "20261125114211"
+      },
+      "HeadingLevel": 2,
+      "Children": [
+        {
+          "Type": "NodeText",
+          "Data": "1 需求背景与目标"
+        }
+      ]
+    },
+    {
+      "Type": "NodeParagraph",
+      "ID": "20261125114211-h34mtu9",
+      "Properties": {
+        "id": "20261125114211-h34mtu9",
+        "updated": "20261125114211"
+      },
+      "Children": [
+        {
+          "Type": "NodeText",
+          "Data": "子账户需要与企业域身份、飞书身份建立关联，账户开通必须经过 IMP 审批。管理员需要从飞书批量选择员工，减少逐个录入；D365 开机订单中服务工程师变更后，也需要为新的审核人发起账户开通申请。"
+        }
+      ]
+    },
+    {
+      "Type": "NodeParagraph",
+      "ID": "20261125114211-yzr012h",
+      "Properties": {
+        "id": "20261125114211-yzr012h",
+        "updated": "20261125114211"
+      },
+      "Children": [
+        {
+          "Type": "NodeText",
+          "Data": "用户申请绑定设备时，由设备对应的服务工程师进行审核。系统应将待办发送到飞书，支持在飞书内完成通过或驳回；未处理时循环提醒，超期后交由对应工程师的上级管理者处理。审批通过且绑定授权成功后，用户方可正常查看设备。"
+        }
+      ]
+    },
+    {
+      "Type": "NodeHeading",
+      "ID": "20261125114211-7ieh58g",
+      "Properties": {
+        "id": "20261125114211-7ieh58g",
+        "updated": "20261125114211"
+      },
+      "HeadingLevel": 3,
+      "Children": [
+        {
+          "Type": "NodeText",
+          "Data": "1.1 本期目标"
+        }
+      ]
+    },
+    {
+      "Type": "NodeList",
+      "ID": "20261125114211-06ov1nw",
+      "Properties": {
+        "id": "20261125114211-06ov1nw",
+        "updated": "20261125114211"
+      },
+      "ListData": {},
+      "Children": [
+        {
+          "Type": "NodeListItem",
+          "ID": "20261125114211-s9dwhc6",
+          "Properties": {
+            "id": "20261125114211-s9dwhc6",
+            "updated": "20261125114211"
+          },
+          "ListData": {
+            "BulletChar": 42,
+            "Marker": "Kg=="
+          },
+          "Children": [
+            {
+              "Type": "NodeParagraph",
+              "ID": "20261125114211-7z0hwp9",
+              "Properties": {
+                "id": "20261125114211-7z0hwp9",
+                "updated": "20261125114211"
+              },
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "支持单个添加账户时绑定飞书，并将域账户作为登录账户。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeListItem",
+          "ID": "20261125114211-v0125t6",
+          "Properties": {
+            "id": "20261125114211-v0125t6",
+            "updated": "20261125114211"
+          },
+          "ListData": {
+            "BulletChar": 42,
+            "Marker": "Kg=="
+          },
+          "Children": [
+            {
+              "Type": "NodeParagraph",
+              "ID": "20261125114211-7ts47hm",
+              "Properties": {
+                "id": "20261125114211-7ts47hm",
+                "updated": "20261125114211"
+              },
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "新增批量添加账户，支持从飞书选择多个域账户并提交 IMP 审批。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeListItem",
+          "ID": "20261125114211-zkzdhex",
+          "Properties": {
+            "id": "20261125114211-zkzdhex",
+            "updated": "20261125114211"
+          },
+          "ListData": {
+            "BulletChar": 42,
+            "Marker": "Kg=="
+          },
+          "Children": [
+            {
+              "Type": "NodeParagraph",
+              "ID": "20261125114211-s96alfh",
+              "Properties": {
+                "id": "20261125114211-s96alfh",
+                "updated": "20261125114211"
+              },
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "支持 D365 开机单关联服务工程师变更后，自动提交新工程师账户开通申请。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeListItem",
+          "ID": "20261125114211-7zihfwu",
+          "Properties": {
+            "id": "20261125114211-7zihfwu",
+            "updated": "20261125114211"
+          },
+          "ListData": {
+            "BulletChar": 42,
+            "Marker": "Kg=="
+          },
+          "Children": [
+            {
+              "Type": "NodeParagraph",
+              "ID": "20261125114211-kk4d8mi",
+              "Properties": {
+                "id": "20261125114211-kk4d8mi",
+                "updated": "20261125114211"
+              },
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "支持设备绑定审批飞书通知、循环提醒、超时升级与飞书内直接审批。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeListItem",
+          "ID": "20261125114211-dhpzwm9",
+          "Properties": {
+            "id": "20261125114211-dhpzwm9",
+            "updated": "20261125114211"
+          },
+          "ListData": {
+            "BulletChar": 42,
+            "Marker": "Kg=="
+          },
+          "Children": [
+            {
+              "Type": "NodeParagraph",
+              "ID": "20261125114211-xfkg9g1",
+              "Properties": {
+                "id": "20261125114211-xfkg9g1",
+                "updated": "20261125114211"
+              },
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "支持申请状态、账户开通状态、消息发送状态及审批操作的追踪。"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Type": "NodeHeading",
+      "ID": "20261125114211-i2o051i",
+      "Properties": {
+        "id": "20261125114211-i2o051i",
+        "updated": "20261125114211"
+      },
+      "HeadingLevel": 3,
+      "Children": [
+        {
+          "Type": "NodeText",
+          "Data": "1.2 业务边界"
+        }
+      ]
+    },
+    {
+      "Type": "NodeParagraph",
+      "ID": "20261125114211-4c549xn",
+      "Properties": {
+        "id": "20261125114211-4c549xn",
+        "updated": "20261125114211"
+      },
+      "Children": [
+        {
+          "Type": "NodeText",
+          "Data": "账户开通审批由 IMP 承担；设备绑定审批由服务工程师及其上级通过飞书处理。两类审批分别建单、分别记录状态，IMP 开通通过不代表用户设备绑定已通过。"
+        }
+      ]
+    },
+    {
+      "Type": "NodeParagraph",
+      "ID": "20261125114211-ulru6v4",
+      "Properties": {
+        "id": "20261125114211-ulru6v4",
+        "updated": "20261125114211"
+      },
+      "Children": [
+        {
+          "Type": "NodeText",
+          "Data": "本次需求的设备审批人通过 SanVIST 平台已保存的设备编号与服务工程师关联关系确定，无需在每次用户提交时实时查询 D365。D365 仍是开机订单服务工程师变更事件的来源。"
+        }
+      ]
+    },
+    {
+      "Type": "NodeParagraph",
+      "ID": "20261125114211-1hr7l73",
+      "Properties": {
+        "id": "20261125114211-1hr7l73",
+        "updated": "20261125114211"
+      },
+      "Children": [
+        {
+          "Type": "NodeText",
+          "Data": "本期不延伸定义原工程师账户注销、冻结、全量权限回收及已有客户设备绑定权限迁移；相关影响须评审确认，不随新账户申请自动执行。"
+        }
+      ]
+    },
+    {
+      "Type": "NodeHeading",
+      "ID": "20261125114211-1r87st1",
+      "Properties": {
+        "id": "20261125114211-1r87st1",
+        "updated": "20261125114211"
+      },
+      "HeadingLevel": 2,
+      "Children": [
+        {
+          "Type": "NodeText",
+          "Data": "2 角色与系统职责"
+        }
+      ]
+    },
+    {
+      "Type": "NodeTable",
+      "ID": "20261125114211-7qucvex",
+      "Properties": {
+        "id": "20261125114211-7qucvex",
+        "updated": "20261125114211"
+      },
+      "TableAligns": [
+        0,
+        0
+      ],
+      "Children": [
+        {
+          "Type": "NodeTableHead",
+          "Data": "thead",
+          "Children": [
+            {
+              "Type": "NodeTableRow",
+              "Data": "tr",
+              "Children": [
+                {
+                  "Type": "NodeTableCell",
+                  "Data": "th",
+                  "Children": [
+                    {
+                      "Type": "NodeText",
+                      "Data": "角色或系统"
+                    }
+                  ]
+                },
+                {
+                  "Type": "NodeTableCell",
+                  "Data": "th",
+                  "Children": [
+                    {
+                      "Type": "NodeText",
+                      "Data": "职责"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "后管管理员"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "选择飞书人员，补齐账户开通资料，提交单个或批量申请，跟踪结果与失败重试"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "SanVIST 用户"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "提交设备绑定申请，查看申请状态和处理结果"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "服务工程师"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "在飞书中查看本人有权处理的设备绑定申请，执行通过或驳回"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "上级管理者"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "接收超时升级审批，在飞书中处理升级的设备绑定申请"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "SanVIST 平台"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "维护身份映射与设备工程师关联，管理申请、结果回传、账户创建、设备授权和提醒调度"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "飞书"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "提供人员选择与身份关联能力，承载审批消息及审批交互"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "IMP"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "接收账户开通申请，完成审批并返回通过或拒绝结果"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "D365"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "在开机单场景产生工程师变更事件，提交新工程师域账户、开通平台与权限信息"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Type": "NodeHeading",
+      "ID": "20261125114211-vvrx6bf",
+      "Properties": {
+        "id": "20261125114211-vvrx6bf",
+        "updated": "20261125114211"
+      },
+      "HeadingLevel": 2,
+      "Children": [
+        {
+          "Type": "NodeText",
+          "Data": "3 总体流程与泳道图"
+        }
+      ]
+    },
+    {
+      "Type": "NodeHeading",
+      "ID": "20261125114211-t3du22j",
+      "Properties": {
+        "id": "20261125114211-t3du22j",
+        "updated": "20261125114211"
+      },
+      "HeadingLevel": 3,
+      "Children": [
+        {
+          "Type": "NodeText",
+          "Data": "3.1 流程一 后管单个或批量创建账户"
+        }
+      ]
+    },
+    {
+      "Type": "NodeParagraph",
+      "ID": "20261125114211-ds0oj3u",
+      "Properties": {
+        "id": "20261125114211-ds0oj3u",
+        "updated": "20261125114211"
+      },
+      "Children": [
+        {
+          "Type": "NodeText",
+          "Data": "管理员进入子账户管理，单个添加时绑定飞书，批量添加时从飞书选择多名人员。每个待创建账户均关联域账户，提交 IMP 审批。只有相应账户审批通过后，SanVIST 后管才执行账户创建；审批不通过则拒绝创建。"
+        }
+      ]
+    },
+    {
+      "Type": "NodeParagraph",
+      "ID": "20261125114211-at12ko9",
+      "Properties": {
+        "id": "20261125114211-at12ko9",
+        "updated": "20261125114211"
+      },
+      "Children": [
+        {
+          "Type": "NodeImage",
+          "Data": "span",
+          "Children": [
+            {
+              "Type": "NodeBang"
+            },
+            {
+              "Type": "NodeOpenBracket"
+            },
+            {
+              "Type": "NodeLinkText",
+              "Data": "后管单个或批量创建账户泳道图"
+            },
+            {
+              "Type": "NodeCloseBracket"
+            },
+            {
+              "Type": "NodeOpenParen"
+            },
+            {
+              "Type": "NodeLinkDest",
+              "Data": "assets/sanvist-admin-account-creation-swimlane.png"
+            },
+            {
+              "Type": "NodeCloseParen"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Type": "NodeHeading",
+      "ID": "20261125114211-gfnhape",
+      "Properties": {
+        "id": "20261125114211-gfnhape",
+        "updated": "20261125114211"
+      },
+      "HeadingLevel": 3,
+      "Children": [
+        {
+          "Type": "NodeText",
+          "Data": "3.2 流程二 D365 工程师变更触发账户开通"
+        }
+      ]
+    },
+    {
+      "Type": "NodeParagraph",
+      "ID": "20261125114211-6m3e22v",
+      "Properties": {
+        "id": "20261125114211-6m3e22v",
+        "updated": "20261125114211"
+      },
+      "Children": [
+        {
+          "Type": "NodeText",
+          "Data": "D365 开机订单中创建开机单时，关联的服务工程师发生变更，将新服务工程师域账户提交 IMP，同时携带开通平台 HZERO、权限为服务工程师。IMP 返回审批结果，SanVIST 后管据此为新的审核人开通账户或拒绝开通。"
+        }
+      ]
+    },
+    {
+      "Type": "NodeParagraph",
+      "ID": "20261125114211-59a07x0",
+      "Properties": {
+        "id": "20261125114211-59a07x0",
+        "updated": "20261125114211"
+      },
+      "Children": [
+        {
+          "Type": "NodeImage",
+          "Data": "span",
+          "Children": [
+            {
+              "Type": "NodeBang"
+            },
+            {
+              "Type": "NodeOpenBracket"
+            },
+            {
+              "Type": "NodeLinkText",
+              "Data": "D365服务工程师变更触发账户开通泳道图"
+            },
+            {
+              "Type": "NodeCloseBracket"
+            },
+            {
+              "Type": "NodeOpenParen"
+            },
+            {
+              "Type": "NodeLinkDest",
+              "Data": "assets/sanvist-d365-account-creation-swimlane.png"
+            },
+            {
+              "Type": "NodeCloseParen"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Type": "NodeParagraph",
+      "ID": "20261125114211-c7q40ct",
+      "Properties": {
+        "id": "20261125114211-c7q40ct",
+        "updated": "20261125114211"
+      },
+      "Children": [
+        {
+          "Type": "NodeText",
+          "Data": "触发边界以本次描述的“创建开机单时工程师发生变更”为准。已保存、已完成开机单后续修改是否同样触发，见待确认项 Q06。"
+        }
+      ]
+    },
+    {
+      "Type": "NodeHeading",
+      "ID": "20261125114211-gmqqzlt",
+      "Properties": {
+        "id": "20261125114211-gmqqzlt",
+        "updated": "20261125114211"
+      },
+      "HeadingLevel": 3,
+      "Children": [
+        {
+          "Type": "NodeText",
+          "Data": "3.3 流程三 用户设备绑定与飞书审批"
+        }
+      ]
+    },
+    {
+      "Type": "NodeParagraph",
+      "ID": "20261125114211-dcfi0rj",
+      "Properties": {
+        "id": "20261125114211-dcfi0rj",
+        "updated": "20261125114211"
+      },
+      "Children": [
+        {
+          "Type": "NodeText",
+          "Data": "用户提交绑定申请 → SanVIST 读取已有设备与工程师关联 → 发送飞书审批消息 → 工程师直接审批。未处理时按提醒周期反复发送；超过升级时限后，发送至对应工程师的上级管理者处理。通过后完成绑定授权，驳回则维持无本次设备访问权限。"
+        }
+      ]
+    },
+    {
+      "Type": "NodeParagraph",
+      "ID": "20261125114211-oasglnr",
+      "Properties": {
+        "id": "20261125114211-oasglnr",
+        "updated": "20261125114211"
+      },
+      "Children": [
+        {
+          "Type": "NodeImage",
+          "Data": "span",
+          "Children": [
+            {
+              "Type": "NodeBang"
+            },
+            {
+              "Type": "NodeOpenBracket"
+            },
+            {
+              "Type": "NodeLinkText",
+              "Data": "用户设备绑定飞书审批泳道图"
+            },
+            {
+              "Type": "NodeCloseBracket"
+            },
+            {
+              "Type": "NodeOpenParen"
+            },
+            {
+              "Type": "NodeLinkDest",
+              "Data": "assets/sanvist-device-binding-swimlane.png"
+            },
+            {
+              "Type": "NodeCloseParen"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Type": "NodeParagraph",
+      "ID": "20261125114211-9dcgkwz",
+      "Properties": {
+        "id": "20261125114211-9dcgkwz",
+        "updated": "20261125114211"
+      },
+      "Children": [
+        {
+          "Type": "NodeText",
+          "Data": "图中“再次发送飞书提醒 → 继续等待审批”按本次最新需求扩展为循环：未到升级时限且申请仍待处理时，每到下一提醒时间重复执行。原图只展开一次提醒，执行规则以第 7 节为准。"
+        }
+      ]
+    },
+    {
+      "Type": "NodeHeading",
+      "ID": "20261125114211-01k0xl9",
+      "Properties": {
+        "id": "20261125114211-01k0xl9",
+        "updated": "20261125114211"
+      },
+      "HeadingLevel": 2,
+      "Children": [
+        {
+          "Type": "NodeText",
+          "Data": "4 子账户管理页面需求"
+        }
+      ]
+    },
+    {
+      "Type": "NodeHeading",
+      "ID": "20261125114211-t7ivtaz",
+      "Properties": {
+        "id": "20261125114211-t7ivtaz",
+        "updated": "20261125114211"
+      },
+      "HeadingLevel": 3,
+      "Children": [
+        {
+          "Type": "NodeText",
+          "Data": "4.1 页面结构与入口"
+        }
+      ]
+    },
+    {
+      "Type": "NodeParagraph",
+      "ID": "20261125114211-jindubu",
+      "Properties": {
+        "id": "20261125114211-jindubu",
+        "updated": "20261125114211"
+      },
+      "Children": [
+        {
+          "Type": "NodeText",
+          "Data": "在“系统管理 → 用户管理 → 子账户管理”实施。现有工具栏包含导出、权限导入、角色导入、账户导入、新建；保留现有账户维护结构，新增“批量添加账户”，并在现有“新建”抽屉增加“绑定飞书”操作。"
+        }
+      ]
+    },
+    {
+      "Type": "NodeParagraph",
+      "ID": "20261125114211-ng4c560",
+      "Properties": {
+        "id": "20261125114211-ng4c560",
+        "updated": "20261125114211"
+      },
+      "Children": [
+        {
+          "Type": "NodeText",
+          "Data": "建议在本页增加“开通申请”页签，与“账户列表”区分。未通过 IMP 的申请只存在于申请记录中，不作为可用账户加入账户列表。不得以“保存成功”替代“已提交审批”。"
+        }
+      ]
+    },
+    {
+      "Type": "NodeTable",
+      "ID": "20261125114211-fykii7w",
+      "Properties": {
+        "id": "20261125114211-fykii7w",
+        "updated": "20261125114211"
+      },
+      "TableAligns": [
+        0,
+        0
+      ],
+      "Children": [
+        {
+          "Type": "NodeTableHead",
+          "Data": "thead",
+          "Children": [
+            {
+              "Type": "NodeTableRow",
+              "Data": "tr",
+              "Children": [
+                {
+                  "Type": "NodeTableCell",
+                  "Data": "th",
+                  "Children": [
+                    {
+                      "Type": "NodeText",
+                      "Data": "区域"
+                    }
+                  ]
+                },
+                {
+                  "Type": "NodeTableCell",
+                  "Data": "th",
+                  "Children": [
+                    {
+                      "Type": "NodeText",
+                      "Data": "内容与行为"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "账户列表"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "现有账号、名称、邮箱、手机、有效日期、员工信息、冻结及操作；建议补充飞书绑定状态、域账户"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "工具栏"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "新增批量添加账户；新建继续作为单个添加入口"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "开通申请查询"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "申请单号、域账户、姓名、来源、审批状态、开通状态、提交时间范围"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "开通申请列表"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "申请单号、批次号、域账户、姓名、来源、申请角色、IMP 单号、审批状态、开通状态、提交时间、失败原因、操作"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "申请详情"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "人员信息、飞书关联、目标平台及角色、来源信息、审批结果、开通结果、时间线与操作记录"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "条件操作"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "查看详情；提交失败可重试；审批通过但开通失败可重试开通；已拒绝可重新发起新申请"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Type": "NodeParagraph",
+      "ID": "20261125114211-eac1tzl",
+      "Properties": {
+        "id": "20261125114211-eac1tzl",
+        "updated": "20261125114211"
+      },
+      "Children": [
+        {
+          "Type": "NodeText",
+          "Data": "账户导入、角色导入、权限导入若可直接增加账户或授予本需求涉及的开通权限，也必须遵守 IMP 审批约束，不能形成绕过入口。是否本期覆盖这些历史入口见 Q12。"
+        }
+      ]
+    },
+    {
+      "Type": "NodeHeading",
+      "ID": "20261125114211-61vfglm",
+      "Properties": {
+        "id": "20261125114211-61vfglm",
+        "updated": "20261125114211"
+      },
+      "HeadingLevel": 3,
+      "Children": [
+        {
+          "Type": "NodeText",
+          "Data": "4.2 单个添加账户"
+        }
+      ]
+    },
+    {
+      "Type": "NodeList",
+      "ID": "20261125114211-rou8vz7",
+      "Properties": {
+        "id": "20261125114211-rou8vz7",
+        "updated": "20261125114211"
+      },
+      "ListData": {
+        "Typ": 1,
+        "Start": 1,
+        "Delimiter": 46
+      },
+      "Children": [
+        {
+          "Type": "NodeListItem",
+          "ID": "20261125114211-lzpxik4",
+          "Properties": {
+            "id": "20261125114211-lzpxik4",
+            "updated": "20261125114211"
+          },
+          "ListData": {
+            "Typ": 1,
+            "Delimiter": 46,
+            "Num": 1,
+            "Marker": "MS4="
+          },
+          "Children": [
+            {
+              "Type": "NodeParagraph",
+              "ID": "20261125114211-gn87xs4",
+              "Properties": {
+                "id": "20261125114211-gn87xs4",
+                "updated": "20261125114211"
+              },
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "点击“新建”，在抽屉中点击“绑定飞书”。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeListItem",
+          "ID": "20261125114211-qnhlpli",
+          "Properties": {
+            "id": "20261125114211-qnhlpli",
+            "updated": "20261125114211"
+          },
+          "ListData": {
+            "Typ": 1,
+            "Delimiter": 46,
+            "Num": 2,
+            "Marker": "Mi4="
+          },
+          "Children": [
+            {
+              "Type": "NodeParagraph",
+              "ID": "20261125114211-x7fjc38",
+              "Properties": {
+                "id": "20261125114211-x7fjc38",
+                "updated": "20261125114211"
+              },
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "打开飞书人员选择器，选择一名人员，返回其域账户与可用的员工基础信息。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeListItem",
+          "ID": "20261125114211-swroyd1",
+          "Properties": {
+            "id": "20261125114211-swroyd1",
+            "updated": "20261125114211"
+          },
+          "ListData": {
+            "Typ": 1,
+            "Delimiter": 46,
+            "Num": 3,
+            "Marker": "My4="
+          },
+          "Children": [
+            {
+              "Type": "NodeParagraph",
+              "ID": "20261125114211-1f9jqrq",
+              "Properties": {
+                "id": "20261125114211-1f9jqrq",
+                "updated": "20261125114211"
+              },
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "登录账户使用返回的域账户，建立域账户、飞书身份、员工身份之间的映射。绑定只表示身份关联，不要求用户另行跳转后管完成设备审批。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeListItem",
+          "ID": "20261125114211-2y606xi",
+          "Properties": {
+            "id": "20261125114211-2y606xi",
+            "updated": "20261125114211"
+          },
+          "ListData": {
+            "Typ": 1,
+            "Delimiter": 46,
+            "Num": 4,
+            "Marker": "NC4="
+          },
+          "Children": [
+            {
+              "Type": "NodeParagraph",
+              "ID": "20261125114211-jkdb182",
+              "Properties": {
+                "id": "20261125114211-jkdb182",
+                "updated": "20261125114211"
+              },
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "管理员补充有效期和申请角色等资料，校验通过后点击“提交 IMP 审批”。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeListItem",
+          "ID": "20261125114211-1lpto9y",
+          "Properties": {
+            "id": "20261125114211-1lpto9y",
+            "updated": "20261125114211"
+          },
+          "ListData": {
+            "Typ": 1,
+            "Delimiter": 46,
+            "Num": 5,
+            "Marker": "NS4="
+          },
+          "Children": [
+            {
+              "Type": "NodeParagraph",
+              "ID": "20261125114211-broyiq1",
+              "Properties": {
+                "id": "20261125114211-broyiq1",
+                "updated": "20261125114211"
+              },
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "显示申请记录与 IMP 审批状态；通过后创建账户，拒绝则不创建。"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Type": "NodeTable",
+      "ID": "20261125114211-4tdqjmb",
+      "Properties": {
+        "id": "20261125114211-4tdqjmb",
+        "updated": "20261125114211"
+      },
+      "TableAligns": [
+        0,
+        0,
+        0
+      ],
+      "Children": [
+        {
+          "Type": "NodeTableHead",
+          "Data": "thead",
+          "Children": [
+            {
+              "Type": "NodeTableRow",
+              "Data": "tr",
+              "Children": [
+                {
+                  "Type": "NodeTableCell",
+                  "Data": "th",
+                  "Children": [
+                    {
+                      "Type": "NodeText",
+                      "Data": "字段"
+                    }
+                  ]
+                },
+                {
+                  "Type": "NodeTableCell",
+                  "Data": "th",
+                  "Children": [
+                    {
+                      "Type": "NodeText",
+                      "Data": "必填"
+                    }
+                  ]
+                },
+                {
+                  "Type": "NodeTableCell",
+                  "Data": "th",
+                  "Children": [
+                    {
+                      "Type": "NodeText",
+                      "Data": "规则"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "绑定飞书"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "是"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "通过人员选择完成；单次仅选择一人；展示姓名及域账户供管理员核对"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "登录账户"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "是"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "使用选定人员的域账户；建议只读，换绑人员后重新回填"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "姓名、员工编码"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "姓名必填"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "由飞书或已建立的员工映射回填；不能可靠回填的字段提示补齐"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "飞书人员标识"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "是"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "系统保存用于身份关联与消息发送的稳定标识；前台无需展示原始标识"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "邮箱、手机"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "沿用现有规则"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "有数据则回填；不作为唯一身份关联依据"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "申请角色、租户"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "按角色要求"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "仅可选择管理员有权申请的角色；沿用现有角色范围"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "有效日期从"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "是"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "沿用现有账户字段；过审时已超有效期的处理见 Q10"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "有效日期至"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "否"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "不早于有效日期从"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "开通平台"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "是"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "系统随申请提交；手工入口平台编码与角色映射须经 IMP 确认，不直接套用 D365 固定值"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Type": "NodeParagraph",
+      "ID": "20261125114211-ji02aab",
+      "Properties": {
+        "id": "20261125114211-ji02aab",
+        "updated": "20261125114211"
+      },
+      "Children": [
+        {
+          "Type": "NodeText",
+          "Data": "域账户登录的密码来源沿用企业身份认证策略；是否隐藏原抽屉密码项须确认，不能将“绑定飞书”理解为新设一套密码。"
+        }
+      ]
+    },
+    {
+      "Type": "NodeHeading",
+      "ID": "20261125114211-sg1rifp",
+      "Properties": {
+        "id": "20261125114211-sg1rifp",
+        "updated": "20261125114211"
+      },
+      "HeadingLevel": 3,
+      "Children": [
+        {
+          "Type": "NodeText",
+          "Data": "4.3 批量添加账户"
+        }
+      ]
+    },
+    {
+      "Type": "NodeList",
+      "ID": "20261125114211-txrkmvi",
+      "Properties": {
+        "id": "20261125114211-txrkmvi",
+        "updated": "20261125114211"
+      },
+      "ListData": {
+        "Typ": 1,
+        "Start": 1,
+        "Delimiter": 46
+      },
+      "Children": [
+        {
+          "Type": "NodeListItem",
+          "ID": "20261125114211-kkz7onj",
+          "Properties": {
+            "id": "20261125114211-kkz7onj",
+            "updated": "20261125114211"
+          },
+          "ListData": {
+            "Typ": 1,
+            "Delimiter": 46,
+            "Num": 1,
+            "Marker": "MS4="
+          },
+          "Children": [
+            {
+              "Type": "NodeParagraph",
+              "ID": "20261125114211-lwn4l5y",
+              "Properties": {
+                "id": "20261125114211-lwn4l5y",
+                "updated": "20261125114211"
+              },
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "点击“批量添加账户”，打开飞书人员选择器，支持按人员姓名、员工编码或域账户检索并多选。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeListItem",
+          "ID": "20261125114211-vcbljuc",
+          "Properties": {
+            "id": "20261125114211-vcbljuc",
+            "updated": "20261125114211"
+          },
+          "ListData": {
+            "Typ": 1,
+            "Delimiter": 46,
+            "Num": 2,
+            "Marker": "Mi4="
+          },
+          "Children": [
+            {
+              "Type": "NodeParagraph",
+              "ID": "20261125114211-s8pikiv",
+              "Properties": {
+                "id": "20261125114211-s8pikiv",
+                "updated": "20261125114211"
+              },
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "选择完成后显示待添加清单，包括姓名、域账户、员工编码、飞书绑定状态、申请角色和校验结果。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeListItem",
+          "ID": "20261125114211-bros0aq",
+          "Properties": {
+            "id": "20261125114211-bros0aq",
+            "updated": "20261125114211"
+          },
+          "ListData": {
+            "Typ": 1,
+            "Delimiter": 46,
+            "Num": 3,
+            "Marker": "My4="
+          },
+          "Children": [
+            {
+              "Type": "NodeParagraph",
+              "ID": "20261125114211-lkylndk",
+              "Properties": {
+                "id": "20261125114211-lkylndk",
+                "updated": "20261125114211"
+              },
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "支持移除人员；建议支持统一设置角色与有效期，再逐项核对。批量上限与飞书选择器能力见 Q03。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeListItem",
+          "ID": "20261125114211-bor81uw",
+          "Properties": {
+            "id": "20261125114211-bor81uw",
+            "updated": "20261125114211"
+          },
+          "ListData": {
+            "Typ": 1,
+            "Delimiter": 46,
+            "Num": 4,
+            "Marker": "NC4="
+          },
+          "Children": [
+            {
+              "Type": "NodeParagraph",
+              "ID": "20261125114211-ffhfp9h",
+              "Properties": {
+                "id": "20261125114211-ffhfp9h",
+                "updated": "20261125114211"
+              },
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "提交前逐项校验。建议发现错误时明确定位行并阻止本次提交，管理员修正或移除异常项后提交有效清单。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeListItem",
+          "ID": "20261125114211-b2r95s0",
+          "Properties": {
+            "id": "20261125114211-b2r95s0",
+            "updated": "20261125114211"
+          },
+          "ListData": {
+            "Typ": 1,
+            "Delimiter": 46,
+            "Num": 5,
+            "Marker": "NS4="
+          },
+          "Children": [
+            {
+              "Type": "NodeParagraph",
+              "ID": "20261125114211-xrfh07y",
+              "Properties": {
+                "id": "20261125114211-xrfh07y",
+                "updated": "20261125114211"
+              },
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "提交后生成批次记录及人员明细。每人可追踪 IMP 审批结果和开通结果，不允许将“批次提交成功”显示为“全部账户创建成功”。"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Type": "NodeParagraph",
+      "ID": "20261125114211-f70k4hx",
+      "Properties": {
+        "id": "20261125114211-f70k4hx",
+        "updated": "20261125114211"
+      },
+      "Children": [
+        {
+          "Type": "NodeText",
+          "Data": "同一选择列表去重；无域账户、无法建立飞书身份映射、已存在账户、已有相同开通申请处理中均需给出明确结果。IMP 以整批还是逐人建审批单待接口确认；无论采用哪种方式，SanVIST 都应有人员级结果明细。"
+        }
+      ]
+    },
+    {
+      "Type": "NodeHeading",
+      "ID": "20261125114211-16kbjxb",
+      "Properties": {
+        "id": "20261125114211-16kbjxb",
+        "updated": "20261125114211"
+      },
+      "HeadingLevel": 2,
+      "Children": [
+        {
+          "Type": "NodeText",
+          "Data": "5 IMP 账户开通规则"
+        }
+      ]
+    },
+    {
+      "Type": "NodeHeading",
+      "ID": "20261125114211-34jgurl",
+      "Properties": {
+        "id": "20261125114211-34jgurl",
+        "updated": "20261125114211"
+      },
+      "HeadingLevel": 3,
+      "Children": [
+        {
+          "Type": "NodeText",
+          "Data": "5.1 审批与开通分离"
+        }
+      ]
+    },
+    {
+      "Type": "NodeTable",
+      "ID": "20261125114211-io3bvvb",
+      "Properties": {
+        "id": "20261125114211-io3bvvb",
+        "updated": "20261125114211"
+      },
+      "TableAligns": [
+        0,
+        0,
+        0
+      ],
+      "Children": [
+        {
+          "Type": "NodeTableHead",
+          "Data": "thead",
+          "Children": [
+            {
+              "Type": "NodeTableRow",
+              "Data": "tr",
+              "Children": [
+                {
+                  "Type": "NodeTableCell",
+                  "Data": "th",
+                  "Children": [
+                    {
+                      "Type": "NodeText",
+                      "Data": "阶段"
+                    }
+                  ]
+                },
+                {
+                  "Type": "NodeTableCell",
+                  "Data": "th",
+                  "Children": [
+                    {
+                      "Type": "NodeText",
+                      "Data": "状态"
+                    }
+                  ]
+                },
+                {
+                  "Type": "NodeTableCell",
+                  "Data": "th",
+                  "Children": [
+                    {
+                      "Type": "NodeText",
+                      "Data": "行为"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "申请提交"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "提交中、提交失败"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "提交成功才进入待审批；失败保留数据并允许重试"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "IMP 审批"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "待审批、已通过、已拒绝"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "以 IMP 有效结果为准；未通过前不创建可用账户"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "SanVIST 开通"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "未执行、开通中、已开通、开通失败"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "仅在已通过后执行；开通失败不回写为审批拒绝"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Type": "NodeParagraph",
+      "ID": "20261125114211-7dac0k3",
+      "Properties": {
+        "id": "20261125114211-7dac0k3",
+        "updated": "20261125114211"
+      },
+      "Children": [
+        {
+          "Type": "NodeText",
+          "Data": "建议状态流转：提交中 → 待审批 → 已通过 → 开通中 → 已开通；待审批 → 已拒绝；提交失败重试仍对应原申请；开通失败重试仅重试开通步骤。"
+        }
+      ]
+    },
+    {
+      "Type": "NodeHeading",
+      "ID": "20261125114211-kta8jrc",
+      "Properties": {
+        "id": "20261125114211-kta8jrc",
+        "updated": "20261125114211"
+      },
+      "HeadingLevel": 3,
+      "Children": [
+        {
+          "Type": "NodeText",
+          "Data": "5.2 统一规则"
+        }
+      ]
+    },
+    {
+      "Type": "NodeList",
+      "ID": "20261125114211-ubosokk",
+      "Properties": {
+        "id": "20261125114211-ubosokk",
+        "updated": "20261125114211"
+      },
+      "ListData": {},
+      "Children": [
+        {
+          "Type": "NodeListItem",
+          "ID": "20261125114211-l4jgiuw",
+          "Properties": {
+            "id": "20261125114211-l4jgiuw",
+            "updated": "20261125114211"
+          },
+          "ListData": {
+            "BulletChar": 42,
+            "Marker": "Kg=="
+          },
+          "Children": [
+            {
+              "Type": "NodeParagraph",
+              "ID": "20261125114211-6z9fqf6",
+              "Properties": {
+                "id": "20261125114211-6z9fqf6",
+                "updated": "20261125114211"
+              },
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "每个账户必须有域账户与可用于飞书处理的身份映射；身份未匹配时进入异常处理，不创建空身份账户。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeListItem",
+          "ID": "20261125114211-5uxy0te",
+          "Properties": {
+            "id": "20261125114211-5uxy0te",
+            "updated": "20261125114211"
+          },
+          "ListData": {
+            "BulletChar": 42,
+            "Marker": "Kg=="
+          },
+          "Children": [
+            {
+              "Type": "NodeParagraph",
+              "ID": "20261125114211-vzegexr",
+              "Properties": {
+                "id": "20261125114211-vzegexr",
+                "updated": "20261125114211"
+              },
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "重复提交、IMP 重复回传或网络重试，不应创建多个账户或重复授予角色。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeListItem",
+          "ID": "20261125114211-vvff0c3",
+          "Properties": {
+            "id": "20261125114211-vvff0c3",
+            "updated": "20261125114211"
+          },
+          "ListData": {
+            "BulletChar": 42,
+            "Marker": "Kg=="
+          },
+          "Children": [
+            {
+              "Type": "NodeParagraph",
+              "ID": "20261125114211-455pf44",
+              "Properties": {
+                "id": "20261125114211-455pf44",
+                "updated": "20261125114211"
+              },
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "IMP 已拒绝的申请不能通过“重试开通”绕过；重新申请必须生成新的审批记录并关联原记录。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeListItem",
+          "ID": "20261125114211-kt9y3ra",
+          "Properties": {
+            "id": "20261125114211-kt9y3ra",
+            "updated": "20261125114211"
+          },
+          "ListData": {
+            "BulletChar": 42,
+            "Marker": "Kg=="
+          },
+          "Children": [
+            {
+              "Type": "NodeParagraph",
+              "ID": "20261125114211-0xqrol3",
+              "Properties": {
+                "id": "20261125114211-0xqrol3",
+                "updated": "20261125114211"
+              },
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "已存在且已具备所需角色的账户，建议记录“无需重复开通”；已存在但缺少角色时走权限申请规则，不新建同名账户。具体 IMP 单型见 Q04。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeListItem",
+          "ID": "20261125114211-26d2bvn",
+          "Properties": {
+            "id": "20261125114211-26d2bvn",
+            "updated": "20261125114211"
+          },
+          "ListData": {
+            "BulletChar": 42,
+            "Marker": "Kg=="
+          },
+          "Children": [
+            {
+              "Type": "NodeParagraph",
+              "ID": "20261125114211-5bvie84",
+              "Properties": {
+                "id": "20261125114211-5bvie84",
+                "updated": "20261125114211"
+              },
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "账户存在、冻结状态、目标角色和设备审批资格应分别校验。已冻结账户不能因回调自动解冻。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeListItem",
+          "ID": "20261125114211-4ksemwt",
+          "Properties": {
+            "id": "20261125114211-4ksemwt",
+            "updated": "20261125114211"
+          },
+          "ListData": {
+            "BulletChar": 42,
+            "Marker": "Kg=="
+          },
+          "Children": [
+            {
+              "Type": "NodeParagraph",
+              "ID": "20261125114211-fc87t2y",
+              "Properties": {
+                "id": "20261125114211-fc87t2y",
+                "updated": "20261125114211"
+              },
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "审批详情和记录显示请求内容、审批时间、结果、原因及实际开通结果。"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Type": "NodeHeading",
+      "ID": "20261125114211-mvx2gte",
+      "Properties": {
+        "id": "20261125114211-mvx2gte",
+        "updated": "20261125114211"
+      },
+      "HeadingLevel": 3,
+      "Children": [
+        {
+          "Type": "NodeText",
+          "Data": "5.3 IMP 业务数据"
+        }
+      ]
+    },
+    {
+      "Type": "NodeParagraph",
+      "ID": "20261125114211-vlyr9lp",
+      "Properties": {
+        "id": "20261125114211-vlyr9lp",
+        "updated": "20261125114211"
+      },
+      "Children": [
+        {
+          "Type": "NodeText",
+          "Data": "以下为业务字段要求，非已约定的接口字段名称。"
+        }
+      ]
+    },
+    {
+      "Type": "NodeTable",
+      "ID": "20261125114211-ras11v1",
+      "Properties": {
+        "id": "20261125114211-ras11v1",
+        "updated": "20261125114211"
+      },
+      "TableAligns": [
+        0,
+        0,
+        0
+      ],
+      "Children": [
+        {
+          "Type": "NodeTableHead",
+          "Data": "thead",
+          "Children": [
+            {
+              "Type": "NodeTableRow",
+              "Data": "tr",
+              "Children": [
+                {
+                  "Type": "NodeTableCell",
+                  "Data": "th",
+                  "Children": [
+                    {
+                      "Type": "NodeText",
+                      "Data": "数据"
+                    }
+                  ]
+                },
+                {
+                  "Type": "NodeTableCell",
+                  "Data": "th",
+                  "Children": [
+                    {
+                      "Type": "NodeText",
+                      "Data": "手工单个或批量申请"
+                    }
+                  ]
+                },
+                {
+                  "Type": "NodeTableCell",
+                  "Data": "th",
+                  "Children": [
+                    {
+                      "Type": "NodeText",
+                      "Data": "D365 工程师变更"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "业务申请标识"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "每人申请标识；批量增加批次标识"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "变更事件标识及申请标识"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "申请来源"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "后管单个、后管批量"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "D365 开机单工程师变更"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "域账户与人员"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "所选员工域账户及身份信息"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "新服务工程师域账户及身份信息"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "开通平台"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "按已确认的手工开通映射提交"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "固定 HZERO"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "申请权限"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "管理员选择且有权申请的角色"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "固定服务工程师"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "业务关联信息"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "提交人、时间、有效期"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "开机单号、设备编号、原工程师、新工程师、变更时间或版本"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "结果回传"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "IMP 单号、结果、审批时间、原因"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "同左，并能关联至原变更事件"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Type": "NodeHeading",
+      "ID": "20261125114211-ww7688z",
+      "Properties": {
+        "id": "20261125114211-ww7688z",
+        "updated": "20261125114211"
+      },
+      "HeadingLevel": 2,
+      "Children": [
+        {
+          "Type": "NodeText",
+          "Data": "6 D365 开机单工程师变更"
+        }
+      ]
+    },
+    {
+      "Type": "NodeHeading",
+      "ID": "20261125114211-poqy6pt",
+      "Properties": {
+        "id": "20261125114211-poqy6pt",
+        "updated": "20261125114211"
+      },
+      "HeadingLevel": 3,
+      "Children": [
+        {
+          "Type": "NodeText",
+          "Data": "6.1 触发条件及处理"
+        }
+      ]
+    },
+    {
+      "Type": "NodeParagraph",
+      "ID": "20261125114211-cszj0og",
+      "Properties": {
+        "id": "20261125114211-cszj0og",
+        "updated": "20261125114211"
+      },
+      "Children": [
+        {
+          "Type": "NodeText",
+          "Data": "识别 D365 开机订单创建开机单过程中的工程师变更，以新工程师替代旧工程师的有效变更为触发。事件需能标识开机单、设备和新工程师；相同事件重传不重复建申请。未实际变更人员时，不因重复保存重复发起。"
+        }
+      ]
+    },
+    {
+      "Type": "NodeTable",
+      "ID": "20261125114211-35f5vcj",
+      "Properties": {
+        "id": "20261125114211-35f5vcj",
+        "updated": "20261125114211"
+      },
+      "TableAligns": [
+        0,
+        0,
+        0
+      ],
+      "Children": [
+        {
+          "Type": "NodeTableHead",
+          "Data": "thead",
+          "Children": [
+            {
+              "Type": "NodeTableRow",
+              "Data": "tr",
+              "Children": [
+                {
+                  "Type": "NodeTableCell",
+                  "Data": "th",
+                  "Children": [
+                    {
+                      "Type": "NodeText",
+                      "Data": "顺序"
+                    }
+                  ]
+                },
+                {
+                  "Type": "NodeTableCell",
+                  "Data": "th",
+                  "Children": [
+                    {
+                      "Type": "NodeText",
+                      "Data": "系统"
+                    }
+                  ]
+                },
+                {
+                  "Type": "NodeTableCell",
+                  "Data": "th",
+                  "Children": [
+                    {
+                      "Type": "NodeText",
+                      "Data": "处理"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "1"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "D365"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "确认有效工程师变更，取得新工程师域账户"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "2"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "D365 → IMP"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "提交开通申请：域账户、开通平台 HZERO、权限服务工程师，以及开机单和设备关联信息"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "3"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "IMP"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "执行账户开通审批，并回传审批结果"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "4"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "SanVIST 后管"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "审批通过后创建或按已存在账户规则处理，为新的审核人落实所需权限"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "5"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "SanVIST 后管"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "审批不通过则不创建账户，记录拒绝原因；实际开通失败则记录失败并支持补偿"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Type": "NodeHeading",
+      "ID": "20261125114211-k503dvk",
+      "Properties": {
+        "id": "20261125114211-k503dvk",
+        "updated": "20261125114211"
+      },
+      "HeadingLevel": 3,
+      "Children": [
+        {
+          "Type": "NodeText",
+          "Data": "6.2 工程师变更与审批资格"
+        }
+      ]
+    },
+    {
+      "Type": "NodeParagraph",
+      "ID": "20261125114211-5yzdz54",
+      "Properties": {
+        "id": "20261125114211-5yzdz54",
+        "updated": "20261125114211"
+      },
+      "Children": [
+        {
+          "Type": "NodeText",
+          "Data": "账户开通和设备工程师关联同步是两个业务动作。D365 变更后，设备与新工程师关系如何更新至 SanVIST、何时生效，属于必要联调项，不因账户创建成功而自动推定关联已经更新。"
+        }
+      ]
+    },
+    {
+      "Type": "NodeParagraph",
+      "ID": "20261125114211-39bmto3",
+      "Properties": {
+        "id": "20261125114211-39bmto3",
+        "updated": "20261125114211"
+      },
+      "Children": [
+        {
+          "Type": "NodeText",
+          "Data": "新工程师只有在账户开通及权限生效后，才可处理有权审核的设备申请。其尚未开通时不得为了完成审批绕过 IMP；已存在的设备绑定待办如何接续，按 Q07 评审。"
+        }
+      ]
+    },
+    {
+      "Type": "NodeParagraph",
+      "ID": "20261125114211-2rfqylo",
+      "Properties": {
+        "id": "20261125114211-2rfqylo",
+        "updated": "20261125114211"
+      },
+      "Children": [
+        {
+          "Type": "NodeText",
+          "Data": "建议为同设备连续变更保留版本：A → B → C 时，B 的迟到审批通过不能覆盖最新工程师 C 的设备审批归属。对已获批账户的保留或回收按单独权限规则处理，不能因其事件过时擅自删除账户。"
+        }
+      ]
+    },
+    {
+      "Type": "NodeHeading",
+      "ID": "20261125114211-aogh5vp",
+      "Properties": {
+        "id": "20261125114211-aogh5vp",
+        "updated": "20261125114211"
+      },
+      "HeadingLevel": 2,
+      "Children": [
+        {
+          "Type": "NodeText",
+          "Data": "7 用户设备绑定与循环提醒"
+        }
+      ]
+    },
+    {
+      "Type": "NodeHeading",
+      "ID": "20261125114211-868jnk2",
+      "Properties": {
+        "id": "20261125114211-868jnk2",
+        "updated": "20261125114211"
+      },
+      "HeadingLevel": 3,
+      "Children": [
+        {
+          "Type": "NodeText",
+          "Data": "7.1 申请与审批人匹配"
+        }
+      ]
+    },
+    {
+      "Type": "NodeParagraph",
+      "ID": "20261125114211-go7qj1x",
+      "Properties": {
+        "id": "20261125114211-go7qj1x",
+        "updated": "20261125114211"
+      },
+      "Children": [
+        {
+          "Type": "NodeText",
+          "Data": "用户提交设备绑定申请后，平台按设备编号查询平台已有的服务工程师关联，生成待审批记录，并向对应工程师发送飞书消息。申请应保存设备、申请人、提交时间、匹配到的工程师、当前处理人和处理状态。"
+        }
+      ]
+    },
+    {
+      "Type": "NodeParagraph",
+      "ID": "20261125114211-7tsodhy",
+      "Properties": {
+        "id": "20261125114211-7tsodhy",
+        "updated": "20261125114211"
+      },
+      "Children": [
+        {
+          "Type": "NodeText",
+          "Data": "同一用户对同一设备存在有效待审批申请时，建议返回原申请，避免重复待办。缺少工程师、飞书映射或有效审批权限时进入“审批人异常”，保留申请并提示管理人员处理，不自动通过。"
+        }
+      ]
+    },
+    {
+      "Type": "NodeHeading",
+      "ID": "20261125114211-g6eoedx",
+      "Properties": {
+        "id": "20261125114211-g6eoedx",
+        "updated": "20261125114211"
+      },
+      "HeadingLevel": 3,
+      "Children": [
+        {
+          "Type": "NodeText",
+          "Data": "7.2 提醒参数"
+        }
+      ]
+    },
+    {
+      "Type": "NodeTable",
+      "ID": "20261125114211-b5soi8v",
+      "Properties": {
+        "id": "20261125114211-b5soi8v",
+        "updated": "20261125114211"
+      },
+      "TableAligns": [
+        0,
+        0,
+        0
+      ],
+      "Children": [
+        {
+          "Type": "NodeTableHead",
+          "Data": "thead",
+          "Children": [
+            {
+              "Type": "NodeTableRow",
+              "Data": "tr",
+              "Children": [
+                {
+                  "Type": "NodeTableCell",
+                  "Data": "th",
+                  "Children": [
+                    {
+                      "Type": "NodeText",
+                      "Data": "参数"
+                    }
+                  ]
+                },
+                {
+                  "Type": "NodeTableCell",
+                  "Data": "th",
+                  "Children": [
+                    {
+                      "Type": "NodeText",
+                      "Data": "含义"
+                    }
+                  ]
+                },
+                {
+                  "Type": "NodeTableCell",
+                  "Data": "th",
+                  "Children": [
+                    {
+                      "Type": "NodeText",
+                      "Data": "规则"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "t0"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "申请计时起点"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "沿用图中口径，从平台受理申请并生成申请记录时开始"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "T1"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "首次再次提醒阈值"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "对应原图 xx 天；具体值待确认"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "R"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "循环提醒间隔"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "每隔 R 再提醒一次；具体值待确认，必须大于 0"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "T2"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "升级审批阈值"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "对应原图 XX 天；具体值待确认，须满足 T2 > T1"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "计时与发送窗口"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "自然时间或工作时间"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "工作日、节假日、免打扰及海外时区策略待确认"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Type": "NodeHeading",
+      "ID": "20261125114211-iw834sm",
+      "Properties": {
+        "id": "20261125114211-iw834sm",
+        "updated": "20261125114211"
+      },
+      "HeadingLevel": 3,
+      "Children": [
+        {
+          "Type": "NodeText",
+          "Data": "7.3 循环与升级规则"
+        }
+      ]
+    },
+    {
+      "Type": "NodeList",
+      "ID": "20261125114211-7dic862",
+      "Properties": {
+        "id": "20261125114211-7dic862",
+        "updated": "20261125114211"
+      },
+      "ListData": {
+        "Typ": 1,
+        "Start": 1,
+        "Delimiter": 46
+      },
+      "Children": [
+        {
+          "Type": "NodeListItem",
+          "ID": "20261125114211-x99n9pw",
+          "Properties": {
+            "id": "20261125114211-x99n9pw",
+            "updated": "20261125114211"
+          },
+          "ListData": {
+            "Typ": 1,
+            "Delimiter": 46,
+            "Num": 1,
+            "Marker": "MS4="
+          },
+          "Children": [
+            {
+              "Type": "NodeParagraph",
+              "ID": "20261125114211-k28us14",
+              "Properties": {
+                "id": "20261125114211-k28us14",
+                "updated": "20261125114211"
+              },
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "t0 时发送首次审批消息；发送失败不视为已送达，另记消息失败并进入重试。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeListItem",
+          "ID": "20261125114211-cbzt4rk",
+          "Properties": {
+            "id": "20261125114211-cbzt4rk",
+            "updated": "20261125114211"
+          },
+          "ListData": {
+            "Typ": 1,
+            "Delimiter": 46,
+            "Num": 2,
+            "Marker": "Mi4="
+          },
+          "Children": [
+            {
+              "Type": "NodeParagraph",
+              "ID": "20261125114211-lnnqvxh",
+              "Properties": {
+                "id": "20261125114211-lnnqvxh",
+                "updated": "20261125114211"
+              },
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "申请仍待处理且达到 t0 + T1 时，再次提醒原工程师。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeListItem",
+          "ID": "20261125114211-drj6dof",
+          "Properties": {
+            "id": "20261125114211-drj6dof",
+            "updated": "20261125114211"
+          },
+          "ListData": {
+            "Typ": 1,
+            "Delimiter": 46,
+            "Num": 3,
+            "Marker": "My4="
+          },
+          "Children": [
+            {
+              "Type": "NodeParagraph",
+              "ID": "20261125114211-vnteqxo",
+              "Properties": {
+                "id": "20261125114211-vnteqxo",
+                "updated": "20261125114211"
+              },
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "此后，在未升级且仍待处理的前提下，于 t0 + T1 + n × R 继续提醒，n 为正整数。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeListItem",
+          "ID": "20261125114211-v7lwd7i",
+          "Properties": {
+            "id": "20261125114211-v7lwd7i",
+            "updated": "20261125114211"
+          },
+          "ListData": {
+            "Typ": 1,
+            "Delimiter": 46,
+            "Num": 4,
+            "Marker": "NC4="
+          },
+          "Children": [
+            {
+              "Type": "NodeParagraph",
+              "ID": "20261125114211-d2sj9mg",
+              "Properties": {
+                "id": "20261125114211-d2sj9mg",
+                "updated": "20261125114211"
+              },
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "从 t0 起超过 T2 且仍未处理，通知对应工程师的上级管理者接手审批；不因每次提醒而重新计算 T2。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeListItem",
+          "ID": "20261125114211-ivhkvbn",
+          "Properties": {
+            "id": "20261125114211-ivhkvbn",
+            "updated": "20261125114211"
+          },
+          "ListData": {
+            "Typ": 1,
+            "Delimiter": 46,
+            "Num": 5,
+            "Marker": "NS4="
+          },
+          "Children": [
+            {
+              "Type": "NodeParagraph",
+              "ID": "20261125114211-hwnnd2p",
+              "Properties": {
+                "id": "20261125114211-hwnnd2p",
+                "updated": "20261125114211"
+              },
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "同时满足循环提醒和超时升级时，优先升级，避免同一时点重复派发。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeListItem",
+          "ID": "20261125114211-edzdt1d",
+          "Properties": {
+            "id": "20261125114211-edzdt1d",
+            "updated": "20261125114211"
+          },
+          "ListData": {
+            "Typ": 1,
+            "Delimiter": 46,
+            "Num": 6,
+            "Marker": "Ni4="
+          },
+          "Children": [
+            {
+              "Type": "NodeParagraph",
+              "ID": "20261125114211-1ib5fcc",
+              "Properties": {
+                "id": "20261125114211-1ib5fcc",
+                "updated": "20261125114211"
+              },
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "审批形成最终结果后，停止该申请的循环提醒和升级任务，更新相关飞书卡片状态。"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Type": "NodeParagraph",
+      "ID": "20261125114211-6n9di21",
+      "Properties": {
+        "id": "20261125114211-6n9di21",
+        "updated": "20261125114211"
+      },
+      "Children": [
+        {
+          "Type": "NodeText",
+          "Data": "升级只改变审批处理关系，不产生“超时自动通过”或“超时自动拒绝”。上级超过时限仍未处理的下一步规则需确认，本期不自行扩展多级上报。"
+        }
+      ]
+    },
+    {
+      "Type": "NodeParagraph",
+      "ID": "20261125114211-kduy94b",
+      "Properties": {
+        "id": "20261125114211-kduy94b",
+        "updated": "20261125114211"
+      },
+      "Children": [
+        {
+          "Type": "NodeText",
+          "Data": "建议升级后将当前处理人切换为上级，停止向原工程师循环提醒；原工程师旧卡片变为只读。是否保留原工程师共同审批权见 Q05，最终结果必须唯一。"
+        }
+      ]
+    },
+    {
+      "Type": "NodeHeading",
+      "ID": "20261125114211-coa5juo",
+      "Properties": {
+        "id": "20261125114211-coa5juo",
+        "updated": "20261125114211"
+      },
+      "HeadingLevel": 3,
+      "Children": [
+        {
+          "Type": "NodeText",
+          "Data": "7.4 绑定结果与设备查看"
+        }
+      ]
+    },
+    {
+      "Type": "NodeTable",
+      "ID": "20261125114211-dw8hixx",
+      "Properties": {
+        "id": "20261125114211-dw8hixx",
+        "updated": "20261125114211"
+      },
+      "TableAligns": [
+        0,
+        0,
+        0
+      ],
+      "Children": [
+        {
+          "Type": "NodeTableHead",
+          "Data": "thead",
+          "Children": [
+            {
+              "Type": "NodeTableRow",
+              "Data": "tr",
+              "Children": [
+                {
+                  "Type": "NodeTableCell",
+                  "Data": "th",
+                  "Children": [
+                    {
+                      "Type": "NodeText",
+                      "Data": "状态"
+                    }
+                  ]
+                },
+                {
+                  "Type": "NodeTableCell",
+                  "Data": "th",
+                  "Children": [
+                    {
+                      "Type": "NodeText",
+                      "Data": "用户展示"
+                    }
+                  ]
+                },
+                {
+                  "Type": "NodeTableCell",
+                  "Data": "th",
+                  "Children": [
+                    {
+                      "Type": "NodeText",
+                      "Data": "设备查看"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "待工程师审批"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "设备绑定申请已提交，待审核"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "不授予本次申请对应的设备访问权限"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "已升级待上级审批"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "设备绑定申请正在审核中"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "仍不授予设备访问权限"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "审批通过、授权处理中"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "审核已通过，设备绑定处理中"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "待绑定授权实际成功后开放"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "绑定成功"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "绑定成功，可查看设备"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "按绑定范围开放该设备的正常查看能力"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "已驳回"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "绑定申请未通过，展示原因"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "不授予本次申请对应的设备访问权限"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "授权执行失败"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "审核已通过，设备绑定暂未完成"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "保持待补偿，不显示绑定成功"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Type": "NodeParagraph",
+      "ID": "20261125114211-qwcvfqp",
+      "Properties": {
+        "id": "20261125114211-qwcvfqp",
+        "updated": "20261125114211"
+      },
+      "Children": [
+        {
+          "Type": "NodeText",
+          "Data": "本次明确要求“审批通过后才可正常查看设备”，适用于本需求覆盖的人工审批申请，不自动取消用户通过其他有效途径已拥有的权限。产品历史背景中存在首次绑定临时访问、认证客户批量免审等口径；与本流程的适用关系必须在上线前确认，见 Q09。"
+        }
+      ]
+    },
+    {
+      "Type": "NodeHeading",
+      "ID": "20261125114211-wpyqsla",
+      "Properties": {
+        "id": "20261125114211-wpyqsla",
+        "updated": "20261125114211"
+      },
+      "HeadingLevel": 2,
+      "Children": [
+        {
+          "Type": "NodeText",
+          "Data": "8 飞书内审批交互"
+        }
+      ]
+    },
+    {
+      "Type": "NodeHeading",
+      "ID": "20261125114211-d402afl",
+      "Properties": {
+        "id": "20261125114211-d402afl",
+        "updated": "20261125114211"
+      },
+      "HeadingLevel": 3,
+      "Children": [
+        {
+          "Type": "NodeText",
+          "Data": "8.1 审批消息卡片"
+        }
+      ]
+    },
+    {
+      "Type": "NodeParagraph",
+      "ID": "20261125114211-fueia5n",
+      "Properties": {
+        "id": "20261125114211-fueia5n",
+        "updated": "20261125114211"
+      },
+      "Children": [
+        {
+          "Type": "NodeText",
+          "Data": "飞书消息应支持在飞书中完成查看、通过或驳回，无需登录后管。建议采用可交互卡片，必要的确认和原因输入也在飞书内完成。最终形态以飞书接口能力为准。"
+        }
+      ]
+    },
+    {
+      "Type": "NodeTable",
+      "ID": "20261125114211-9yoikzs",
+      "Properties": {
+        "id": "20261125114211-9yoikzs",
+        "updated": "20261125114211"
+      },
+      "TableAligns": [
+        0,
+        0
+      ],
+      "Children": [
+        {
+          "Type": "NodeTableHead",
+          "Data": "thead",
+          "Children": [
+            {
+              "Type": "NodeTableRow",
+              "Data": "tr",
+              "Children": [
+                {
+                  "Type": "NodeTableCell",
+                  "Data": "th",
+                  "Children": [
+                    {
+                      "Type": "NodeText",
+                      "Data": "内容"
+                    }
+                  ]
+                },
+                {
+                  "Type": "NodeTableCell",
+                  "Data": "th",
+                  "Children": [
+                    {
+                      "Type": "NodeText",
+                      "Data": "展示要求"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "消息标题"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "首次：设备绑定申请待审核；提醒：设备绑定申请待处理提醒；升级：设备绑定申请超时升级审批"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "申请信息"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "申请单号、申请人、设备编号、设备名称或机型、提交时间、等待时长"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "处理信息"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "当前处理人；升级时增加原工程师及升级原因"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "操作"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "通过、驳回；已完成或无权处理时不可操作"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "驳回原因"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "建议必填，在飞书内输入；不能为空白"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "处理后展示"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "结果、处理人、处理时间；同步使同一申请的其他卡片失效"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Type": "NodeHeading",
+      "ID": "20261125114211-zi9xmz2",
+      "Properties": {
+        "id": "20261125114211-zi9xmz2",
+        "updated": "20261125114211"
+      },
+      "HeadingLevel": 3,
+      "Children": [
+        {
+          "Type": "NodeText",
+          "Data": "8.2 校验与一致性"
+        }
+      ]
+    },
+    {
+      "Type": "NodeList",
+      "ID": "20261125114211-ewo5ck7",
+      "Properties": {
+        "id": "20261125114211-ewo5ck7",
+        "updated": "20261125114211"
+      },
+      "ListData": {},
+      "Children": [
+        {
+          "Type": "NodeListItem",
+          "ID": "20261125114211-xvgr3fx",
+          "Properties": {
+            "id": "20261125114211-xvgr3fx",
+            "updated": "20261125114211"
+          },
+          "ListData": {
+            "BulletChar": 42,
+            "Marker": "Kg=="
+          },
+          "Children": [
+            {
+              "Type": "NodeParagraph",
+              "ID": "20261125114211-wgik52d",
+              "Properties": {
+                "id": "20261125114211-wgik52d",
+                "updated": "20261125114211"
+              },
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "平台从飞书可信身份识别操作者，并校验其是否是申请当前有效审批人；消息转发不会转移审批权限。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeListItem",
+          "ID": "20261125114211-uyyuwvs",
+          "Properties": {
+            "id": "20261125114211-uyyuwvs",
+            "updated": "20261125114211"
+          },
+          "ListData": {
+            "BulletChar": 42,
+            "Marker": "Kg=="
+          },
+          "Children": [
+            {
+              "Type": "NodeParagraph",
+              "ID": "20261125114211-i2t5ak1",
+              "Properties": {
+                "id": "20261125114211-i2t5ak1",
+                "updated": "20261125114211"
+              },
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "每次审批前重新读取申请状态与人员权限；已处理、升级后无权处理或已失效的旧消息不能重复执行。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeListItem",
+          "ID": "20261125114211-v0tfn4a",
+          "Properties": {
+            "id": "20261125114211-v0tfn4a",
+            "updated": "20261125114211"
+          },
+          "ListData": {
+            "BulletChar": 42,
+            "Marker": "Kg=="
+          },
+          "Children": [
+            {
+              "Type": "NodeParagraph",
+              "ID": "20261125114211-8r2d5fa",
+              "Properties": {
+                "id": "20261125114211-8r2d5fa",
+                "updated": "20261125114211"
+              },
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "同时点击、重复回传及工程师与上级竞争处理时，只接收一次有效最终结果。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeListItem",
+          "ID": "20261125114211-hb5fy8o",
+          "Properties": {
+            "id": "20261125114211-hb5fy8o",
+            "updated": "20261125114211"
+          },
+          "ListData": {
+            "BulletChar": 42,
+            "Marker": "Kg=="
+          },
+          "Children": [
+            {
+              "Type": "NodeParagraph",
+              "ID": "20261125114211-47rnqz0",
+              "Properties": {
+                "id": "20261125114211-47rnqz0",
+                "updated": "20261125114211"
+              },
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "通过操作先记录有效审批结果，再执行设备绑定授权；授权失败须单独补偿，不要求工程师重复审批。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeListItem",
+          "ID": "20261125114211-r5dtf0y",
+          "Properties": {
+            "id": "20261125114211-r5dtf0y",
+            "updated": "20261125114211"
+          },
+          "ListData": {
+            "BulletChar": 42,
+            "Marker": "Kg=="
+          },
+          "Children": [
+            {
+              "Type": "NodeParagraph",
+              "ID": "20261125114211-z6ks0qv",
+              "Properties": {
+                "id": "20261125114211-z6ks0qv",
+                "updated": "20261125114211"
+              },
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "消息发送成功、消息已读均不能替代“审批已完成”。"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Type": "NodeHeading",
+      "ID": "20261125114211-nzpm3pg",
+      "Properties": {
+        "id": "20261125114211-nzpm3pg",
+        "updated": "20261125114211"
+      },
+      "HeadingLevel": 2,
+      "Children": [
+        {
+          "Type": "NodeText",
+          "Data": "9 状态、日志与异常补偿"
+        }
+      ]
+    },
+    {
+      "Type": "NodeHeading",
+      "ID": "20261125114211-k81odvr",
+      "Properties": {
+        "id": "20261125114211-k81odvr",
+        "updated": "20261125114211"
+      },
+      "HeadingLevel": 3,
+      "Children": [
+        {
+          "Type": "NodeText",
+          "Data": "9.1 设备审批状态流转"
+        }
+      ]
+    },
+    {
+      "Type": "NodeTable",
+      "ID": "20261125114211-ghw1pqh",
+      "Properties": {
+        "id": "20261125114211-ghw1pqh",
+        "updated": "20261125114211"
+      },
+      "TableAligns": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "Children": [
+        {
+          "Type": "NodeTableHead",
+          "Data": "thead",
+          "Children": [
+            {
+              "Type": "NodeTableRow",
+              "Data": "tr",
+              "Children": [
+                {
+                  "Type": "NodeTableCell",
+                  "Data": "th",
+                  "Children": [
+                    {
+                      "Type": "NodeText",
+                      "Data": "当前状态"
+                    }
+                  ]
+                },
+                {
+                  "Type": "NodeTableCell",
+                  "Data": "th",
+                  "Children": [
+                    {
+                      "Type": "NodeText",
+                      "Data": "事件"
+                    }
+                  ]
+                },
+                {
+                  "Type": "NodeTableCell",
+                  "Data": "th",
+                  "Children": [
+                    {
+                      "Type": "NodeText",
+                      "Data": "目标状态"
+                    }
+                  ]
+                },
+                {
+                  "Type": "NodeTableCell",
+                  "Data": "th",
+                  "Children": [
+                    {
+                      "Type": "NodeText",
+                      "Data": "副作用"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "待工程师审批"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "到达提醒时间"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "不变"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "发送提醒并更新提醒次数与下次提醒时间"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "待工程师审批"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "超过 T2"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "已升级待上级审批"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "发送上级审批消息，按最终权限策略调整处理人"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "任一有效待审批状态"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "有权人员通过"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "审批通过"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "停止提醒，执行设备绑定授权"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "任一有效待审批状态"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "有权人员驳回"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "已驳回"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "停止提醒，通知用户驳回结果"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "审批通过"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "绑定授权成功"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "绑定成功"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "用户获得本次申请的设备查看权限"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "审批通过"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "绑定授权失败"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "授权执行失败"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "记录异常，重试授权，不重走审批"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Type": "NodeHeading",
+      "ID": "20261125114211-h5pj7gs",
+      "Properties": {
+        "id": "20261125114211-h5pj7gs",
+        "updated": "20261125114211"
+      },
+      "HeadingLevel": 3,
+      "Children": [
+        {
+          "Type": "NodeText",
+          "Data": "9.2 异常场景"
+        }
+      ]
+    },
+    {
+      "Type": "NodeTable",
+      "ID": "20261125114211-ethm0kr",
+      "Properties": {
+        "id": "20261125114211-ethm0kr",
+        "updated": "20261125114211"
+      },
+      "TableAligns": [
+        0,
+        0
+      ],
+      "Children": [
+        {
+          "Type": "NodeTableHead",
+          "Data": "thead",
+          "Children": [
+            {
+              "Type": "NodeTableRow",
+              "Data": "tr",
+              "Children": [
+                {
+                  "Type": "NodeTableCell",
+                  "Data": "th",
+                  "Children": [
+                    {
+                      "Type": "NodeText",
+                      "Data": "场景"
+                    }
+                  ]
+                },
+                {
+                  "Type": "NodeTableCell",
+                  "Data": "th",
+                  "Children": [
+                    {
+                      "Type": "NodeText",
+                      "Data": "处理要求"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "飞书人员没有域账户或域身份不唯一"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "阻止该项提交，定位人员并提示完善身份映射"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "飞书人员选择或查询失败"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "保留已选清单，提示稍后重试；不得提交缺失身份的数据"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "IMP 提交超时，结果未知"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "先按原申请标识核对状态，再决定补发，避免重复审批单"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "IMP 重复或乱序回传"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "校验业务标识和有效状态，防止重复开通或旧事件覆盖新状态"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "IMP 通过但账户开通失败"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "显示审批通过、开通失败；支持重试开通并保留错误信息"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "飞书发送失败"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "独立记录失败与重试次数；不改变审批结果；重试次数、频率及失败告警责任待联调确认"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "上级信息缺失或不可接收消息"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "标记升级异常，保留待审批记录，交由有权管理员处理，不自动授权"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "服务工程师离职、冻结或无审批权限"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "不向无权人员开放审批；转入异常处理；替补人规则见 Q07"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "重复点击、旧卡片或转发卡片"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "返回当前结果或无权提示，不产生第二次有效审批"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "处理中设备与工程师关系再次变化"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "建议核对最新关系版本，旧人员不得凭历史消息继续审批；存量待办转派规则需确认"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Type": "NodeHeading",
+      "ID": "20261125114211-ncwqfc1",
+      "Properties": {
+        "id": "20261125114211-ncwqfc1",
+        "updated": "20261125114211"
+      },
+      "HeadingLevel": 3,
+      "Children": [
+        {
+          "Type": "NodeText",
+          "Data": "9.3 记录要求"
+        }
+      ]
+    },
+    {
+      "Type": "NodeParagraph",
+      "ID": "20261125114211-vzx7tk2",
+      "Properties": {
+        "id": "20261125114211-vzx7tk2",
+        "updated": "20261125114211"
+      },
+      "Children": [
+        {
+          "Type": "NodeText",
+          "Data": "账户申请记录保存申请来源、批次、域账户、身份关联、平台、角色、IMP 单号、审批结果、开通结果及重试历史。D365 来源补充开机单号、设备编号与变更标识。"
+        }
+      ]
+    },
+    {
+      "Type": "NodeParagraph",
+      "ID": "20261125114211-k169bhs",
+      "Properties": {
+        "id": "20261125114211-k169bhs",
+        "updated": "20261125114211"
+      },
+      "Children": [
+        {
+          "Type": "NodeText",
+          "Data": "设备绑定记录保存用户、设备、原工程师、当前处理人、上级、审批结果和原因。提醒日志逐次保存触发类型、计划与实际发送时间、接收人、发送结果和重试结果。所有有效审批操作保存操作者身份及处理时间，能从同一业务申请串联查询。"
+        }
+      ]
+    },
+    {
+      "Type": "NodeHeading",
+      "ID": "20261125114211-z5xp899",
+      "Properties": {
+        "id": "20261125114211-z5xp899",
+        "updated": "20261125114211"
+      },
+      "HeadingLevel": 2,
+      "Children": [
+        {
+          "Type": "NodeText",
+          "Data": "10 提示文案"
+        }
+      ]
+    },
+    {
+      "Type": "NodeTable",
+      "ID": "20261125114211-1c16vjl",
+      "Properties": {
+        "id": "20261125114211-1c16vjl",
+        "updated": "20261125114211"
+      },
+      "TableAligns": [
+        0,
+        0
+      ],
+      "Children": [
+        {
+          "Type": "NodeTableHead",
+          "Data": "thead",
+          "Children": [
+            {
+              "Type": "NodeTableRow",
+              "Data": "tr",
+              "Children": [
+                {
+                  "Type": "NodeTableCell",
+                  "Data": "th",
+                  "Children": [
+                    {
+                      "Type": "NodeText",
+                      "Data": "场景"
+                    }
+                  ]
+                },
+                {
+                  "Type": "NodeTableCell",
+                  "Data": "th",
+                  "Children": [
+                    {
+                      "Type": "NodeText",
+                      "Data": "建议文案"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "未绑定飞书"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "请先绑定飞书账户"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "人员没有域账户"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "该人员未关联域账户，请完善后重试"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "已存在账户"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "该域账户已存在，无需重复添加"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "已有申请处理中"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "该域账户已有开通申请处理中，请查看申请记录"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "批量未选人员"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "请至少选择一名人员"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "批量校验失败"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "存在未通过校验的人员，请修正或移除后提交"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "单个提交成功"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "已提交 IMP 审批，审批通过后开通账户"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "批量提交反馈"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "本批次提交结果已更新，请在开通申请中查看人员明细"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "IMP 拒绝"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "IMP 审批未通过，未创建账户。原因：{审批原因}"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "开通失败"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "IMP 审批已通过，账户开通失败，请重试或联系管理员"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "飞书审批完成"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "审批已提交，处理结果：{通过或驳回}"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "申请已处理"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "该申请已处理，请查看最新结果"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "无审批权限"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "你当前无权处理该申请"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "已升级"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "该申请已升级至上级处理，请查看最新状态"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "绑定待审"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "设备绑定申请已提交，待审核"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "绑定驳回"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "设备绑定申请未通过。原因：{驳回原因}"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "审批人异常"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "当前无法匹配有效审核人，申请已记录，请联系管理员处理"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Type": "NodeHeading",
+      "ID": "20261125114211-17czagc",
+      "Properties": {
+        "id": "20261125114211-17czagc",
+        "updated": "20261125114211"
+      },
+      "HeadingLevel": 2,
+      "Children": [
+        {
+          "Type": "NodeText",
+          "Data": "11 接口依赖与权限边界"
+        }
+      ]
+    },
+    {
+      "Type": "NodeTable",
+      "ID": "20261125114211-t7d77zb",
+      "Properties": {
+        "id": "20261125114211-t7d77zb",
+        "updated": "20261125114211"
+      },
+      "TableAligns": [
+        0,
+        0,
+        0
+      ],
+      "Children": [
+        {
+          "Type": "NodeTableHead",
+          "Data": "thead",
+          "Children": [
+            {
+              "Type": "NodeTableRow",
+              "Data": "tr",
+              "Children": [
+                {
+                  "Type": "NodeTableCell",
+                  "Data": "th",
+                  "Children": [
+                    {
+                      "Type": "NodeText",
+                      "Data": "对接范围"
+                    }
+                  ]
+                },
+                {
+                  "Type": "NodeTableCell",
+                  "Data": "th",
+                  "Children": [
+                    {
+                      "Type": "NodeText",
+                      "Data": "需要确认的能力"
+                    }
+                  ]
+                },
+                {
+                  "Type": "NodeTableCell",
+                  "Data": "th",
+                  "Children": [
+                    {
+                      "Type": "NodeText",
+                      "Data": "验收重点"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "飞书人员选择与身份"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "人员检索、多选、域账户来源、稳定人员标识映射"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "选择的域账户与真实消息接收人一致"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "飞书消息及审批"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "消息发送、交互回传、操作者身份、卡片更新、原因录入"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "飞书内独立完成审批，旧卡片失效"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "IMP"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "申请字段、平台与角色编码、批量能力、结果返回或查询"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "未审批不创建，人员级结果可追踪"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "D365"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "开机单工程师变更事件、事件唯一标识、有效版本"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "仅有效变更发起，携带 HZERO 和服务工程师权限"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "SanVIST 身份与授权"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "已存在账户识别、角色授予、设备绑定授权、有效状态"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "审批结果与实际执行结果分开记录"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "工程师与组织关系"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "设备关联更新、上级来源、变更生效时间"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "正确匹配当前审批人和对应上级"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Type": "NodeParagraph",
+      "ID": "20261125114211-588c758",
+      "Properties": {
+        "id": "20261125114211-588c758",
+        "updated": "20261125114211"
+      },
+      "Children": [
+        {
+          "Type": "NodeText",
+          "Data": "账户开通只授予审批通过的目标权限。设备绑定通过只授予对应用户在本次申请设备上的访问范围，不能扩展为其他设备或后管管理员权限。后管人员选择、角色申请、重试与异常转派能力均沿用受控管理权限。"
+        }
+      ]
+    },
+    {
+      "Type": "NodeHeading",
+      "ID": "20261125114211-i99id9w",
+      "Properties": {
+        "id": "20261125114211-i99id9w",
+        "updated": "20261125114211"
+      },
+      "HeadingLevel": 2,
+      "Children": [
+        {
+          "Type": "NodeText",
+          "Data": "12 验收标准"
+        }
+      ]
+    },
+    {
+      "Type": "NodeTable",
+      "ID": "20261125114211-zvvjddi",
+      "Properties": {
+        "id": "20261125114211-zvvjddi",
+        "updated": "20261125114211"
+      },
+      "TableAligns": [
+        0,
+        0,
+        0
+      ],
+      "Children": [
+        {
+          "Type": "NodeTableHead",
+          "Data": "thead",
+          "Children": [
+            {
+              "Type": "NodeTableRow",
+              "Data": "tr",
+              "Children": [
+                {
+                  "Type": "NodeTableCell",
+                  "Data": "th",
+                  "Children": [
+                    {
+                      "Type": "NodeText",
+                      "Data": "编号"
+                    }
+                  ]
+                },
+                {
+                  "Type": "NodeTableCell",
+                  "Data": "th",
+                  "Children": [
+                    {
+                      "Type": "NodeText",
+                      "Data": "验收场景"
+                    }
+                  ]
+                },
+                {
+                  "Type": "NodeTableCell",
+                  "Data": "th",
+                  "Children": [
+                    {
+                      "Type": "NodeText",
+                      "Data": "预期结果"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "AC01"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "单个新建选择飞书员工"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "登录账户使用对应域账户，保存飞书身份关联，未绑定不可提交"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "AC02"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "批量选择多名员工"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "展示人员清单，支持移除，逐项校验，域账户去重"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "AC03"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "单个或批量提交后尚未过审"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "有申请记录，无新增可用账户，不可绕过 IMP"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "AC04"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "IMP 通过或拒绝"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "通过才执行开通；拒绝不创建；结果与明细可查询"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "AC05"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "同批申请部分失败或不同审批结果"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "人员级状态准确，不把批次提交成功当作全员开通成功"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "AC06"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "同域账户重复提交或重复回传"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "不重复建可用账户或重复授予权限"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "AC07"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "D365 开机单工程师有效变更"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "申请包含新工程师域账户、HZERO、服务工程师权限与业务关联信息"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "AC08"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "D365 无实际变更或事件重传"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "不重复产生相同账户开通申请"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "AC09"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "IMP 通过但开通执行失败"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "审批状态保持通过，开通状态显示失败，支持仅重试执行"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "AC10"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "用户提交设备绑定申请"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "从 SanVIST 已有关联匹配工程师并发送飞书，不要求实时查询 D365"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "AC11"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "工程师在飞书处理"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "不登录后管即可完成通过或驳回，记录实际操作者"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "AC12"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "申请未处理至 T1，此后经过多个 R"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "循环提醒不止一次；每个周期按规则发送，无重复同周期提醒"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "AC13"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "超过 T2 仍未处理"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "通知对应工程师上级处理；不因提醒重置升级计时"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "AC14"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "已处理后到达后续提醒或升级时间"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "不再发出提醒或升级审批"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "AC15"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "上级审批及旧卡片操作"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "上级可完成审批，旧卡片按已确认的权限规则处理，最终结果唯一"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "AC16"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "用户审批未通过或仍待审"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "不获得本次申请对应的设备查看权限"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "AC17"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "审批通过且绑定授权成功"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "用户可正常查看对应设备；授权失败则显示处理中或异常"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "AC18"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "消息转发或无权人员尝试审批"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "拒绝操作，不改变申请状态与用户设备权限"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "AC19"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "工程师或上级缺失、发送失败"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "记录异常，可追踪补偿，不自动通过"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "AC20"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "同设备工程师连续变更"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "不因迟到回传将设备审批归属覆盖为过时工程师"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Type": "NodeParagraph",
+      "ID": "20261125114211-orhrh1i",
+      "Properties": {
+        "id": "20261125114211-orhrh1i",
+        "updated": "20261125114211"
+      },
+      "Children": [
+        {
+          "Type": "NodeText",
+          "Data": "测试时间类规则时使用可控时间或测试参数，不需要真实等待若干天。T1 前、恰达 T1、循环多个 R、T2 临界点及超过 T2 均应覆盖。"
+        }
+      ]
+    },
+    {
+      "Type": "NodeHeading",
+      "ID": "20261125114211-rnovaqw",
+      "Properties": {
+        "id": "20261125114211-rnovaqw",
+        "updated": "20261125114211"
+      },
+      "HeadingLevel": 2,
+      "Children": [
+        {
+          "Type": "NodeText",
+          "Data": "13 待确认事项与建议基线"
+        }
+      ]
+    },
+    {
+      "Type": "NodeParagraph",
+      "ID": "20261125114211-gqlj4d4",
+      "Properties": {
+        "id": "20261125114211-gqlj4d4",
+        "updated": "20261125114211"
+      },
+      "Children": [
+        {
+          "Type": "NodeText",
+          "Data": "以下项目未由需求明确给出；建议基线用于评审讨论，不代表已确认决策。"
+        }
+      ]
+    },
+    {
+      "Type": "NodeTable",
+      "ID": "20261125114211-hcu2twa",
+      "Properties": {
+        "id": "20261125114211-hcu2twa",
+        "updated": "20261125114211"
+      },
+      "TableAligns": [
+        0,
+        0,
+        0
+      ],
+      "Children": [
+        {
+          "Type": "NodeTableHead",
+          "Data": "thead",
+          "Children": [
+            {
+              "Type": "NodeTableRow",
+              "Data": "tr",
+              "Children": [
+                {
+                  "Type": "NodeTableCell",
+                  "Data": "th",
+                  "Children": [
+                    {
+                      "Type": "NodeText",
+                      "Data": "编号"
+                    }
+                  ]
+                },
+                {
+                  "Type": "NodeTableCell",
+                  "Data": "th",
+                  "Children": [
+                    {
+                      "Type": "NodeText",
+                      "Data": "待确认事项"
+                    }
+                  ]
+                },
+                {
+                  "Type": "NodeTableCell",
+                  "Data": "th",
+                  "Children": [
+                    {
+                      "Type": "NodeText",
+                      "Data": "建议或影响"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "Q01"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "T1、R、T2 的具体数值，T2 等于阈值还是严格超过才升级"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "沿用“超过”升级表述；需明确边界、自然日或工作日、时区与免打扰"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "Q02"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "工程师上级从哪里获取，直属上级是否唯一"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "明确飞书或组织主数据的权威来源；缺失时转异常，不自动选人"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "Q03"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "批量上限、统一角色设置、IMP 整批还是逐人审批"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "前台批量选择，人员级跟踪结果；具体限制与审批单型待定"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "Q04"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "手工开通平台、角色编码，以及已存在账户缺角色的申请类型"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "D365 明确为 HZERO＋服务工程师；不直接推定所有手工账户都用此权限"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "Q05"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "升级后原工程师能否继续处理，上级是否继续循环提醒"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "建议上级接手、原卡只读；上级继续提醒及再次升级规则待定"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "Q06"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "D365 触发范围，创建时变更与后续改单是否均纳入"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "本稿先覆盖创建开机单时的有效变更；需确认事件字段及负责提交的一方"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "Q07"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "新工程师账户未开通、连续变更、存量设备待办如何接续"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "建议未开通前不放行审批，保留待办并记录异常；需确认转派与关联生效时点"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "Q08"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "IMP 通过是否还需额外同步飞书身份，登录认证与密码如何处理"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "域账户、飞书身份、后管账户须可可靠映射；不新增未定义的密码体系"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "Q09"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "本人工审批流程与首次绑定临时访问、认证客户免审的适用范围"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "本需求明确人工审批通过后才开放；需按国家、设备或用户类型划清边界"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "Q10"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "有效期已过、员工离职、冻结账户、旧工程师权限回收"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "不自动解冻或删除；需确定开通校验及单独回收机制"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "Q11"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "驳回原因必填、异常补偿入口、失败告警与具体时效"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "本稿建议驳回必填、提供失败记录与受控重试；时限与责任人待定"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "NodeTableRow",
+          "Data": "tr",
+          "Children": [
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "Q12"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "现有账户导入、角色导入、权限导入及其他开通入口如何纳入 IMP"
+                }
+              ]
+            },
+            {
+              "Type": "NodeTableCell",
+              "Data": "td",
+              "Children": [
+                {
+                  "Type": "NodeText",
+                  "Data": "应避免绕过审批；需明确本期改造范围与旧功能兼容方式"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Type": "NodeHeading",
+      "ID": "20261125114211-qqem55m",
+      "Properties": {
+        "id": "20261125114211-qqem55m",
+        "updated": "20261125114211"
+      },
+      "HeadingLevel": 2,
+      "Children": [
+        {
+          "Type": "NodeText",
+          "Data": "14 参考资料与需求口径"
+        }
+      ]
+    },
+    {
+      "Type": "NodeParagraph",
+      "ID": "20261125114211-q79fd0v",
+      "Properties": {
+        "id": "20261125114211-q79fd0v",
+        "updated": "20261125114211"
+      },
+      "Children": [
+        {
+          "Type": "NodeText",
+          "Data": "本稿以本次用户需求及随附三张泳道图为业务依据。循环提醒按最新描述补充；D365 开通申请明确携带 HZERO 和服务工程师权限。菜单与已有页面字段参考仓库“系统管理／用户管理”页面规格；产品背景参考 SanVIST V1.0 产品记忆。本稿为需求设计，不代表这些能力已在现有原型或真实系统中完成实现。"
+        }
+      ]
+    },
+    {
+      "Type": "NodeParagraph",
+      "ID": "20261125114211-e6onclh",
+      "Properties": {
+        "id": "20261125114211-e6onclh",
+        "updated": "20261125114211"
+      },
+      "Children": [
+        {
+          "Type": "NodeText",
+          "Data": "思源文档封装参考官方 SY 格式说明："
+        },
+        {
+          "Type": "NodeTextMark",
+          "TextMarkType": "a",
+          "TextMarkAHref": "https://github.com/siyuan-note/siyuan/blob/master/docs/SY-FORMAT.md",
+          "TextMarkTextContent": "https://github.com/siyuan-note/siyuan/blob/master/docs/SY-FORMAT.md"
+        }
+      ]
+    },
+    {
+      "Type": "NodeParagraph",
+      "ID": "20261125114211-oar6025",
+      "Properties": {
+        "id": "20261125114211-oar6025",
+        "updated": "20261125114211"
+      },
+      "Children": [
+        {
+          "Type": "NodeText",
+          "Data": "思源导入包目录结构参考官方导入实现："
+        },
+        {
+          "Type": "NodeTextMark",
+          "TextMarkType": "a",
+          "TextMarkAHref": "https://github.com/siyuan-note/siyuan/blob/master/kernel/model/import.go",
+          "TextMarkTextContent": "https://github.com/siyuan-note/siyuan/blob/master/kernel/model/import.go"
+        }
+      ]
+    }
+  ]
+}

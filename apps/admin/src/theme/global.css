@@ -1,0 +1,31 @@
+html,
+body,
+#root,
+#root > .ant-app {
+  /* antd <App> 会多包一层 div，也要撑满，否则主布局高度失效、整页滚动 */
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: #f4f5f7;
+  -webkit-font-smoothing: antialiased;
+  min-width: 1180px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* 细滚动条，接近 HZERO 观感 */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}

@@ -1,0 +1,39 @@
+/* CSS 变量由 theme/index.ts 的 cssVars 在启动时写入 :root，这里不重复定义色值 */
+
+html,
+body,
+#root,
+#root > .ant-app {
+  /* antd <App> 会多包一层 div，也要撑满 */
+  height: 100%;
+  margin: 0;
+}
+
+/* antd <App> 默认行高 1.5714，原型为 1.5 */
+#root > .ant-app {
+  line-height: 1.5;
+}
+
+body {
+  background: #fff;
+  color: var(--color-text);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+[hidden] {
+  display: none !important;
+}

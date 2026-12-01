@@ -1,0 +1,13 @@
+# 导入说明
+
+主交付：SanVIST账户开通与设备绑定审批PRD.sy.zip。
+在思源笔记中选中目标笔记本或父文档，通过导入菜单选择 .sy.zip 导入该压缩包。包内为原生 SY 文档及三张泳道图，正文、标题、表格、列表可编辑。
+
+本目录同时提供 Markdown 正文与 assets 图片供预览或其他格式导入。不要只复制单个 .sy 文件而遗漏 assets。
+
+文档已检查 JSON 结构、块 ID 唯一性、表格与列表层级、图片引用及压缩包完整性；未在思源客户端执行实际导入验证。
+
+评审时重点确认第 13 节：提醒参数、升级后的审批权、IMP 批量单型、D365 触发边界及原有临时访问规则。
+
+格式依据：https://github.com/siyuan-note/siyuan/blob/master/docs/SY-FORMAT.md
+导入包结构依据：https://github.com/siyuan-note/siyuan/blob/master/kernel/model/import.go
