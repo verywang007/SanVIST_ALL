@@ -24,7 +24,10 @@ function problem(message: string): never {
   throw new Error(message);
 }
 function call(path: string, body: Record<string, unknown>): unknown {
-  if (!enabled) return problem('统一数据服务不可用，请通过 npm run dev 启动 SanVIST');
+  if (!enabled) {
+    // 静态预览离线：读已在 sharedRead 返回种子；写/动作不持久化，返回空结构避免交互崩溃。
+    return path === 'action' ? {} : { value: null, revision: 0 };
+  }
   const request = new XMLHttpRequest();
   try {
     request.open('POST', api + '/api/' + path, false);
@@ -41,19 +44,24 @@ function call(path: string, body: Record<string, unknown>): unknown {
 }
 export function sharedRead<T>(key: string, fallback: T): T {
   if (!enabled) return structuredClone(fallback);
-  let record = cache.get(key);
-  if (!record) {
-    record = call('storage', { op: 'read', key }) as { value: unknown; revision: number };
-    cache.set(key, record);
+  try {
+    let record = cache.get(key);
+    if (!record) {
+      record = call('storage', { op: 'read', key }) as { value: unknown; revision: number };
+      cache.set(key, record);
+    }
+    if (!record.revision) {
+      record = call('storage', { op: 'init', key, value: fallback }) as {
+        value: unknown;
+        revision: number;
+      };
+      cache.set(key, record);
+    }
+    return structuredClone((record.value ?? fallback) as T);
+  } catch {
+    // 静态预览/服务暂不可达：读失败回退内置种子，不中断页面渲染。
+    return structuredClone(fallback);
   }
-  if (!record.revision) {
-    record = call('storage', { op: 'init', key, value: fallback }) as {
-      value: unknown;
-      revision: number;
-    };
-    cache.set(key, record);
-  }
-  return structuredClone((record.value ?? fallback) as T);
 }
 export function sharedWrite(key: string, value: unknown): void {
   const previous =
@@ -197,10 +205,15 @@ export async function initializeShared(): Promise<void> {
     context = state.context;
     epoch = state.epoch;
   } catch {
+    // 静态预览降级：本地数据中心不可达时不阻断页面挂载，使用内置示例种子数据渲染；写入与跨端联动不可用。
     enabled = false;
-    document.body.innerHTML =
-      '<p style="padding:32px;font:16px system-ui">本地数据中心未启动。请在 SanVIST 目录运行 npm run dev，然后刷新。</p>';
-    throw Error('数据中心未启动');
+    const note = document.createElement('div');
+    note.id = 'sanvist-offline-note';
+    note.style.cssText =
+      'position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:99998;background:#fff7e6;color:#874d00;border:1px solid #ffd591;padding:8px 16px;border-radius:8px;font:13px/1.5 system-ui;max-width:92vw;box-shadow:0 2px 8px rgba(0,0,0,.08)';
+    note.textContent = '静态预览模式：展示内置示例数据，保存与跨端联动不可用。';
+    note.onclick = () => note.remove();
+    document.body.append(note);
   }
   window.addEventListener('sanvist:error', (event) => {
     let el = document.getElementById('sanvist-error');
