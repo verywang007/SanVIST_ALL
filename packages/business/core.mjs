@@ -1,3 +1,4 @@
+import {DEMO_ACCOUNT,validCredentials} from './auth.mjs';
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 const seeds = JSON.parse(
   readFileSync(
@@ -20,6 +21,7 @@ export class Business {
     this.setMetaDefault("context", {
       tenant: "personal",
       role: "auto",
+      identity: "equipment-owner",
       offset: 0,
       fault: "none",
       user: "demo-user",
@@ -32,9 +34,9 @@ export class Business {
       .run(k, JSON.stringify(v));
   }
   meta(k) {
-    return JSON.parse(
-      this.db.prepare("SELECT value FROM meta WHERE key=?").get(k).value,
-    );
+    const value=JSON.parse(this.db.prepare("SELECT value FROM meta WHERE key=?").get(k).value);
+    // 兼容已保存的上下文及旧快照；身份与权限角色分别保存。
+    return k==='context'?{identity:'equipment-owner',...value}:value;
   }
   setMeta(k, v) {
     this.db
@@ -84,7 +86,7 @@ export class Business {
   actor(body) {
     const context = this.meta("context");
     const tenant = body.tenant || context.tenant;
-    if (!["personal", "enterprise", "multi"].includes(tenant))
+    if (!["personal", "enterprise", "agent", "multi"].includes(tenant))
       fail("租户不存在");
     const role =
       body.role === "auto" || !body.role
@@ -106,6 +108,17 @@ export class Business {
       user: context.user || "demo-user",
     };
   }
+  login(body){
+    if(!validCredentials(body))fail(body.mode==='otp'?'账号或验证码不正确':'账号或密码不正确',401);
+    const current=this.meta('context');const tenant=body.tenant||current.tenant;
+    if(!['personal','enterprise','agent','multi'].includes(tenant))fail('租户不存在');
+    this.seed(tenant);const user=this.read(tenant,'users').value.find(row=>row.id===DEMO_ACCOUNT.userId);
+    if(user.status==='LOCK')fail('账号已锁定',403);
+    const cancellation=this.read(tenant,'cancellation:'+DEMO_ACCOUNT.userId).value;
+    if(cancellation?.status==='CANCELLED')fail('账号已注销，无法登录',403);
+    const context={...current,tenant,user:DEMO_ACCOUNT.userId};this.setMeta('context',context);this.log(tenant,DEMO_ACCOUNT.userId,'登录 '+body.mode);
+    return{user,context,epoch:this.meta('epoch'),cancellationStatus:cancellation?.status||'NORMAL'};
+  }
   permit(a, roles) {
     if (!roles.includes(a.role)) fail("当前角色无此操作权限", 403);
   }
@@ -115,7 +128,7 @@ export class Business {
         {
           id: "demo-user",
           name: "演示用户",
-          phone: "13812345678",
+          phone: DEMO_ACCOUNT.account,
           roles: ["管理员"],
           deviceScope: "0",
           orgs: ["5656"],
@@ -126,9 +139,10 @@ export class Business {
         {
           id: tenant,
           name: {
-            personal: "个人租户",
+            personal: "个体租户",
             enterprise: "企业租户",
-            multi: "多租户场景",
+            agent: "代理商租户",
+            multi: "受邀加入其他企业租户",
           }[tenant],
           type: tenant,
           status: "active",
@@ -157,9 +171,10 @@ export class Business {
     defs.users.push({
       id: "demo-user",
       name: "演示用户",
-      username: "演示用户",
+      username: DEMO_ACCOUNT.account,
+      loginAccount: DEMO_ACCOUNT.account,
       prefix: "+86",
-      phone: "13812345678",
+      phone: DEMO_ACCOUNT.account,
       email: "",
       roles: ["管理员"],
       deviceScope: "0",
@@ -176,9 +191,13 @@ export class Business {
     );
     for (const [k, v] of Object.entries(defs))
       if (!this.read(tenant, k).revision) this.write(tenant, k, v);
+    // 升级已有用户而不更换 ID，保留设备、申请和注销关联。
+    const users=this.read(tenant,'users');const user=users.value.find(row=>row.id===DEMO_ACCOUNT.userId);
+    if(user && user.loginAccount!==DEMO_ACCOUNT.account){Object.assign(user,{loginAccount:DEMO_ACCOUNT.account,username:DEMO_ACCOUNT.account,phone:DEMO_ACCOUNT.account});this.write(tenant,'users',users.value);}
+
   }
   tick() {
-    for (const tenant of ["personal", "enterprise", "multi"]) {
+    for (const tenant of ["personal", "enterprise", "agent", "multi"]) {
       this.seed(tenant);
       for (const item of this.db
         .prepare(
@@ -274,7 +293,7 @@ export class Business {
     this.tick();
     const docs = Object.fromEntries(
       this.db
-        .prepare("SELECT key,value,revision FROM documents WHERE tenant=?")
+        .prepare("SELECT key,value,revision FROM documents WHERE tenant=? AND key NOT LIKE 'legacy:%' AND key NOT LIKE 'auditRead:%' AND key NOT LIKE 'cancellation:%'")
         .all(tenant)
         .map((x) => [
           x.key,
@@ -645,9 +664,17 @@ export class Business {
     const old = this.meta("context");
     const next = { ...old };
     if (body.tenant !== undefined) {
-      if (!["personal", "enterprise", "multi"].includes(body.tenant))
+      if (!["personal", "enterprise", "agent", "multi"].includes(body.tenant))
         fail("租户不存在");
       next.tenant = body.tenant;
+    }
+    if(body.identity!==undefined){
+      if(!['equipment-owner','equipment-manager','equipment-operator','sany-agent','equipment-technician','sany-employee'].includes(body.identity))fail('身份不存在');
+      next.identity=body.identity;
+    }
+    if(body.tenant!==undefined){
+      this.seed(next.tenant);
+      if(body.user===undefined&&!this.read(next.tenant,'users',[]).value.some(user=>user.id===next.user))next.user='demo-user';
     }
     if (body.user !== undefined) {
       if (
@@ -733,12 +760,13 @@ export class Business {
       this.setMeta("context", {
         tenant: "personal",
         role: "auto",
+      identity: "equipment-owner",
         offset: 0,
         fault: "none",
         user: "demo-user",
       });
       this.setMeta("epoch", this.meta("epoch") + 1);
-      for (const t of ["personal", "enterprise", "multi"]) this.seed(t);
+      for (const t of ["personal", "enterprise", "agent", "multi"]) this.seed(t);
     });
   }
   close() {

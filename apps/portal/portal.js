@@ -1,58 +1,116 @@
 const $ = (s) => document.querySelector(s);
 const apps = {
-  app: { label: "APP 端", url: "http://127.0.0.1:5181" },
-  pc: { label: "PC 端", url: "http://127.0.0.1:5182" },
-  admin: { label: "后管端", url: "http://127.0.0.1:5183" },
+  app: { label: "APP 端", url: "http://127.0.0.1:5181", directory: "/" },
+  pc: { label: "PC 端", url: "http://127.0.0.1:5182", directory: "/scenes" },
+  admin: { label: "后管端", url: "http://127.0.0.1:5183", directory: "/directory" },
 };
 const session = crypto.randomUUID();
 let view = new URLSearchParams(location.search).get("view") || "app",
-  mode = "original",
   state;
+let prototypeView=apps[view]||view==='all'?view:'app';
 for (const [key, app] of Object.entries(apps)) {
   const section = document.createElement("section");
   section.className = "frame " + key;
   section.dataset.app = key;
   const h = document.createElement("h2");
   h.textContent = app.label;
-  section.append(h);
-  for (const m of ["original", "business"]) {
+  const toolbar=document.createElement('div');toolbar.className='frame-toolbar';
+  const workbench=document.createElement('button');workbench.type='button';workbench.className='frame-workbench';workbench.textContent='工作台';
+  workbench.title='查看'+app.label+'的全部场景目录';workbench.setAttribute('aria-label',app.label+'工作台：场景目录');
+  workbench.onclick=()=>openWorkbench(key);
+  toolbar.append(h,workbench);section.append(toolbar);
+  for (const m of ["original"]) {
     const frame = document.createElement("iframe");
     frame.dataset.mode = m;
-    frame.title = app.label + (m === "business" ? "共享业务" : "原型");
-    frame.dataset.src = m === "original" ? app.url : app.url + "/#/unified";
+    frame.title = app.label + "原型";
+    frame.dataset.src = app.url;
     frame.hidden = m !== "original";
+    frame.addEventListener('load',()=>{
+      delete frame.dataset.currentUrl;
+      frame.contentWindow?.postMessage({type:'sanvist:location-request'}, app.url);
+    });
+    if(key==='app')frame.addEventListener('load',()=>{frame.dataset.ready='1';syncPrototypeDisplay();});
     section.append(frame);
   }
   $("#frames").append(section);
 }
+// 只接受对应端 iframe 上报的同源地址。
+window.addEventListener('message',event=>{
+  if(event.data?.type!=='sanvist:location'||typeof event.data.url!=='string')return;
+  for(const [key,app] of Object.entries(apps)){
+    const frame=document.querySelector(`[data-app="${key}"]`).querySelector('iframe[data-mode="original"]');
+    if(event.source!==frame.contentWindow||event.origin!==app.url)continue;
+    try{if(new URL(event.data.url).origin===app.url)frame.dataset.currentUrl=event.data.url;}catch{}
+  }
+});
+function currentFrameUrl(frame,fallback){
+  try{return frame.contentWindow.location.href||frame.dataset.currentUrl||frame.src||fallback;}
+  catch{return frame.dataset.currentUrl||frame.src||fallback;}
+}
 function activateFrames(){for(const section of document.querySelectorAll('[data-app]'))if(!section.hidden)for(const frame of section.querySelectorAll('iframe'))if(!frame.hidden&&!frame.getAttribute('src'))frame.src=frame.dataset.src;}
+function updateModeButtons(){
+ $('#original').classList.toggle('active',Boolean(apps[view])||view==='all');
+ $('#business').classList.toggle('active',view==='shared');
+}
+function openWorkbench(key){
+ const panel=document.querySelector(`[data-app="${key}"]`);
+ const original=panel.querySelector('iframe[data-mode="original"]');
+ for(const frame of panel.querySelectorAll('iframe'))frame.hidden=frame!==original;
+ original.src=apps[key].url+'/#'+apps[key].directory;
+ updateModeButtons();
+}
+function syncPrototypeDisplay(){
+ const panel=document.querySelector('[data-app="app"]');
+ for(const frame of panel.querySelectorAll('iframe'))if(frame.dataset.ready==='1')frame.contentWindow?.postMessage({type:'sanvist:prototype-ui',hidden:view==='all'},apps.app.url);
+}
+window.addEventListener('message',event=>{
+ if(event.data?.type!=='sanvist:prototype-ui-request'||!/^http:\/\/(127\.0\.0\.1|localhost):5181$/.test(event.origin))return;
+ const frames=[...document.querySelectorAll('[data-app="app"] iframe')];
+ if(frames.some(frame=>frame.contentWindow===event.source))event.source.postMessage({type:'sanvist:prototype-ui',hidden:view==='all'},event.origin);
+});
 function show(next) {
+  if(!['app','pc','admin','all','manage','shared'].includes(next))next='app';
   view = next;
-  $("#frames").hidden = next === "manage";
+  $("#frames").classList.toggle("single-view",Boolean(apps[next]));
+  if(apps[next]||next==='all')prototypeView=next;
+  $('#shared').hidden=next!=='shared';
+  if(next==='shared'){
+    const frame=$('#shared-frame');if(!frame.getAttribute('src'))frame.src=frame.dataset.src;
+  }
+  $("#frames").hidden = next === "manage" || next === "shared";
   $("#manage").hidden = next !== "manage";
   for (const el of document.querySelectorAll("[data-app]"))
     el.hidden = next !== "all" && el.dataset.app !== next;
   for (const b of document.querySelectorAll("[data-view]"))
     b.classList.toggle("active", b.dataset.view === next);
-  $("#independent").disabled = !apps[next];
+  $("#independent").disabled = !apps[next] && next!=="shared";
+  updateModeButtons();
   activateFrames();
+  syncPrototypeDisplay();
 }
+function openSharedBusiness(tab){
+ const allowed=['overview','devices','bindings','users','tenants','roles','cancellation','orders','warnings','tasks','messages'];
+ if(!allowed.includes(tab))tab='overview';
+ $('#shared-frame').src='/center.html?client=portal&tab='+encodeURIComponent(tab);
+ show('shared');
+}
+window.addEventListener('message',event=>{
+ if(event.data?.type!=='sanvist:open-business')return;
+ const trusted=Object.entries(apps).some(([key,app])=>event.origin===app.url && event.source===document.querySelector(`[data-app="${key}"]`).querySelector('iframe[data-mode="original"]').contentWindow);
+ if(trusted)openSharedBusiness(event.data.tab);
+});
 function setMode(next) {
-  mode = next;
-  for (const frame of document.querySelectorAll("iframe"))
-    frame.hidden = frame.dataset.mode !== next;
-  $("#business").classList.toggle("active", next === "business");
-  $("#original").classList.toggle("active", next === "original");
-  activateFrames();
+ show(next==='business'?'shared':prototypeView);
 }
 for (const b of document.querySelectorAll("[data-view]"))
   b.onclick = () => show(b.dataset.view);
 $("#original").onclick = () => setMode("original");
 $("#business").onclick = () => setMode("business");
 $("#independent").onclick = () => {
+  if(view==='shared'){window.open(currentFrameUrl($('#shared-frame'),'/center.html?client=portal'),'_blank','noopener');return;}
   if (apps[view])
     window.open(
-      apps[view].url + (mode === "business" ? "/#/unified" : ""),
+      currentFrameUrl([...document.querySelector(`[data-app="${view}"]`).querySelectorAll('iframe')].find(frame=>!frame.hidden), apps[view].url),
       "_blank",
       "noopener",
     );
@@ -85,7 +143,7 @@ async function refresh() {
   try {
     state = await (await fetch("/api/state")).json();
     $("#tenant").value = state.context.tenant;
-    $("#role").value = state.context.role;
+    $("#identity").value = state.context.identity;
     const userSelect = $("#user");
     userSelect.replaceChildren();
     for (const u of state.documents.users.value) {
@@ -102,8 +160,6 @@ async function refresh() {
       state.logs
         .map((x) => `${x.created} · ${x.actor} · ${x.action}`)
         .join("\n") || "暂无记录";
-    $("#status").textContent =
-      `三端独立设计 · ${state.context.tenant} · 已绑定设备 ${state.documents.devices?.value.length || 0} 台 · 本地模拟环境`;
     const snapshots = $("#snapshots");
     snapshots.replaceChildren();
     for (const s of state.snapshots) {
@@ -130,7 +186,7 @@ async function refresh() {
 }
 $("#tenant").onchange = () => post("context", { tenant: $("#tenant").value });
 $("#user").onchange = () => post("context", { user: $("#user").value });
-$("#role").onchange = () => post("context", { role: $("#role").value });
+$("#identity").onchange = () => post("context", { identity: $("#identity").value });
 $("#fault").onchange = () => post("context", { fault: $("#fault").value });
 $("#advance").onclick = () =>
   post("context", { advanceDays: Number($("#days").value) });
@@ -162,16 +218,24 @@ async function versions() {
     $("#versions").textContent = "暂无 Git 版本信息";
   }
 }
+// 全部嵌入页面共用这一条实时连接，避免占满浏览器同源连接池。
+const subscribers=new Map();
+window.addEventListener('message',event=>{
+ if(event.data?.type==='sanvist:subscribe' && /^http:\/\/(127\.0\.0\.1|localhost):518[0-3]$/.test(event.origin) && event.source && event.source!==window)subscribers.set(event.source,event.origin);
+});
+let refreshTimer;
 const events = new EventSource("/api/events");
-events.onmessage = () => {
+events.onmessage = event => {
+  const update=JSON.parse(event.data);
+  for(const[target,origin]of subscribers){try{target.postMessage({type:'sanvist:event',payload:update},origin);}catch{subscribers.delete(target);}}
   $("#connection").textContent = "共享服务已连接";
-  refresh();
+  clearTimeout(refreshTimer);refreshTimer=setTimeout(refresh,150);
 };
 events.onerror = () => {
   $("#connection").textContent = "连接中断，正在重连";
 };
 show(view);
-setMode(mode);
+if(view==='shared'&&new URLSearchParams(location.search).has('tab'))openSharedBusiness(new URLSearchParams(location.search).get('tab'));
 await refresh();
 await versions();
 

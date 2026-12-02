@@ -1,4 +1,6 @@
-export type TenantId = "personal" | "enterprise" | "multi";
+// multi 保留旧存储键，用于“受邀加入其他企业租户”，避免丢失已有场景数据。
+export type DemoIdentity = 'equipment-owner' | 'equipment-manager' | 'equipment-operator' | 'sany-agent' | 'equipment-technician' | 'sany-employee';
+export type TenantId = "personal" | "enterprise" | "agent" | "multi";
 export type DemoRole = "applicant" | "editor" | "reviewer" | "viewer" | "owner";
 export type BindingStatus =
   | "pending"
@@ -14,6 +16,7 @@ export interface Versioned<T> {
 }
 export interface DemoContext {
   tenant: TenantId;
+  identity: DemoIdentity;
   role: DemoRole | "auto";
   user: string;
   offset: number;

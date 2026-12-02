@@ -1,9 +1,8 @@
 import { readJSON, writeJSON, STORAGE_KEYS } from '@/services/storage';
 import { useState, type ReactNode } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
 import { StatusBar } from '@/components/StatusBar/StatusBar';
 import { useToast } from '@/components/Toast/useToast';
-import { PATHS } from '@/router/paths';
 import { AppGrid } from './AppGrid';
 import { BOOT_BARS, BOOT_X_AXIS, COMMUNITY_TABS, TIMELINE_HOURS, TIMELINE_SLICES } from './data';
 
@@ -315,66 +314,6 @@ function Community() {
   );
 }
 
-function TabBar() {
-  const navigate = useNavigate();
-  return (
-    <nav className="tabbar">
-      <div className="tab on">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M12 3.1l8.4 7.1c.3.3.1.8-.3.8H19v8.4c0 .8-.6 1.4-1.4 1.4h-3.1v-5.2h-5V20.8H6.4c-.8 0-1.4-.6-1.4-1.4V11H3.9c-.4 0-.6-.5-.3-.8L12 3.1z" />
-        </svg>
-        首页
-      </div>
-      <div className="tab" onClick={() => { location.hash = '/unified'; }}>
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.6"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M12 2.8l8 4.6v9.2l-8 4.6-8-4.6V7.4z" />
-          <path d="M8.4 8.6L12 11.6l3.6-3M12 11.6v4.6" strokeLinecap="round" />
-        </svg>
-        设备
-      </div>
-      <div className="tab" onClick={() => navigate(PATHS.audit)}>
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.6"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <circle cx="12" cy="6.8" r="3.2" />
-          <path d="M6.6 20.2v-2.6c0-2 2.4-3.6 5.4-3.6s5.4 1.6 5.4 3.6v2.6z" strokeLinecap="round" />
-        </svg>
-        审核
-      </div>
-      <div
-        className="tab"
-        role="button"
-        tabIndex={0}
-        aria-label="进入我的页面"
-        onClick={() => navigate(PATHS.mine)}
-        onKeyDown={e => {
-          if (e.key !== 'Enter' && e.key !== ' ') return;
-          e.preventDefault();
-          navigate(PATHS.mine);
-        }}
-      >
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
-          <circle cx="12" cy="7.4" r="3.6" />
-          <path d="M4.6 20.4c0-3.6 3.3-6 7.4-6s7.4 2.4 7.4 6" strokeLinecap="round" />
-        </svg>
-        我
-      </div>
-    </nav>
-  );
-}
-
 export function HomeScreen(_props: { onLegal?: (kind: 'privacy' | 'service') => void } = {}) {
   void _props;
   return (
@@ -416,7 +355,6 @@ export function HomeScreen(_props: { onLegal?: (kind: 'privacy' | 'service') => 
         <Community />
 
       </main>
-      <TabBar />
     </div>
   );
 }

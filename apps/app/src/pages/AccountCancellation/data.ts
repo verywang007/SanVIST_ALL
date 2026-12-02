@@ -1,4 +1,4 @@
-import type { TenantType } from '@/mock/cancellation';
+import {getDemoCredentials} from '@/unified/shared';
 
 /* 注销申请页静态数据 */
 
@@ -28,18 +28,13 @@ const JOINED_TENANTS: AccountTenant[] = [
   { name: '湘江工程机械代理有限公司', kind: 'agent', relation: 'joined', role: '服务工程师', meta: '受邀加入' },
 ];
 
-export const ACCOUNT_TENANTS: Record<TenantType, AccountTenant[]> = {
-  individual: [
-    { name: '旺是旺旺的旺', kind: 'personal', relation: 'own', role: '所有者', meta: '默认租户' },
-    ...JOINED_TENANTS,
-  ],
-  enterprise: [
-    { name: '旺是旺旺的旺', kind: 'personal', relation: 'own', role: '所有者', meta: '默认租户' },
-    { name: '长沙旺旺建设机械有限公司', kind: 'enterprise', relation: 'own', role: '创建者', meta: '8 名成员 · 12 台设备' },
-    { name: '旺旺机械湖南代理', kind: 'agent', relation: 'own', role: '创建者', meta: '3 名成员' },
-    ...JOINED_TENANTS,
-  ],
-};
+/** 统一注销场景：个体、自建企业/代理商和受邀租户统一展示。 */
+export const ACCOUNT_TENANTS: AccountTenant[] = [
+  { name: '旺是旺旺的旺', kind: 'personal', relation: 'own', role: '所有者', meta: '默认租户' },
+  { name: '长沙旺旺建设机械有限公司', kind: 'enterprise', relation: 'own', role: '创建者', meta: '8 名成员 · 12 台设备' },
+  { name: '旺旺机械湖南代理', kind: 'agent', relation: 'own', role: '创建者', meta: '3 名成员' },
+  ...JOINED_TENANTS,
+];
 
 /** 租户分组：注销后的处理方式 */
 export function groupTenants(list: AccountTenant[]) {
@@ -51,7 +46,7 @@ export function groupTenants(list: AccountTenant[]) {
 }
 
 /** 原型验证码 */
-export const TENANT_DEMO_CODE = '123456';
+export const TENANT_DEMO_CODE = getDemoCredentials().code;
 
 export interface ApplyForm {
   /** 验证手机 */

@@ -1,5 +1,4 @@
-import { sharedRead } from '@/unified/shared';
-import { readStoredRecord } from '@/mock/cancellation';
+import { authenticate, getDemoCredentials } from '@/unified/shared';
 import {
   useCallback,
   useEffect,
@@ -49,12 +48,12 @@ export function Login({ locked = false }: LoginProps = {}) {
 
   const [tab, setTab] = useState<LoginTab>('phone');
   const [country, setCountry] = useState<Country>(COUNTRIES[0]);
-  const [phone, setPhone] = useState('');
+  const [phone, setPhone] = useState(getDemoCredentials().account);
   const [code, setCode] = useState('');
   const [sentCode, setSentCode] = useState<string | null>(null);
   const [seconds, startTimer, resetTimer] = useResendTimer(60);
-  const [account, setAccount] = useState('');
-  const [password, setPassword] = useState('');
+  const [account, setAccount] = useState(getDemoCredentials().account);
+  const [password, setPassword] = useState(getDemoCredentials().password);
   const [showPwd, setShowPwd] = useState(false);
   const [agreeService, setAgreeService] = useState(false);
   const [agreePrivacy, setAgreePrivacy] = useState(false);
@@ -113,7 +112,7 @@ export function Login({ locked = false }: LoginProps = {}) {
       phoneInput.current?.focus();
       return;
     }
-    const c = '123456';
+    const c = getDemoCredentials().code;
     setSentCode(c);
     toast('验证码已发送\n演示验证码：' + c, 2600);
     startTimer();
@@ -147,8 +146,8 @@ export function Login({ locked = false }: LoginProps = {}) {
   const fieldError = (): string | null => {
     if (tab === 'phone') {
       if (!phoneOk) return '请输入正确的手机号码';
-      if (code.length < 4) return '请输入验证码';
-      if (sentCode && code !== sentCode) return '验证码不正确';
+      if (code.length !== 6) return '请输入 6 位验证码';
+      if (code !== (sentCode || getDemoCredentials().code)) return '验证码不正确';
       return null;
     }
     if (!account.trim()) return '请输入账号';
@@ -157,8 +156,6 @@ export function Login({ locked = false }: LoginProps = {}) {
   };
 
   const submit = () => {
-    if(sharedRead<{status:string}>('pc.profile',{status:'UNLOCK'}).status==='LOCK'){toast('账号已锁定');return;}
-    if(readStoredRecord()?.status==='CANCELLED'){toast('账号已注销，无法登录');return;}
     if (loading || locked) return;
     if (!requireAgreed()) return;
     const err = fieldError();
@@ -166,6 +163,8 @@ export function Login({ locked = false }: LoginProps = {}) {
       toast(err);
       return;
     }
+    try{authenticate(tab==='phone'?'otp':'password',tab==='phone'?phone:account.trim(),tab==='phone'?code:password);}
+    catch(error){toast(error instanceof Error?error.message:'登录失败');return;}
     setLoading(true);
     setTimeout(() => {
       setLoading(false);

@@ -1,3 +1,4 @@
+import {getDemoCredentials} from '@/unified/shared';
 import { assertNoActiveCancellation, recordDirectUserCancellation } from '@/services/customer/cancelApply';
 import { useEffect, useState } from 'react';
 import { App, Button, Checkbox, Form, Input, Modal, Select, Space, Typography } from 'antd';
@@ -126,7 +127,7 @@ export default function CancelTenantModal({
                 void run(async () => {
                   await sendCancelCode(tenantId);
                   setSent(true);
-                  void message.success('模拟发送成功，演示验证码为123456');
+                  void message.success('模拟发送成功，演示验证码为'+getDemoCredentials().code);
                 })
               }
             >

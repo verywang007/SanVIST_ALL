@@ -1,4 +1,4 @@
-import { persistentRows } from '@/unified/shared';
+import { persistentRows, getDemoCredentials } from '@/unified/shared';
 import dayjs from 'dayjs';
 import { CURRENT_USER } from '@/config/app';
 import { tenantCancelOptions, tenantCancelSeed } from '@/mock/customer/tenantCancel';
@@ -43,7 +43,7 @@ const challenges = new Map<
 >();
 export async function fetchCancelableTenants() {
   await delay();
-  return [{id:'SHARED-DEMO',name:'共享演示租户',contact:'演示用户',phone:'13812345678',fullPhone:'13812345678',email:'',username:'演示用户',userId:'demo-user',nickname:'演示用户'},...tenantCancelOptions].filter((t) => !rows.some((r) => r.tenantId === t.id));
+  return [{id:'SHARED-DEMO',name:'共享演示租户',contact:'演示用户',phone:getDemoCredentials().account,fullPhone:getDemoCredentials().account,email:'',username:getDemoCredentials().account,userId:'demo-user',nickname:'演示用户'},...tenantCancelOptions].filter((t) => !rows.some((r) => r.tenantId === t.id));
 }
 export const fetchTenantCancelList: ListFetcher<CancelRecord> = async (q) => {
   await delay();
@@ -80,7 +80,7 @@ export async function verifyCancelCode(tenantId: string, code: string) {
   if (challenge.attempts >= 5) throw new Error('尝试次数过多，请重新发送验证码');
   challenge.attempts++;
   // 原型专用验证码；正式环境必须由服务端校验短信凭证，禁止沿用此逻辑。
-  if (code !== '123456') throw new Error('验证码错误');
+  if (code !== getDemoCredentials().code) throw new Error('验证码错误');
   challenge.verifiedAt = dayjs().format('YYYY-MM-DD HH:mm:ss');
 }
 /** userMode：后管代客注销用户，只校验验证码并返回记录，不计入「注销租户」列表（用户进入冷静期，可被撤销） */

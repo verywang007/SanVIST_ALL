@@ -41,11 +41,11 @@ export default function HomePage() {
             <DemoText>个人头像展示授权 · 同意或暂不授权均继续发送，暂不授权展示系统默认头像</DemoText>
             <DemoButton onClick={() => setReplay(k => k + 1)}>重放当前场景</DemoButton>
             <DemoButton onClick={resetAvatar}>清除授权记录</DemoButton>
-          </> : <><button type="button" onClick={() => {
+          </> : <><DemoButton onClick={() => {
             removeItem(STORAGE_KEYS.avatarDisplay);
         
             window.alert('头像授权已清除，下次评论或发布时将重新弹出授权。');
-          }}>清除头像授权</button></>}
+          }}>清除头像授权</DemoButton></>}
         </DemoBar>
       }
     >

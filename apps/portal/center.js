@@ -2,9 +2,10 @@ const API = "http://127.0.0.1:5180";
 const $ = (s) => document.querySelector(s);
 const client = new URLSearchParams(location.search).get("client") || "app";
 document.body.classList.add(client);
+if(client==='portal')document.querySelector('h1').textContent='公共业务中心';
 const session = crypto.randomUUID();
 let state,
-  tab = "overview";
+  tab = new URLSearchParams(location.search).get("tab") || "overview";
 const sections = {
   overview: "工作台",
   devices: "设备",
@@ -44,7 +45,7 @@ const escape = (s) =>
 const docs = (k) => state?.documents[k]?.value ?? [];
 const role = () =>
   state.context.role === "auto"
-    ? { app: "applicant", pc: "editor", admin: "reviewer" }[client] || "viewer"
+    ? { app: "applicant", pc: "editor", admin: "reviewer", portal: "owner" }[client] || "viewer"
     : state.context.role;
 const can = (roles) => roles.includes(role());
 const btn = (text, action, id, roles, extra = "") =>
@@ -103,7 +104,7 @@ async function action(action, body = {}) {
 function render() {
   if (!state) return;
   $("#context").textContent =
-    `${{ personal: "个人租户", enterprise: "企业租户", multi: "多租户场景" }[state.context.tenant]} · ${role()} · ${new Date(state.now).toLocaleString("zh-CN")}`;
+    `${{ personal: "个体租户", enterprise: "企业租户", agent: "代理商租户", multi: "受邀加入其他企业租户" }[state.context.tenant]} · ${{"equipment-owner":"设备所有者","equipment-manager":"设备管理者","equipment-operator":"设备操作手","sany-agent":"三一代理商","equipment-technician":"设备维修员","sany-employee":"三一员工"}[state.context.identity]||"设备所有者"} · ${new Date(state.now).toLocaleString("zh-CN")}`;
   $("#tabs").innerHTML = Object.entries(sections)
     .map(
       ([k, v]) =>
@@ -420,19 +421,21 @@ $("#content").onclick = (e) => {
   action(name, body);
 };
 let timer;
-const events = new EventSource(API + "/api/events");
-events.onmessage = (e) => {
-  const data = JSON.parse(e.data);
-  if (data.source === "initial") return;
-  clearTimeout(timer);
-  timer = setTimeout(() => {
-    if (document.activeElement?.matches("input,select")) return;
-    refresh();
-  }, 150);
+const consume=data=>{
+ if(data.source==='initial')return;
+ clearTimeout(timer);timer=setTimeout(()=>{if(document.activeElement?.matches('input,select'))return;refresh();},150);
 };
-events.onerror = () => {
-  $("#feedback").textContent = "共享服务连接中断，正在自动重连";
-};
+if(window.top && window.top!==window){
+ window.addEventListener('message',event=>{
+  if(event.source===window.top && /^http:\/\/(127\.0\.0\.1|localhost):518[0-3]$/.test(event.origin) && event.data?.type==='sanvist:event')consume(event.data.payload);
+ });
+ window.top.postMessage({type:'sanvist:subscribe'},'*');
+}else{
+ const events=new EventSource(API+'/api/events');
+ events.onmessage=event=>consume(JSON.parse(event.data));
+ events.onerror=()=>{$('#feedback').textContent='共享服务连接中断，正在自动重连';};
+ window.addEventListener('pagehide',()=>events.close(),{once:true});
+}
 document.addEventListener("focusout", () =>
   setTimeout(() => {
     if (!document.activeElement?.matches("input,select")) refresh();

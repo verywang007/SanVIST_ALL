@@ -1,17 +1,15 @@
-import type { TenantType } from '@/mock/cancellation';
 import { ACCOUNT_TENANTS, groupTenants, type ApplyForm } from '../data';
 
 interface Props {
   form: ApplyForm;
-  tenantType: TenantType;
   /** 脱敏后的验证手机 */
   tenantContact: string;
   onSubmit: () => void;
 }
 
 /** 确认申请信息 */
-export function ConfirmScreen({ form, tenantType, tenantContact, onSubmit }: Props) {
-  const groups = groupTenants(ACCOUNT_TENANTS[tenantType]);
+export function ConfirmScreen({ form, tenantContact, onSubmit }: Props) {
+  const groups = groupTenants(ACCOUNT_TENANTS);
   const tenantText =
     groups.personal.length + groups.created.length + ' 个租户注销' +
     (groups.joined.length ? '；' + groups.joined.length + ' 个受邀加入的租户中显示为已注销' : '');

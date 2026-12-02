@@ -1,13 +1,12 @@
 import { sharedRead, sharedWrite, sharedAction, sharedContext } from '@/unified/shared';
 import { readJSON, writeJSON, STORAGE_KEYS } from '@/services/storage';
 import { useCallback, useMemo, useState } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
 import { BottomSheet, SheetBody } from '@/components/BottomSheet/BottomSheet';
 import { CheckIcon } from '@/components/icons';
 import { StatusBar } from '@/components/StatusBar/StatusBar';
 import { useToast } from '@/components/Toast/useToast';
 import { readConsentChoices } from '@/mock/cookieConsent';
-import { PATHS } from '@/router/paths';
 import {
   ACCOUNTS,
   fmtRp,
@@ -26,7 +25,7 @@ import {
 import { Ico } from './icons';
 import { MineContext, type MineContextValue } from './MineContext';
 import { MineHome } from './MineHome';
-import { Empty, NameSheet, PermIcon, PickSheet } from './parts';
+import { NameSheet, PermIcon, PickSheet } from './parts';
 import { SubPage } from './SubPage';
 import { KfGrid } from './views/ServiceViews';
 
@@ -35,24 +34,6 @@ import { KfGrid } from './views/ServiceViews';
    ---------------------------------------------------------
    ?view=setting / cookies / profile …  原型直达某个二级页
    ========================================================= */
-
-type TabKey = 'home' | 'device' | 'audit' | 'me';
-
-const TABS: { k: TabKey; t: string; i: (active: boolean) => JSX.Element }[] = [
-  { k: 'home', t: '首页', i: Ico.tHome },
-  { k: 'device', t: '设备', i: Ico.tDevice },
-  { k: 'audit', t: '审核', i: Ico.tAudit },
-  { k: 'me', t: '我', i: Ico.tMe },
-];
-
-const PlainPage = ({ title, txt, sub }: { title: string; txt: string; sub: string }) => (
-  <>
-    <div className="plain-hd">{title}</div>
-    <div className="scroll fade-in">
-      <Empty txt={txt} sub={sub} />
-    </div>
-  </>
-);
 
 const STAR_LOGS = (claimed: boolean) => [
   { l: '一键领取签到星星', d: '今天 15:19', n: claimed ? '+8' : '—' },
@@ -63,14 +44,12 @@ const STAR_LOGS = (claimed: boolean) => [
 
 export function Mine() {
   const toast = useToast();
-  const navigate = useNavigate();
   const [params] = useSearchParams();
 
-  const [tab, setTab] = useState<TabKey>('me');
   const [accs, updateAccounts] = useState(()=>{const profile=sharedRead<{name:string}>('pc.profile',{name:ACCOUNTS[0].name});return ACCOUNTS.map((a,i)=>i===0?{...a,name:profile.name}:a);});
   const setAccs=(next: typeof ACCOUNTS | ((previous:typeof ACCOUNTS)=>typeof ACCOUNTS))=>{const value=typeof next==='function'?next(accs):next;sharedAction('profile.update',{name:value[0].name});updateAccounts(value);};
   const [accId, setAccId] = useState('a1');
-  const [profile, updateProfile] = useState<Profile>(()=>sharedRead('mysany.mineProfile.'+(sharedContext().user||'demo-user'),PROFILE_INIT));
+  const [profile, updateProfile] = useState<Profile>(()=>({...sharedRead('mysany.mineProfile.'+(sharedContext().user||'demo-user'),PROFILE_INIT),...(()=>{const user=sharedRead<{phone:string;email:string}>('pc.profile',{phone:PROFILE_INIT.phone,email:PROFILE_INIT.email});return{phone:user.phone,email:user.email};})()}));
   const setProfile=(next: Profile | ((previous:Profile)=>Profile))=>{const value=typeof next==='function'?next(profile):next;sharedWrite('mysany.mineProfile.'+(sharedContext().user||'demo-user'),value);updateProfile(value);};
   const [settings, setSettings] = useState<Settings>(() => {
     const cookies = readConsentChoices();
@@ -175,16 +154,9 @@ export function Mine() {
       <StatusBar time="15:19" signal="bars" network="wifi" battery={49} />
 
       <div className="screen">
-        {tab === 'me' && <MineHome stars={stars} week={week} claimed={claimed} onClaim={claim} />}
-        {tab === 'home' && (
-          <PlainPage title="首页" txt="首页内容仅在完整版中展示" sub="本原型聚焦「我的」页交互" />
-        )}
-        {tab === 'device' && (
-          <PlainPage title="设备" txt="还没有绑定任何设备" sub="回到「我的」页点击绑定设备" />
-        )}
+        <MineHome stars={stars} week={week} claimed={claimed} onClaim={claim} />
 
         {/* 右侧悬浮球 */}
-        {tab === 'me' && (
           <button
             className="fab"
             onClick={() => toast('快捷工具箱\n扫一扫 / 报修 / 找配件')}
@@ -192,26 +164,6 @@ export function Mine() {
           >
             <Ico.grid />
           </button>
-        )}
-      </div>
-
-      {/* 底部 Tab */}
-      <div className="tabbar">
-        {TABS.map(t => (
-          <button
-            key={t.k}
-            className={'tabitem' + (tab === t.k ? ' is-active' : '')}
-            onClick={() => {
-              if (t.k === 'home') return navigate(PATHS.home);
-              if (t.k === 'audit') return navigate(PATHS.audit);
-              setStack([]);
-              setTab(t.k);
-            }}
-          >
-            {t.i(tab === t.k)}
-            <span>{t.t}</span>
-          </button>
-        ))}
       </div>
 
       {/* 二级页：覆盖底部 Tab，支持多级返回 */}

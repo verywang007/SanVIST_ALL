@@ -6,11 +6,10 @@ import { useToast } from '@/components/Toast/useToast';
 import {
   entryScreen,
   resolveInitialRecord,
-  resolveTenant,
   withdrawRecord,
   type CancelScreen,
 } from '@/flows/cancellation';
-import { createRecord, maskPhone, saveRecord, type CancelRecord, type TenantType } from '@/mock/cancellation';
+import { createRecord, maskPhone, saveRecord, type CancelRecord } from '@/mock/cancellation';
 import { PATHS, withQuery } from '@/router/paths';
 import { EMPTY_FORM, type ApplyForm } from './data';
 import { Alert, Header, type AlertSpec } from './parts';
@@ -41,7 +40,6 @@ export function AccountCancellation() {
   const navigate = useNavigate();
   const [params] = useSearchParams();
 
-  const [tenantType] = useState<TenantType>(() => resolveTenant(params.get('tenant')));
   const [record, setRecord] = useState<CancelRecord>(() =>
     resolveInitialRecord({ state: params.get('state'), reset: params.get('reset') === '1', source: params.get('source') }),
   );
@@ -78,7 +76,6 @@ export function AccountCancellation() {
         const next: CancelRecord = {
           ...createRecord('COOLING', true),
           reason: form.desc.trim() || '未填写',
-          tenantType,
           tenantContact,
           source: 'APP',
         };
@@ -113,12 +110,11 @@ export function AccountCancellation() {
             <NoticeScreen
               form={form}
               setForm={setForm}
-              tenantType={tenantType}
               onNext={() => setNav(st => [...st, 'confirm'])}
             />
           )}
           {screen === 'confirm' && (
-            <ConfirmScreen form={form} tenantType={tenantType} tenantContact={tenantContact} onSubmit={submit} />
+            <ConfirmScreen form={form} tenantContact={tenantContact} onSubmit={submit} />
           )}
           {screen === 'detail' && (
             <DetailScreen

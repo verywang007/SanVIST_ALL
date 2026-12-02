@@ -52,6 +52,12 @@ test("三端 API 全流程、并发冲突、权限、场景恢复与重启持久
     await (await fetch(base + "/api/state?tenant=" + tenant)).json();
   try {
     await start();
+    const boot=await(await fetch(base+'/api/context')).json();assert.equal(boot.credentials.account,'13341312180');assert.equal(boot.credentials.password,'111');assert.equal(boot.credentials.code,'111111');
+    assert.equal((await post('auth/login',{mode:'password',account:'admin',password:'123',client:'pc'})).status,401);
+    const appLogin=await post('auth/login',{mode:'password',account:'13341312180',password:'111',client:'app'});
+    const pcLogin=await post('auth/login',{mode:'otp',account:'13341312180',code:'111111',client:'pc'});
+    assert.equal(appLogin.status,200);assert.equal(pcLogin.status,200);assert.equal(appLogin.data.user.id,pcLogin.data.user.id);assert.equal(pcLogin.data.user.phone,'13341312180');
+
     const controller = new AbortController();
     const stream = await fetch(base + "/api/events", {
       signal: controller.signal,
@@ -130,6 +136,9 @@ test("三端 API 全流程、并发冲突、权限、场景恢复与重启持久
     );
     r = await post("storage", { key: "ms_devices", op: "read" });
     const original = r.data;
+    const same=await post('storage',{key:'ms_devices',op:'write',revision:original.revision,value:original.value,role:'editor'});
+    assert.equal(same.status,200);assert.equal(same.data.revision,original.revision,'重复初始化值不能不断增加版本并触发刷新');
+
     const updated = structuredClone(original.value);
     updated[0].alias = "PC旧页面修改";
     assert.equal(
@@ -210,6 +219,10 @@ test("三端 API 全流程、并发冲突、权限、场景恢复与重启持久
       ).status,
       200,
     );
+    const cancellationContext = await (await fetch(base + '/api/context')).json();
+    assert.equal(cancellationContext.cancellation.status, 'COOLING');
+    assert.equal(cancellationContext.cancellation.user, cancellationContext.context.user || 'demo-user');
+    assert(cancellationContext.cancellation.revision > 0);
     assert.equal(
       (
         await act("cancellation.set", {

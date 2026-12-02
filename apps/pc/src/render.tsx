@@ -1,4 +1,3 @@
-import Unified from '@/pages/Unified';
 import { StrictMode, Suspense, lazy } from 'react';
 import { createRoot } from 'react-dom/client';
 import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
@@ -15,6 +14,7 @@ import { LOGIN_PATH } from '@/router/resolve';
 import '@/theme/global.css';
 
 const Login = lazy(() => import('@/pages/login'));
+const Scenes = lazy(() => import('@/pages/scenes'));
 /** 吊装规划入口的落地页不在主布局内（线上该页独立打开） */
 const LiftActivation = lazy(() => import('@/pages/lift-activation'));
 /** Cookie 同意页：全屏独立页面，路由级守卫触发 */
@@ -31,7 +31,7 @@ createRoot(document.getElementById('root')!).render(
         {/* HashRouter：双击 dist/index.html（file://）也能正常切换页面 */}
         <HashRouter>
           <Routes>
-            <Route path="/unified" element={<Unified/>}/>
+            <Route path="/scenes" element={<Suspense fallback={null}><Scenes/></Suspense>}/>
             <Route path="/" element={<Navigate to={LOGIN_PATH} replace />} />
             {/* Cookie 同意页与吊装激活页自身不需要守卫（外部门户 / 死循环豁免） */}
             <Route

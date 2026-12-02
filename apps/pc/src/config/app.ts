@@ -1,3 +1,4 @@
+import {sharedContext} from '@/unified/shared';
 /**
  * 全局常量：顶栏展示信息与当前登录用户（原型环境写死）。
  * 按 2026-10-10 确认，全站统一使用企业租户账号（原型企业服务各页的 u0「5656」/「2603181012测试客户」），
@@ -9,7 +10,7 @@ export const LANGUAGE_OPTIONS = ['简体中文', 'English'];
 
 /** 当前用户 id 与头像；姓名等个人信息见 services/common/account（可在个人中心修改） */
 export const CURRENT_USER = {
-  id: 'u0',
+  get id(){return sharedContext().user||'demo-user';},
   avatar: '🧑',
 };
 

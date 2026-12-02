@@ -22,6 +22,7 @@ export interface CancelRecord {
   coolingEnd: string;
   finishTime: string;
   reason: string;
+  /** 兼容旧记录；当前注销页已合并为统一场景。 */
   tenantType?: TenantType;
   /** 脱敏后的验证手机 */
   tenantContact?: string;

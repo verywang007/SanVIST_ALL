@@ -1,4 +1,4 @@
-import { sharedRead } from '@/unified/shared';
+import { authenticate } from '@/unified/shared';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { App, Button, Checkbox, Dropdown, Input, Modal } from 'antd';
@@ -49,7 +49,12 @@ export default function Login({
 }: {
   accountStatus?: 'active' | 'cancelling';
 }) {
-  const [cancellationOpen, setCancellationOpen] = useState(false);
+  const [cancellationOpen, setCancellationOpen] = useState(() => new URLSearchParams(window.location.hash.split('?')[1]).get('cancellation') === '1' && isAccountCancelling('', 'active'));
+  useEffect(() => {
+    const openCancellation = () => setCancellationOpen(true);
+    window.addEventListener('sanvist:cancellation', openCancellation);
+    return () => window.removeEventListener('sanvist:cancellation', openCancellation);
+  }, []);
   const navigate = useNavigate();
   const { message } = App.useApp();
 
@@ -59,7 +64,7 @@ export default function Login({
   const [tab, setTab] = useState<LoginTab>('password');
   const [username, setUsername] = useState(DEMO_ACCOUNT.user);
   const [password, setPassword] = useState(DEMO_ACCOUNT.pass);
-  const [phone, setPhone] = useState('');
+  const [phone, setPhone] = useState(DEMO_ACCOUNT.user);
   const [code, setCode] = useState('');
   const [agreePrivacy, setAgreePrivacy] = useState(true);
   const [agreeService, setAgreeService] = useState(true);
@@ -94,6 +99,7 @@ export default function Login({
       message.warning(t.needPhone);
       return;
     }
+    message.success('演示验证码：'+DEMO_ACCOUNT.code);
     setCountdown(OTP_COUNTDOWN);
     timer.current = window.setInterval(() => {
       setCountdown((n) => {
@@ -106,20 +112,12 @@ export default function Login({
   const submit = (e?: FormEvent) => {
     e?.preventDefault();
     if (!canSubmit) return;
-    if(sharedRead<{status:string}>('pc.profile',{status:'UNLOCK'}).status==='LOCK'){message.error('账号已锁定');return;}
-    if(sharedRead<{status:string}|null>('mysany.cancelPrototype.v1',null)?.status==='CANCELLED'){message.error('账号已注销，无法登录');return;}
     if (!agreePrivacy || !agreeService) {
       message.warning(t.needAgree);
       return;
     }
-    // 用户名去掉首尾空格，密码不去（与原型一致）；验证码登录不做校验
-    if (
-      tab === 'password' &&
-      (username.trim() !== DEMO_ACCOUNT.user || password !== DEMO_ACCOUNT.pass)
-    ) {
-      message.error(t.badLogin);
-      return;
-    }
+    try {authenticate(tab==='password'?'password':'otp',tab==='password'?username.trim():phone.trim(),tab==='password'?password:code);}
+    catch(error){message.error(error instanceof Error?error.message:t.badLogin);return;}
     if (isAccountCancelling(tab === 'password' ? username.trim() : phone.trim(), accountStatus)) {
       setCancellationOpen(true);
       return;

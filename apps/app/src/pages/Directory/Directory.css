@@ -102,3 +102,11 @@
 .pg-directory .dir-card-wrap.drop-before::before,.pg-directory .dir-card-wrap.drop-after::after {content:'';position:absolute;top:4px;bottom:4px;width:3px;border-radius:2px;background:#cf3c32}
 .pg-directory .dir-card-wrap.drop-before::before {left:-7px}
 .pg-directory .dir-card-wrap.drop-after::after {right:-7px}
+
+.pg-directory .dir-search{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:18px;font-size:13px;}
+.pg-directory .dir-search label{display:flex;align-items:center;gap:10px;flex:1;min-width:220px;}
+.pg-directory .dir-search input{box-sizing:border-box;width:100%;min-width:0;max-width:520px;padding:10px 12px;border:1px solid #cdd5df;border-radius:8px;background:#fff;color:inherit;font:inherit;}
+.pg-directory .dir-search input:focus-visible{outline:2px solid #527cff;outline-offset:2px;}
+.pg-directory .dir-search label>span{white-space:nowrap;}
+.pg-directory .dir-search button{padding:8px 12px;border:1px solid #cdd5df;border-radius:8px;background:white;}
+.pg-directory .dir-search>span,.pg-directory .dir-search-empty{color:#6b6b73;}

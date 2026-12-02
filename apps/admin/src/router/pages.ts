@@ -6,7 +6,6 @@ import { lazy, type ComponentType, type LazyExoticComponent } from 'react';
  * 页面按需加载，打开过的页签会保持状态（见 BasicLayout）。
  */
 export const PAGES: Record<string, LazyExoticComponent<ComponentType>> = {
-  '/unified': lazy(() => import('@/pages/Unified')),
   '/system/account-country': lazy(() => import('@/pages/system/account-country')),
   '/system/user-group': lazy(() => import('@/pages/system/user-group')),
   '/system/sub-account': lazy(() => import('@/pages/system/sub-account')),

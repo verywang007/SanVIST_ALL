@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SanVIST · MySANY Unified 预览</title>
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+        background: #f5f7fa;
+        color: #1f2329;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 48px 24px;
+      }
+      h1 { font-size: 24px; margin-bottom: 8px; }
+      p.sub { color: #646a73; font-size: 14px; margin-bottom: 32px; }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 20px;
+        width: 100%;
+        max-width: 960px;
+      }
+      .card {
+        background: #fff;
+        border: 1px solid #e5e6eb;
+        border-radius: 12px;
+        padding: 28px 24px;
+        text-decoration: none;
+        color: inherit;
+        transition: box-shadow .2s, transform .2s;
+      }
+      .card:hover { box-shadow: 0 8px 24px rgba(0,0,0,.1); transform: translateY(-2px); }
+      .card .tag { display: inline-block; font-size: 12px; color: #4d7cfe; background: #eef3ff; border-radius: 6px; padding: 2px 8px; margin-bottom: 14px; }
+      .card h2 { font-size: 18px; margin-bottom: 8px; }
+      .card p { font-size: 13px; color: #646a73; line-height: 1.6; }
+      .note { margin-top: 32px; font-size: 12px; color: #8f959e; max-width: 960px; line-height: 1.7; }
+    </style>
+  </head>
+  <body>
+    <h1>SanVIST · MySANY Unified</h1>
+    <p class="sub">三端原型静态预览（GitHub Pages）</p>
+    <div class="grid">
+      <a class="card" href="./app/">
+        <span class="tag">APP 端</span>
+        <h2>移动端原型</h2>
+        <p>设备绑定审核、注销申请、目录与个人中心等移动端页面。</p>
+      </a>
+      <a class="card" href="./pc/">
+        <span class="tag">PC 端</span>
+        <h2>客户门户原型</h2>
+        <p>企业组织、用户、设备、角色及登录等 PC 门户页面。</p>
+      </a>
+      <a class="card" href="./admin/">
+        <span class="tag">后管端</span>
+        <h2>管理后台原型</h2>
+        <p>客户账户、注销申请、隐私授权、系统与通用配置等后台页面。</p>
+      </a>
+    </div>
+    <p class="note">
+      说明：本预览为静态构建产物，页面数据来自内置 mock；跨端实时联动、登录与本地数据服务需在本机运行 <code>npm run dev</code> 并连接本地 mock 服务，在线静态环境不提供服务端联动能力。
+    </p>
+  </body>
+</html>

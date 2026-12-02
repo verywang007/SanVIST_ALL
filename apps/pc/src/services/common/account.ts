@@ -23,6 +23,7 @@ export interface Profile {
  */
 let profile: Profile = sharedRead('pc.profile', { ...PROFILE });
 const listeners = new Set<() => void>();
+window.addEventListener('sanvist:authenticated',()=>{profile=sharedRead('pc.profile',{...PROFILE});listeners.forEach(listener=>listener());});
 
 function emit(next: Profile) {
   sharedWrite('pc.profile', next);

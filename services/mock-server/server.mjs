@@ -1,3 +1,4 @@
+import {DEMO_ACCOUNT} from '../../packages/business/auth.mjs';
 import { scenarios, applyScenario } from "../../packages/scenarios/index.mjs";
 import http from "node:http";
 import { mkdirSync, readFileSync } from "node:fs";
@@ -12,6 +13,11 @@ const business = new Business(
 );
 const streams = new Set();
 let serial = 0;
+function cancellationState() {
+  const context = business.meta("context");
+  const record = business.read(context.tenant, "cancellation");
+  return {user: context.user || "demo-user", revision: record.revision, status: record.value?.status || "NORMAL"};
+}
 function broadcast(source = "system") {
   serial++;
   const context = business.meta("context");
@@ -23,6 +29,7 @@ function broadcast(source = "system") {
           source,
           context,
           epoch: business.meta("epoch"),
+          cancellation: cancellationState(),
         }) +
         "\n\n",
     );
@@ -98,7 +105,7 @@ function getValue(tenant, key, a) {
       userId: u.id,
       tenantId: tenant,
       alias: u.name,
-      loginName: u.username || u.name,
+      loginName: u.loginAccount || u.username || u.name,
       contactPhone: u.phone,
       email: u.email || "",
       crmBindList: stored.value.find(x=>x.id==='unified:'+u.id)?.crmBindList || [],
@@ -294,6 +301,7 @@ const server = http.createServer(async (req, res) => {
             source: "initial",
             context: business.meta("context"),
             epoch: business.meta("epoch"),
+          cancellation: cancellationState(),
           }) +
           "\n\n",
       );
@@ -305,8 +313,9 @@ const server = http.createServer(async (req, res) => {
       });
       return;
     }
+    if(req.method==='GET' && url.pathname==='/api/context')return json(res,200,{context:business.meta('context'),epoch:business.meta('epoch'),credentials:DEMO_ACCOUNT,cancellation:cancellationState()});
     if (req.method === "GET" && url.pathname === "/api/state") {
-      if (!["personal", "enterprise", "multi"].includes(tenant))
+      if (!["personal", "enterprise", "agent", "multi"].includes(tenant))
         fail("租户不存在");
       return json(res, 200, business.state(tenant));
     }
@@ -369,7 +378,8 @@ const server = http.createServer(async (req, res) => {
       )
         await new Promise((r) => setTimeout(r, 1500));
       let result;
-      if (url.pathname === "/api/action") {
+      if(url.pathname==='/api/auth/login'){result=business.login(body);}
+      else if (url.pathname === "/api/action") {
         result = business.mutate(body);
       } else if (url.pathname === "/api/storage") {
         if (
@@ -385,6 +395,7 @@ const server = http.createServer(async (req, res) => {
           if (current.revision) return json(res, 200, current);
           saveValue(a.tenant, body.key, body.value, 0, body, true);
           result = getValue(a.tenant, body.key, a);
+          return json(res,200,result); // 默认数据初始化不触发其他页面刷新。
         } else {
           business.permit(
             a,
@@ -401,6 +412,7 @@ const server = http.createServer(async (req, res) => {
                 ? ["editor", "reviewer", "owner"]
                 : ["applicant", "editor", "reviewer", "owner"],
           );
+          if(body.revision===current.revision && JSON.stringify(body.value)===JSON.stringify(current.value))return json(res,200,current);
           if (business.meta("context").fault === "unavailable")
             fail("模拟服务不可用", 503);
           result = saveValue(

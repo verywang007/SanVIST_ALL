@@ -10,6 +10,13 @@ let context: { tenant: string; role: string; offset: number; user?: string } = {
 const cache = new Map<string, { value: unknown; revision: number }>();
 let enabled = location.protocol !== 'file:';
 let epoch = 0;
+type DemoCredentials = {userId:string;account:string;password:string;code:string};
+let credentials:DemoCredentials={userId:'demo-user',account:'',password:'',code:''};
+export const getDemoCredentials=()=>credentials;
+export function authenticate(mode:'password'|'otp',account:string,secret:string):void{
+ const result=call('auth/login',{mode,account,...(mode==='password'?{password:secret}:{code:secret})}) as {context:typeof context;epoch:number};
+ context=result.context;epoch=result.epoch;cache.clear();window.dispatchEvent(new Event('sanvist:authenticated'));
+}
 export const sharedContext = () => context;
 export const simulatedNow = () => new Date(Date.now() + context.offset);
 function problem(message: string): never {
@@ -163,11 +170,30 @@ function remoteRefresh() {
   setTimeout(refresh, 200);
 }
 export async function initializeShared(): Promise<void> {
+  // 将实际路由同步给工作台；iframe 的 src 不会随内部导航更新。
+  if (window.top && window.top !== window) {
+    const reportLocation = () => window.top?.postMessage({type:'sanvist:location',url:window.location.href}, '*');
+    window.addEventListener('hashchange', reportLocation);
+    window.addEventListener('popstate', reportLocation);
+    for (const method of ['pushState', 'replaceState'] as const) {
+      const original = window.history[method];
+      window.history[method] = function (...args: Parameters<History['pushState']>) {
+        original.apply(this, args);
+        reportLocation();
+      };
+    }
+    window.addEventListener('message', (event: MessageEvent) => {
+      if (event.source === window.top && /^http:\/\/(127\.0\.0\.1|localhost):5180$/.test(event.origin) && event.data?.type === 'sanvist:location-request') reportLocation();
+    });
+    reportLocation();
+  }
+
   if (!enabled) return;
   try {
-    const response = await fetch(api + '/api/state');
+    const response = await fetch(api + '/api/context');
     if (!response.ok) throw Error('连接失败');
-    const state = (await response.json()) as { context: typeof context; epoch: number };
+    const state = (await response.json()) as { context: typeof context; epoch: number; credentials?:DemoCredentials };
+    if(state.credentials)credentials=state.credentials;
     context = state.context;
     epoch = state.epoch;
   } catch {
@@ -189,13 +215,8 @@ export async function initializeShared(): Promise<void> {
     }
     el.textContent = (event as CustomEvent<string>).detail;
   });
-  const events = new EventSource(api + '/api/events');
-  events.onmessage = (event) => {
-    const next = JSON.parse(event.data) as {
-      source: string;
-      context: typeof context;
-      epoch: number;
-    };
+  type Update = { source: string; context: typeof context; epoch: number; credentials?:DemoCredentials };
+  const consume = (next: Update) => {
     if (next.source === 'initial') return;
     if (
       next.source !== session ||
@@ -206,4 +227,24 @@ export async function initializeShared(): Promise<void> {
     )
       remoteRefresh();
   };
+  const trustedOrigin=(origin:string)=>/^http:\/\/(127\.0\.0\.1|localhost):518[0-3]$/.test(origin);
+  if(window.top && window.top!==window){
+    window.addEventListener('message',(event:MessageEvent)=>{
+      if(event.source===window.top && trustedOrigin(event.origin) && event.data?.type==='sanvist:event')consume(event.data.payload as Update);
+    });
+    // 仅发送订阅请求；由顶层窗口按请求者的确切 origin 转发业务通知。
+    window.top.postMessage({type:'sanvist:subscribe'},'*');
+  }else{
+    const subscribers=new Map<Window,{origin:string}>();
+    window.addEventListener('message',(event:MessageEvent)=>{
+      if(event.data?.type==='sanvist:subscribe' && trustedOrigin(event.origin) && event.source && event.source!==window)subscribers.set(event.source as Window,{origin:event.origin});
+    });
+    const events=new EventSource(api+'/api/events');
+    events.onmessage=event=>{
+      const update=JSON.parse(event.data) as Update;
+      for(const[target,{origin}]of subscribers){try{target.postMessage({type:'sanvist:event',payload:update},origin);}catch{subscribers.delete(target);}}
+      consume(update);
+    };
+    window.addEventListener('pagehide',()=>events.close(),{once:true});
+  }
 }

@@ -1,10 +1,10 @@
 import { useEffect, useMemo } from 'react';
-import { useNavigate } from 'react-router-dom';
+import EditableDirectory from '@/components/EditableDirectory';
 import { pageTitle } from '@/config/app';
 import { HIDDEN_PAGES, LIFT_ACTIVATION_PATH, MENU, type MenuNode } from '@/config/menu';
 import { LOGIN_PATH } from '@/router/resolve';
 import { PAGES } from '@/router/pages';
-import styles from './index.module.css';
+
 
 type Status = '已实现' | '建设中' | '独立';
 
@@ -39,7 +39,7 @@ const leafScene = (node: MenuNode, parent?: string): Scene => ({
  * 数据来源：config/menu.ts 与 router/pages.ts，保持单一事实。
  */
 export default function Scenes() {
-  const navigate = useNavigate();
+
 
   useEffect(() => {
     document.title = pageTitle('场景目录');
@@ -80,52 +80,10 @@ export default function Scenes() {
     return list;
   }, []);
 
-  const total = groups.reduce((n, g) => n + g.scenes.length, 0);
-
-  return (
-    <div className={styles.page}>
-      <header className={styles.head}>
-        <h2 className={styles.title}>场景目录</h2>
-        <p className={styles.subtitle}>
-          所有页面与分支场景的集合（共 {total} 项）。点击卡片直达对应路由；未实现的菜单进入「建设中」占位页。
-        </p>
-      </header>
-
-      {groups.map((g) => (
-        <section key={g.name} className={styles.group}>
-          <h3 className={styles.groupName}>{g.name}</h3>
-          <div className={styles.cards}>
-            {g.scenes.map((s) => (
-              <div
-                key={`${g.name}-${s.label}-${s.href}`}
-                className={styles.card}
-                role="button"
-                tabIndex={0}
-                onClick={() => s.href && navigate(s.href)}
-                onKeyDown={(e) => {
-                  if ((e.key === 'Enter' || e.key === ' ') && s.href) {
-                    e.preventDefault();
-                    navigate(s.href);
-                  }
-                }}
-              >
-                <div className={styles.cardTop}>
-                  <span className={styles.cardName}>{s.label}</span>
-                  <span className={`${styles.tag} ${tagClass(s.status)}`}>{s.status}</span>
-                </div>
-                <div className={styles.path}>#{s.href}</div>
-                {s.systemPath && <div className={styles.system}>系统路径：{s.systemPath}</div>}
-              </div>
-            ))}
-          </div>
-        </section>
-      ))}
-    </div>
-  );
-}
-
-function tagClass(status: Status): string {
-  if (status === '已实现') return styles.tagImpl!;
-  if (status === '建设中') return styles.tagBuilding!;
-  return styles.tagStandalone!;
+  return <EditableDirectory
+    title="MySANY PC 原型 · 场景目录"
+    storageKey="sanvist.pc.directoryLayout.v1"
+    groups={groups.map(g=>({id:g.name,title:g.name}))}
+    entries={groups.flatMap(g=>g.scenes.map(s=>({id:s.href,to:s.href,title:s.label,group:g.name,note:[s.status,s.systemPath&&`系统路径：${s.systemPath}`].filter(Boolean).join(' · ')})))}
+  />;
 }

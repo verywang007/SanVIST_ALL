@@ -1,3 +1,4 @@
+import {getDemoCredentials} from '@/unified/shared';
 /** 登录页中英文文案，原文取自原型 app.js 的 I18N。只有登录页需要切换语言，不引入 i18n 库。 */
 export type LoginLang = 'en-US' | 'zh-CN';
 
@@ -38,7 +39,7 @@ const en = {
   needPhone: 'Please enter phone number',
   needAgree: 'Please agree to the Privacy Policy and the User Service Agreement.',
   openDoc: 'Open: ',
-  badLogin: 'Incorrect account or password (demo account: admin / 123)',
+  badLogin: 'Incorrect account or password',
 };
 
 export type LoginText = typeof en;
@@ -68,13 +69,13 @@ const zh: LoginText = {
   needPhone: '请输入手机号',
   needAgree: '请先阅读并同意《隐私政策》和《用户协议》。',
   openDoc: '打开：',
-  badLogin: '账号或密码不正确（演示账号：admin / 123）',
+  badLogin: '账号或密码不正确',
 };
 
 export const LOGIN_TEXT: Record<LoginLang, LoginText> = { 'en-US': en, 'zh-CN': zh };
 
 /** 演示账号（原型写死） */
-export const DEMO_ACCOUNT = { user: 'admin', pass: '123' };
+export const DEMO_ACCOUNT = { user:getDemoCredentials().account, pass:getDemoCredentials().password, code:getDemoCredentials().code };
 
 /** 获取验证码倒计时秒数 */
 export const OTP_COUNTDOWN = 60;

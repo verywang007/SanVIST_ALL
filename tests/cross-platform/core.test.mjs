@@ -115,3 +115,37 @@ test("工单状态闭环、消息按用户阅读、快照恢复与重置", () =>
     b.close();
   }
 });
+
+test('四类租户隔离及六种身份可切换、持久化和恢复，身份不冒充权限角色',()=>{
+ const {b,act}=fixture();
+ try{
+  const identities=['equipment-owner','equipment-manager','equipment-operator','sany-agent','equipment-technician','sany-employee'];
+  for(const identity of identities){b.context({identity});assert.equal(b.state('personal').context.identity,identity);assert.equal(b.meta('context').role,'auto');}
+  for(const tenant of ['personal','enterprise','agent','multi']){b.context({tenant});assert.equal(b.state(tenant).context.tenant,tenant);assert(b.read(tenant,'users').value.some(x=>x.id==='demo-user'));}
+  b.context({tenant:'agent',identity:'sany-agent'});act('binding.submit',{tenant:'agent',device:'AGENT-ONLY'});assert.equal(b.read('personal','bindings').value.length,0);
+  const snapshot=b.snapshot('代理商身份');b.context({tenant:'enterprise',identity:'equipment-manager'});b.restore(snapshot);assert.equal(b.meta('context').tenant,'agent');assert.equal(b.meta('context').identity,'sany-agent');
+  assert.throws(()=>b.context({identity:'unknown'}));assert.equal(b.meta('context').identity,'sany-agent');
+  b.reset();assert.equal(b.meta('context').identity,'equipment-owner');
+ }finally{b.close();}
+});
+
+test('同屏状态响应不携带旧页面的大型集合，按需存储数据仍保留',()=>{
+ const{b}=fixture();try{const large=Array.from({length:19407},(_,id)=>({id,name:'组织样本'}));b.write('personal','legacy:admin.customer.organization.rows',large);const state=b.state('personal');assert(!Object.hasOwn(state.documents,'legacy:admin.customer.organization.rows'));assert(JSON.stringify(state).length<50000);assert.equal(b.read('personal','legacy:admin.customer.organization.rows').value.length,19407);}finally{b.close();}
+});
+
+
+test('统一凭据绑定原共享用户，拒绝错误密码、验证码和锁定注销账户',()=>{
+ const{b,act}=fixture();try{
+  const users=b.read('personal','users').value;const old=users.find(x=>x.id==='demo-user');delete old.loginAccount;old.phone='13812345678';old.name='保留的昵称';b.write('personal','users',users);
+  const binding=act('binding.submit',{device:'KEEP-001'});b.seed('personal');
+  b.context({user:'u0'});const login=b.login({tenant:'personal',mode:'password',account:'13341312180',password:'111'});
+  assert.equal(login.user.id,'demo-user');assert.equal(login.user.phone,'13341312180');assert.equal(login.user.name,'保留的昵称');assert.equal(b.read('personal','bindings').value[0].id,binding.id);
+  assert.throws(()=>b.login({mode:'password',account:'13341312180',password:'wrong'}),e=>e.status===401);
+  assert.throws(()=>b.login({mode:'otp',account:'13341312180',code:'123456'}),e=>e.status===401);
+  assert.equal(b.login({mode:'otp',account:'13341312180',code:'111111'}).user.id,'demo-user');
+  const current=b.read('personal','users').value;current.find(x=>x.id==='demo-user').status='LOCK';b.write('personal','users',current);
+  assert.throws(()=>b.login({mode:'password',account:'13341312180',password:'111'}),e=>e.status===403);
+  current.find(x=>x.id==='demo-user').status='UNLOCK';b.write('personal','users',current);act('cancellation.set',{record:{status:'COOLING'}});b.context({advanceDays:16});
+  assert.throws(()=>b.login({mode:'password',account:'13341312180',password:'111'}),e=>e.status===403);
+ }finally{b.close();}
+});

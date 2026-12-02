@@ -229,6 +229,14 @@ export default function DirectoryPage() {
     onDrop: (event: React.DragEvent) => dropOnGroup(id, event),
   });
 
+  const [query, setQuery] = useState('');
+  const keywords = query.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
+  const filteredEntriesIn = (group: string) => entriesIn(group).filter(entry => {
+    const text = [edits.pages[entry.id]?.title, entry.title, entry.to, entry.note, groupTitle(group)].filter(Boolean).join(' ').toLocaleLowerCase();
+    return keywords.every(word => text.includes(word));
+  });
+  const displayedSections = keywords.length ? sections.filter(section => filteredEntriesIn(section.id).length > 0) : sections;
+  const resultCount = displayedSections.reduce((count, section) => count + filteredEntriesIn(section.id).length, 0);
   const menuEntry = menu ? DEFAULT_ENTRIES.find(e => e.id === menu.id) : undefined;
   const menuList = menuEntry ? entriesIn(groupOf(menuEntry)) : [];
   const menuIndex = menuList.findIndex(e => e.id === menu?.id);
@@ -241,7 +249,7 @@ export default function DirectoryPage() {
           ＋ 新增一级分组
         </button>
         <p>拖动页面到分组可移动</p>
-        {sections.map(section => (
+        {displayedSections.map(section => (
           <div
             key={section.id}
             style={{ marginLeft: section.depth * 14 }}
@@ -255,7 +263,7 @@ export default function DirectoryPage() {
               }}
             >
               {groupTitle(section.id)}
-              <em>{entriesIn(section.id).length}</em>
+              <em>{filteredEntriesIn(section.id).length}</em>
             </button>
             <button aria-label={`修改${groupTitle(section.id)}名称`} onClick={() => renameGroup(section.id)}>
               ✎
@@ -280,9 +288,18 @@ export default function DirectoryPage() {
           <p>
             按功能分组。拖动页面卡片到另一张卡片的左 / 右侧可调整顺序或换组，拖到分组空白处或左侧导航可放到该组末尾；右键或点击“⋯”可改名、上移 / 下移、移动分组。可新增一级和下级分组，空分组可删除。调整保存在当前浏览器。
           </p>
+          <div className="dir-search" role="search" aria-label="搜索场景页面">
+            <label>
+              <span>搜索页面</span>
+              <input type="search" value={query} onChange={event => {setQuery(event.target.value); setMenu(null);}} placeholder="页面名称、路由或说明" />
+            </label>
+            {query && <button type="button" onClick={() => setQuery('')}>清空</button>}
+            <span role="status" aria-live="polite">{keywords.length ? `找到 ${resultCount} 项` : `共 ${resultCount} 项`}</span>
+          </div>
+          {keywords.length > 0 && resultCount === 0 && <p className="dir-search-empty">未找到匹配页面，请尝试其他关键词。</p>}
         </div>
-        {sections.map(section => {
-          const list = entriesIn(section.id);
+        {displayedSections.map(section => {
+          const list = filteredEntriesIn(section.id);
           return (
             <section
               id={section.id}

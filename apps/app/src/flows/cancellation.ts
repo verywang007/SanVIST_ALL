@@ -8,7 +8,6 @@ import {
   saveRecord,
   type CancelRecord,
   type CancelStatus,
-  type TenantType,
 } from '@/mock/cancellation';
 
 /* =========================================================
@@ -56,10 +55,6 @@ export function resolveInitialRecord({ state, reset, source }: CancelDemoParams)
       : record;
   }
   return readRecord();
-}
-
-export function resolveTenant(tenant?: string | null): TenantType {
-  return String(tenant || '').toLowerCase() === 'enterprise' ? 'enterprise' : 'individual';
 }
 
 /** 状态中文名，用于演示控制条 */

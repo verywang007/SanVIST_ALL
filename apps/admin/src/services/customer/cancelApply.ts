@@ -1,4 +1,4 @@
-import { sharedRead, sharedAction } from '@/unified/shared';
+import { sharedRead, sharedAction, getDemoCredentials } from '@/unified/shared';
 import { persistentRows } from '@/unified/shared';
 import { CURRENT_USER } from '@/config/app';
 import type { CancelRecord } from './tenantCancel';
@@ -67,7 +67,7 @@ const rows: CancelApply[] = rowsCollection.rows;
 export const fetchCancelApplyList: ListFetcher<CancelApply, CancelApplyQuery> = async (q) => {
   await delay();
   const current = sharedRead<{status: AccountCancelStatus;no:string;reason:string;source:'APP'|'MANUAL';applyTime:string;coolingEnd:string;finishTime:string} | null>('mysany.cancelPrototype.v1',null);
-  const live: CancelApply[] = current ? [{id:'shared-current',no:current.no,user:'演示用户',userId:'demo-user',login:'演示用户',phone:'13812345678',email:'',userType:'个人租户',operator:'',country:'',source:current.source,reason:current.reason,status:current.status,apply:current.applyTime,cool:current.coolingEnd,finish:current.finishTime}] : [];
+  const live: CancelApply[] = current ? [{id:'shared-current',no:current.no,user:'演示用户',userId:'demo-user',login:getDemoCredentials().account,phone:getDemoCredentials().account,email:'',userType:'个人租户',operator:'',country:'',source:current.source,reason:current.reason,status:current.status,apply:current.applyTime,cool:current.coolingEnd,finish:current.finishTime}] : [];
   const list = [...live, ...rows].filter(
     (r) =>
       fuzzy(r.no, q.no) &&

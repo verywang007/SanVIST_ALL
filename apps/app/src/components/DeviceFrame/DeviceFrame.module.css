@@ -1,22 +1,18 @@
-/* 原型辅助入口：回到场景目录（真机全屏时隐藏） */
-.dirLink {
-  position: fixed;
-  left: 16px;
-  top: 16px;
-  z-index: 100;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  height: 30px;
-  padding: 0 12px;
-  border-radius: 15px;
-  background: #fff;
-  border: 1px solid #d9dade;
-  color: #4b4c53;
-  font-size: 12px;
-  text-decoration: none;
-  box-shadow: 0 2px 8px rgba(20, 20, 30, 0.06);
+/* 场景目录在左上角；演示操作在右上角直接展示。 */
+.dirLink{position:fixed;left:16px;top:12px;z-index:100;display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:0 14px;border:1px solid var(--line-soft);border-radius:8px;background:var(--bg-card,#fff);color:var(--text-body);text-decoration:none;font:13px/1.4 var(--font-sans);box-shadow:0 2px 8px rgba(20,20,30,.06);}
+.dirLink:hover{background:var(--bg-field);}.dirLink:focus-visible{outline:2px solid var(--primary);outline-offset:2px;}
+.tools{position:fixed;top:12px;right:16px;z-index:100;max-width:min(800px,calc(100vw - 160px));font:13px/1.4 var(--font-sans);color:var(--text-body);}
+.withTabs{display:flex;flex-direction:column;}
+.withTools{--proto-space:60px;padding-top:var(--proto-space);}
+.withActions{--proto-space:max(60px,calc(12px + var(--tools-height,34px) + 14px));}
+@media(max-width:459px),(max-height:930px) and (pointer:coarse){
+ .dirLink{top:8px;left:12px;}
+ .tools{top:52px;right:12px;left:12px;max-width:none;}
+ .withTools{--proto-space:50px;padding:var(--proto-space) 0 0;}
+ .withActions{--proto-space:calc(52px + var(--tools-height,34px) + 12px);}
+ .withTools .device{height:max(360px,calc(100dvh - var(--proto-space)));}
 }
-.dirLink:hover {
-  background: #f4f4f7;
-}
+
+/* 同屏仅展示业务屏幕，不为原型辅助操作保留空间。 */
+.embedded{padding:0;gap:0;min-height:100dvh;justify-content:flex-start;}
+.embedded .device{width:100%;height:100dvh;border-radius:0;box-shadow:none;}

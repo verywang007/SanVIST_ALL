@@ -2,13 +2,13 @@ import type { ReactNode } from 'react';
 import styles from './DemoBar.module.css';
 
 /* =========================================================
-   原型演示控制条：显示在设备下方，不属于 APP 界面。
+   原型演示操作：由 DeviceFrame 直接放在页面右上角，不属于 APP 界面。
    用于切换角色 / 状态、重放流程、清除本机记录等。
    ========================================================= */
 
 export function DemoBar({ children }: { children: ReactNode }) {
   return (
-    <div className={styles.bar + ' proto-only'} aria-label="原型演示控制">
+    <div className={styles.bar} aria-label="原型演示控制">
       {children}
     </div>
   );

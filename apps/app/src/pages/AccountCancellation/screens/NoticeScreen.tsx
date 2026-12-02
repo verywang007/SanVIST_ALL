@@ -1,5 +1,4 @@
 import type { Dispatch, SetStateAction } from 'react';
-import { type TenantType } from '@/mock/cancellation';
 import { ACCOUNT_TENANTS, groupTenants, TENANT_DEMO_CODE, type ApplyForm } from '../data';
 import { Ico } from '../icons';
 import { TenantImpact } from '../parts';
@@ -9,12 +8,11 @@ import { useToast } from '@/components/Toast/useToast';
 interface Props {
   form: ApplyForm;
   setForm: Dispatch<SetStateAction<ApplyForm>>;
-  tenantType: TenantType;
   onNext: () => void;
 }
 
 /** 第 1 步：注销须知 + 申请信息 */
-export function NoticeScreen({ form, setForm, tenantType, onNext }: Props) {
+export function NoticeScreen({ form, setForm, onNext }: Props) {
   const toast = useToast();
   const [seconds, startTimer] = useResendTimer(60);
   const phoneReady = /^1\d{10}$/.test(form.phone);
@@ -25,7 +23,7 @@ export function NoticeScreen({ form, setForm, tenantType, onNext }: Props) {
     toast('验证码已发送');
   };
   const valid = phoneReady && form.tenantCode === TENANT_DEMO_CODE;
-  const tenants = ACCOUNT_TENANTS[tenantType];
+  const tenants = ACCOUNT_TENANTS;
   const groups = groupTenants(tenants);
   const removed = groups.personal.length + groups.created.length;
 

@@ -1,4 +1,5 @@
 import { Navigate, useLocation } from 'react-router-dom';
+import { isAccountCancelling } from '@/services/common/login-cancellation';
 import type { ReactNode } from 'react';
 import { COOKIE_CONSENT_PATH, LIFT_ACTIVATION_PATH } from '@/config/menu';
 import { hasCookieConsent } from '@/services/common/settings';
@@ -16,6 +17,8 @@ export function RequireConsent({ children }: { children: ReactNode }) {
   if (pathname === COOKIE_CONSENT_PATH || pathname === LIFT_ACTIVATION_PATH) {
     return <>{children}</>;
   }
+
+  if (pathname === '/login' && new URLSearchParams(search).get('cancellation') === '1' && isAccountCancelling('', 'active')) return <>{children}</>;
 
   if (hasCookieConsent()) return <>{children}</>;
 
