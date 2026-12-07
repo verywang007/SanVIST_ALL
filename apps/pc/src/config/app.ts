@@ -15,16 +15,20 @@ export const CURRENT_USER = {
 };
 
 export interface TenantOption {
+  id: string;
   name: string;
   type: string;
   current?: boolean;
 }
 
 export const TENANT_LIST: TenantOption[] = [
-  { name: '2603181012测试客户', type: '企业租户', current: true },
+  { id: 'enterprise', name: '2603181012测试客户', type: '企业租户' },
+  { id: 'personal', name: '个体租户', type: '个体租户' },
+  { id: 'agent', name: '代理商租户', type: '代理商租户' },
 ];
 
-export const CURRENT_TENANT = TENANT_LIST.find((t) => t.current) ?? TENANT_LIST[0];
+// 菜单与业务中心使用相同的服务端租户上下文。
+export const CURRENT_TENANT = TENANT_LIST.find((t) => t.id === sharedContext().tenant) ?? TENANT_LIST[0];
 
 /** 浏览器标签页标题：「页面名 - MySANY」 */
 export const pageTitle = (name: string) => `${name} - ${APP_TITLE}`;

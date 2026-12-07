@@ -31,6 +31,8 @@ test('同屏三端复用顶层事件连接，初始化不读取全量业务数�
    notify(cooling);assert.equal(dispatched.length,1);
    notify({...cooling,cancellation:{...cooling.cancellation,revision:2,status:'REVOKED'}});
    notify({...cooling,cancellation:{...cooling.cancellation,revision:3}});assert.equal(dispatched.length,2);
+   const before=redirects.length;globalThis.location.hash='#/cancellation-email';notify({...cooling,cancellation:{...cooling.cancellation,revision:4}});assert.equal(redirects.length,before);
+   globalThis.location.hash='#/cancellation-download?token=test';notify({...cooling,cancellation:{...cooling.cancellation,revision:5}});assert.equal(redirects.length,before);
   }
  }}finally{for(const[k,v]of Object.entries(saved)){if(v===undefined)delete globalThis[k];else globalThis[k]=v;}}
 });

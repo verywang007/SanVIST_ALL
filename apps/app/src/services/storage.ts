@@ -7,6 +7,7 @@ import { sharedRead, sharedWrite } from '@/unified/shared';
    ========================================================= */
 
 export const STORAGE_KEYS = {
+  pendingOrders: 'mysany.pendingOrders.v1',
   avatarUse: 'mysany.avatarUse.v1',
   avatarDisplay: 'mysany.avatarDisplay.v1',
   directoryLayout: 'mysany.directoryLayout.v1',

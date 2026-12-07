@@ -1,3 +1,6 @@
+import '../AccountCancellation/AccountCancellation.css';
+import './views/CancellationOrders.css';
+import { CancellationOrdersView } from './views/CancellationOrdersView';
 import type { ReactNode } from 'react';
 import { ChevronLeft } from '@/components/icons';
 import type { SubView } from './data';
@@ -20,6 +23,8 @@ import { SettingsView } from './views/SettingsView';
 
 function renderBody(view: SubView): ReactNode {
   switch (view.k) {
+    case 'cancellation-orders': return <CancellationOrdersView />;
+    case 'orders': return <CancellationOrdersView type={view.orderType} />;
     case 'privacy-settings':
       return <PrivacySettingsView />;
     case 'setting':
@@ -58,7 +63,7 @@ function renderBody(view: SubView): ReactNode {
 /** 二级页：覆盖底部 Tab 的全屏页，右侧推入 */
 export function SubPage({ view, onBack }: { view: SubView; onBack: () => void }) {
   return (
-    <div className={'subpage' + (view.white ? ' is-white' : '')}>
+    <div className={'subpage' + (view.white ? ' is-white' : '') + (view.k === 'cancellation-orders' ? ' pg-cancel cancel-app cancellation-precheck' : '')}>
       <div className={'sub-hd' + (view.left ? ' is-left' : '')}>
         <button className="sub-back" onClick={onBack} aria-label="返回">
           <ChevronLeft />
@@ -67,7 +72,7 @@ export function SubPage({ view, onBack }: { view: SubView; onBack: () => void })
         {!view.left && <span className="sub-right">{view.right || ''}</span>}
       </div>
       <div
-        className={'scroll' + (view.k === 'cookies' ? ' cookie-settings-scroll' : '')}
+        className={view.k === 'cancellation-orders' ? 'cancel-main' : 'scroll' + (view.k === 'cookies' ? ' cookie-settings-scroll' : '')}
         style={{ display: 'flex', flexDirection: 'column' }}
       >
         {renderBody(view)}

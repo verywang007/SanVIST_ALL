@@ -1,3 +1,4 @@
+import CancellationContent from './components/CancellationContent';
 import { authenticate } from '@/unified/shared';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -56,7 +57,7 @@ export default function Login({
     return () => window.removeEventListener('sanvist:cancellation', openCancellation);
   }, []);
   const navigate = useNavigate();
-  const { message } = App.useApp();
+  const { message, modal } = App.useApp();
 
   const [lang, setLang] = useState<LoginLang>(readLang);
   const t = LOGIN_TEXT[lang];
@@ -65,7 +66,7 @@ export default function Login({
   const [username, setUsername] = useState(DEMO_ACCOUNT.user);
   const [password, setPassword] = useState(DEMO_ACCOUNT.pass);
   const [phone, setPhone] = useState(DEMO_ACCOUNT.user);
-  const [code, setCode] = useState('');
+  const [code, setCode] = useState(DEMO_ACCOUNT.code);
   const [agreePrivacy, setAgreePrivacy] = useState(true);
   const [agreeService, setAgreeService] = useState(true);
 
@@ -292,7 +293,9 @@ export default function Login({
         title={t.cancellationTitle}
         open={cancellationOpen}
         centered
-        width={480}
+        width={680}
+        styles={{body:{maxHeight:'70vh',overflowY:'auto'}}}
+        destroyOnHidden
         maskClosable={false}
         onCancel={() => setCancellationOpen(false)}
         footer={[
@@ -302,20 +305,18 @@ export default function Login({
           <Button
             key="withdraw"
             type="primary"
-            onClick={() => {
-              withdrawAccountCancellation(tab === 'password' ? username.trim() : phone.trim());
-              setCancellationOpen(false);
-              message.success(t.withdrawSuccess);
-              navigate(HOME_PATH);
-            }}
+            onClick={() => modal.confirm({
+              title:'确认撤销注销申请？',
+              content:'撤销后本次注销流程终止，账号恢复正常使用，后续注销及到期删除任务取消。',
+              okText:'确认撤销',cancelText:'继续注销',
+              onOk:()=>{try{withdrawAccountCancellation(tab==='password'?username.trim():phone.trim());setCancellationOpen(false);message.success(t.withdrawSuccess);navigate(HOME_PATH);}catch(error){message.error((error as Error).message);}},
+            })}
           >
             {t.withdrawCancellation}
           </Button>,
         ]}
       >
-        <p>{t.cancellationBody}</p>
-        <p>{t.cancellationDeadline}</p>
-        <p>{t.cancellationWithdraw}</p>
+        {cancellationOpen&&<CancellationContent/>}
       </Modal>
       <DocModal
         doc={doc ? getSettingsDoc(doc) : null}

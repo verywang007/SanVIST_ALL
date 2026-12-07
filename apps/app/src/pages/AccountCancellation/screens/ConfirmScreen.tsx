@@ -44,7 +44,7 @@ export function ConfirmScreen({ form, tenantContact, onSubmit }: Props) {
           ))}
         </dl>
         <div className="review-notice">
-          提交后即进入 15 天冷静期，期间可撤销申请恢复使用；冷静期结束后系统执行注销，注销完成后无法恢复账号。
+          提交后即进入 15 天冷静期，期间可撤销申请恢复使用；冷静期结束后系统执行注销，注销完成后无法恢复账号。冷静期内可下载数据，结束后数据将匿名化处理且不可恢复。如变更了租户负责人，后续撤销也将不会改变变更结果。
         </div>
       </div>
       <div className="cancel-foot">

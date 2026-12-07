@@ -109,15 +109,21 @@ export class Business {
     };
   }
   login(body){
-    if(!validCredentials(body))fail(body.mode==='otp'?'账号或验证码不正确':'账号或密码不正确',401);
+    if(!validCredentials({...body,account:DEMO_ACCOUNT.account}))fail(body.mode==='otp'?'账号或验证码不正确':'账号或密码不正确',401);
     const current=this.meta('context');const tenant=body.tenant||current.tenant;
     if(!['personal','enterprise','agent','multi'].includes(tenant))fail('租户不存在');
-    this.seed(tenant);const user=this.read(tenant,'users').value.find(row=>row.id===DEMO_ACCOUNT.userId);
+    this.seed(tenant);const user=this.read(tenant,'users').value.find(row=>row.phone===body.account);
+    if(!user)fail('账号不存在',401);
     if(user.status==='LOCK')fail('账号已锁定',403);
-    const cancellation=this.read(tenant,'cancellation:'+DEMO_ACCOUNT.userId).value;
-    if(cancellation?.status==='CANCELLED')fail('账号已注销，无法登录',403);
-    const context={...current,tenant,user:DEMO_ACCOUNT.userId};this.setMeta('context',context);this.log(tenant,DEMO_ACCOUNT.userId,'登录 '+body.mode);
+    const cancellation=this.read(tenant,'cancellation:'+user.id).value;
+    if(cancellation?.status==='CANCELLED'||this.db.prepare("SELECT value FROM documents WHERE key=?").all('cancellation:'+user.id).some(row=>JSON.parse(row.value)?.status==='CANCELLED'))fail('账号已注销，无法登录',403);
+    const context={...current,tenant,user:user.id};this.setMeta('context',context);this.log(tenant,user.id,'登录 '+body.mode);
     return{user,context,epoch:this.meta('epoch'),cancellationStatus:cancellation?.status||'NORMAL'};
+  }
+  credentials(){
+    const context=this.meta('context');this.seed(context.tenant);
+    const user=this.read(context.tenant,'users').value.find(row=>row.id===context.user);
+    return {...DEMO_ACCOUNT,userId:user?.id||DEMO_ACCOUNT.userId,account:user?.phone||DEMO_ACCOUNT.account};
   }
   permit(a, roles) {
     if (!roles.includes(a.role)) fail("当前角色无此操作权限", 403);
@@ -191,9 +197,38 @@ export class Business {
     );
     for (const [k, v] of Object.entries(defs))
       if (!this.read(tenant, k).revision) this.write(tenant, k, v);
-    // 升级已有用户而不更换 ID，保留设备、申请和注销关联。
-    const users=this.read(tenant,'users');const user=users.value.find(row=>row.id===DEMO_ACCOUNT.userId);
-    if(user && user.loginAccount!==DEMO_ACCOUNT.account){Object.assign(user,{loginAccount:DEMO_ACCOUNT.account,username:DEMO_ACCOUNT.account,phone:DEMO_ACCOUNT.account});this.write(tenant,'users',users.value);}
+    // 企业、代理商默认各分配三人；只迁移一次，后续新增用户不受人数限制。
+    if (['enterprise', 'agent'].includes(tenant) && !this.read(tenant, 'three-members-v1').revision) {
+      const members = this.read(tenant, 'users').value;
+      const demo = members.find(user => user.id === 'demo-user');
+      const preferred = ['u0', 'u1'].map(id => members.find(user => user.id === id)).filter(Boolean);
+      const retained = [...preferred, ...members.filter(user => user.id !== 'demo-user' && !preferred.includes(user))].slice(0, demo ? 2 : 3);
+      if (demo) retained.push(demo);
+      if (retained.length !== 3 || new Set(retained.map(user => user.id)).size !== 3) fail('租户需分配三名有效用户');
+      this.write(tenant, 'users', retained);
+      this.write(tenant, 'three-members-v1', true);
+      this.log(tenant, 'system', '分配三名租户用户，清理多余模拟用户');
+    }
+    if (tenant === 'agent' && !this.read(tenant, 'agent-distinct-members-v1').revision) {
+      const members = this.read(tenant, 'users').value;
+      const agentSeeds = structuredClone(seeds.DEFAULT_USER_DATA.users).filter(user => ['u2', 'u3'].includes(user.id));
+      const demo = members.find(user => user.id === 'demo-user');
+      if (agentSeeds.length !== 2 || !demo) fail('代理商默认用户数据无效');
+      const assigned = [...agentSeeds, { ...demo, name: '代理商演示用户' }].map((user, index) => ({
+        ...user, phone: String(13322223331 + index), loginAccount: String(13322223331 + index),
+      }));
+      this.write(tenant, 'users', assigned);
+      this.write(tenant, 'agent-distinct-members-v1', true);
+      this.log(tenant, 'system', '分配独立代理商用户数据（三人）');
+    }
+    const users=this.read(tenant,'users');
+    if (!this.read(tenant,'phone-sequence-v1').revision) {
+      users.value.forEach((user,index)=>Object.assign(user,{phone:String((tenant==='agent'?13322223331:13311112221)+index),loginAccount:String((tenant==='agent'?13322223331:13311112221)+index)}));
+      this.write(tenant,'users',users.value);
+      this.write(tenant,'phone-sequence-v1',true);
+      this.log(tenant,'system','初始化递增登录手机号');
+    }
+
 
   }
   tick() {
@@ -618,6 +653,10 @@ export class Business {
         const id = body.id || randomUUID();
         const row = rows.find((x) => x.id === id);
         const value = { id, name: body.name.trim().slice(0, 100) };
+        if (key === "users") {
+          if (body.phone && !/^\+?[\d ()-]{6,25}$/.test(body.phone)) fail("手机号码格式不正确");
+          if (body.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(body.email)) fail("邮箱格式不正确");
+        }
         if (key === "users")
           Object.assign(value, {
             phone: String(body.phone || ""),
@@ -629,7 +668,7 @@ export class Business {
               : [],
             username: body.name.trim(),
             prefix: "+86",
-            email: "",
+            email: String(body.email || "").trim(),
             responsibility: "",
             created: this.now().toISOString(),
             personalDevices: [],
@@ -666,6 +705,7 @@ export class Business {
     if (body.tenant !== undefined) {
       if (!["personal", "enterprise", "agent", "multi"].includes(body.tenant))
         fail("租户不存在");
+      if (['app', 'pc'].includes(body.client) && this.read(body.tenant, 'tenants', []).value.some(t => t.id === body.tenant && t.status === 'cancelled')) fail('企业租户已注销，请切换其他租户', 403);
       next.tenant = body.tenant;
     }
     if(body.identity!==undefined){

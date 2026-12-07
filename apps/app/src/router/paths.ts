@@ -8,6 +8,8 @@ export const PATHS = {
   mine: '/mine',
   deviceWarnings: '/device-warnings',
   cancellation: '/account-cancellation',
+  cancellationSms:'/cancellation-sms',
+  cancellationData:'/cancellation-data',
   privacyUpdate: '/privacy-update',
   policyConsent: '/policy-consent',
   ads: '/ads',

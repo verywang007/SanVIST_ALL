@@ -9,6 +9,7 @@ import styles from './index.module.css';
 
 export function getColumns(
   onAction: (row: CancelApply, action: CancelAction) => void,
+  onDetail: (row:CancelApply)=>void,
 ): TableColumnsType<CancelApply> {
   return [
     {
@@ -16,7 +17,7 @@ export function getColumns(
       dataIndex: 'no',
       width: 160,
       ellipsis: true,
-      // 按最新要求，申请单号仅作文本展示，不再打开详情。
+      render: (value:string,row)=> <Typography.Link onClick={()=>onDetail(row)}>{value}</Typography.Link>,
     },
     {
       title: '用户信息',
@@ -60,6 +61,8 @@ export function getColumns(
       width: 100,
       render: (v: string) => <StatusTag lookup={ACCOUNT_CANCEL_STATUS} value={v} />,
     },
+    {title:'数据状态',dataIndex:'dataStatus',width:170,render:(v:string)=>v||'历史记录未关联'},
+    {title:'数据下载截止',dataIndex:'downloadDeadline',width:210,render:(v:string)=>v?new Date(v).toLocaleString(undefined,{timeZoneName:'short'}):EMPTY},
     { title: '申请时间', dataIndex: 'apply', width: 140, ellipsis: true },
     {
       title: '冷静期截止时间',

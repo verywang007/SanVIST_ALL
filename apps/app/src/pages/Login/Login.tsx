@@ -49,7 +49,7 @@ export function Login({ locked = false }: LoginProps = {}) {
   const [tab, setTab] = useState<LoginTab>('phone');
   const [country, setCountry] = useState<Country>(COUNTRIES[0]);
   const [phone, setPhone] = useState(getDemoCredentials().account);
-  const [code, setCode] = useState('');
+  const [code, setCode] = useState(getDemoCredentials().code);
   const [sentCode, setSentCode] = useState<string | null>(null);
   const [seconds, startTimer, resetTimer] = useResendTimer(60);
   const [account, setAccount] = useState(getDemoCredentials().account);

@@ -1,3 +1,5 @@
+import CancellationSms from '@/pages/CancellationSms';
+import CancellationData from '@/pages/CancellationSms/DataClaim';
 import DevicesPage from '@/pages/Devices';
 import SystemPermissionPage from '@/pages/SystemPermissions';
 import AuditPage from '@/pages/Audit';
@@ -35,6 +37,8 @@ export interface AppRoute {
 }
 
 export const ROUTES: AppRoute[] = [
+  {path:PATHS.cancellationSms,title:'注销完成短信',group:'账号注销',entry:'注销完成后发送的短信：点击领取链接，验证手机号与验证码',themeColor:'#f5f6f8',element:<CancellationSms/>},
+  {path:PATHS.cancellationData,title:'注销后业务数据领取',group:'账号注销',entry:'短信链接 → 手机号及验证码核验 → 租户业务数据下载（需有效领取凭证）',themeColor:'#f5f6f8',element:<CancellationData/>},
   {path:PATHS.devices,title:'设备',group:'设备与审核',entry:'底部 Tab 设备：全站统一入口',themeColor:'#ffffff',element:<DevicesPage/>},
   { path: PATHS.wirelessPermission, title: '无线数据授权', group: '授权弹窗', entry: 'APP 首次使用无线数据时的系统授权弹窗', themeColor: '#C9CCD4', element: <SystemPermissionPage key="wireless" kind="wireless" /> },
   { path: PATHS.notificationPermission, title: '发送通知授权', group: '授权弹窗', entry: 'APP 首次申请通知权限', themeColor: '#C9CCD4', element: <SystemPermissionPage key="notifications" kind="notifications" /> },
@@ -69,7 +73,7 @@ export const ROUTES: AppRoute[] = [
     path: PATHS.cancellation,
     title: '注销申请',
     group: '账号注销',
-    entry: '我 → 设置 → 注销申请；冷静期内登录后直接进入冷静期详情',
+    entry: '注销前工单全部处理完成 → 注销申请；冷静期内登录后直接进入冷静期详情',
     themeColor: '#FFFFFF',
     element: <AccountCancellationPage />,
   },

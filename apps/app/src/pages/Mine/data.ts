@@ -75,6 +75,8 @@ export type ViewKind =
   | 'addr'
   | 'feedback'
   | 'self'
+  | 'cancellation-orders'
+  | 'orders'
   | 'empty';
 
 export interface SubView {
@@ -90,18 +92,21 @@ export interface SubView {
   left?: boolean;
   /** 白底 */
   white?: boolean;
+  orderType?: import('@/mock/pendingOrders').OrderKey;
   category?: CookieCategory;
 }
 
 export const SUBS = {
+  cancellationOrders: { k: 'cancellation-orders', t: '注销前工单处理' },
+  partsInquiry: { k: 'orders', t: '配件询价', orderType: 'partsInquiry' },
   bind: { k: 'bind', t: '绑定设备' },
   warn: { k: 'warn', t: '设备预警', right: '3 条' },
   report: { k: 'report', t: '机群报表' },
   maint: { k: 'empty', t: '待保养设备', empty: '暂无待保养设备', sub: '保养到期前 7 天会自动提醒' },
-  ticket: { k: 'empty', t: '服务工单', empty: '暂无服务工单', sub: '设备故障可在此发起报修' },
-  inquiry: { k: 'empty', t: '主机询价', empty: '暂无询价单', sub: '可在「设备」页选型后发起询价' },
-  delivery: { k: 'empty', t: '主机交付', empty: '暂无交付单', sub: '订单发货后可在此查看物流' },
-  parts: { k: 'empty', t: '配件交付', empty: '暂无配件订单', sub: '配件订单发货后自动同步' },
+  ticket: { k: 'orders', t: '服务工单', orderType: 'ticket' },
+  inquiry: { k: 'orders', t: '主机询价', orderType: 'inquiry' },
+  delivery: { k: 'orders', t: '主机交付', orderType: 'delivery' },
+  parts: { k: 'orders', t: '配件交付', orderType: 'parts' },
   profile: { k: 'profile', t: '个人信息', left: true, white: true },
   privacySettings: { k: 'privacy-settings', t: '隐私设置', left: true, white: true },
   setting: { k: 'setting', t: '设置', left: true, white: true },
@@ -154,9 +159,9 @@ export function isSubKey(k: string | null): k is SubKey {
 /* ── 静态数据 ───────────────────────────────────────── */
 
 export const ACCOUNTS: Account[] = [
-  { id: 'a1', name: '旺是旺旺的旺', tag: '个体户', note: '138****6621 · 默认身份' },
-  { id: 'a2', name: '三一重工股份有限公司', tag: '企业', note: '统一信用代码 91430***XA' },
-  { id: 'a3', name: '长沙旺旺工程机械租赁', tag: '车队', note: '在管设备 12 台' },
+  { id: 'a1', name: '旺是旺旺的旺', tag: '个人租户', note: '' },
+  { id: 'a2', name: '三一重工股份有限公司', tag: '企业租户', note: '' },
+  { id: 'a3', name: '长沙旺旺工程机械租赁', tag: '企业租户', note: '' },
 ];
 
 export const PROFILE_INIT: Profile = {

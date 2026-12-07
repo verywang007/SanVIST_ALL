@@ -1,3 +1,4 @@
+import { pendingOrders } from '@/mock/pendingOrders';
 import { useNavigate } from 'react-router-dom';
 import { ChevronRight } from '@/components/icons';
 import { settingsSummary } from '@/flows/cancellation';
@@ -43,7 +44,7 @@ export function SettingsView() {
           </div>
         </div>
 
-        <div className="pf-row" onClick={() => navigate(PATHS.cancellation)}>
+        <div className="pf-row" onClick={() => pendingOrders().length ? push('cancellationOrders') : navigate(PATHS.cancellation)}>
           <span className="pf-lbl">注销申请</span>
           {cancelSummary && <span className="pf-val cookie-summary">{cancelSummary}</span>}
           <Chev />

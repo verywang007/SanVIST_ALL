@@ -26,6 +26,7 @@ export interface CancelRecord {
   tenantType?: TenantType;
   /** 脱敏后的验证手机 */
   tenantContact?: string;
+  deliveryEmail?: string;
   /** 注销来源：APP 自助 / MANUAL 后管代客（与后管「注销来源」一致） */
   source?: 'APP' | 'MANUAL';
   revokeTime?: string;

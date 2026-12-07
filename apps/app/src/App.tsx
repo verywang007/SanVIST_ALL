@@ -1,3 +1,5 @@
+import {readStoredRecord} from '@/mock/cancellation';
+import {PATHS} from '@/router/paths';
 import { useEffect } from 'react';
 import { HashRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { DIRECTORY_ROUTE, ROUTES, type AppRoute } from '@/router/routes';
@@ -11,6 +13,9 @@ function RoutePage({ route }: { route: AppRoute }) {
     document.title = 'MySANY · ' + route.title;
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', route.themeColor);
   }, [route]);
+  const publicClaim=location.pathname===PATHS.cancellationSms||location.pathname===PATHS.cancellationData;
+  const cancellation=publicClaim?null:readStoredRecord();
+  if(['COOLING','CANCELLED'].includes(cancellation?.status||'') && ![PATHS.login,PATHS.cancellation,PATHS.cancellationSms,PATHS.cancellationData,'/'].includes(location.pathname))return <Navigate to={PATHS.cancellation} replace/>;
   return (
     <div key={location.pathname + location.search} style={{ display: 'contents' }}>
       {route.element}

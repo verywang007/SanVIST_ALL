@@ -1,3 +1,4 @@
+import { switchTenant } from '@/unified/shared';
 import { sharedRead, sharedWrite, sharedAction, sharedContext } from '@/unified/shared';
 import { readJSON, writeJSON, STORAGE_KEYS } from '@/services/storage';
 import { useCallback, useMemo, useState } from 'react';
@@ -42,7 +43,10 @@ const STAR_LOGS = (claimed: boolean) => [
   { l: '积分商城兑换', d: '9.12 10:44', n: '-20', minus: true },
 ];
 
-export function Mine() {
+export function Mine({ dismissedCancelledTenant, setDismissedCancelledTenant }: {
+  dismissedCancelledTenant: boolean;
+  setDismissedCancelledTenant: (value: boolean) => void;
+}) {
   const toast = useToast();
   const [params] = useSearchParams();
 
@@ -58,7 +62,7 @@ export function Mine() {
   const [week, setWeek] = useState(WEEK_INIT);
   const [stars, setStars] = useState(0);
   const [claimed, setClaimed] = useState(false);
-  const [sheet, setSheet] = useState<SheetKey | null>(null);
+  const [sheet, setSheet] = useState<SheetKey | null>(() => params.get('sheet') === 'account' ? 'account' : null);
   /** 每次打开昵称弹层都用当前昵称重新初始化输入框 */
   const [nameSheetKey, setNameSheetKey] = useState(0);
   const [dialog, setDialog] = useState<DialogSpec | null>(null);
@@ -234,7 +238,7 @@ export function Mine() {
             <div className="alert-t">{dialog.t}</div>
             <p className="alert-m">{dialog.m}</p>
             <div className="alert-btns">
-              <button
+              {dialog.cancel && <button
                 className="alert-btn"
                 onClick={() => {
                   setDialog(null);
@@ -242,7 +246,7 @@ export function Mine() {
                 }}
               >
                 {dialog.cancel}
-              </button>
+              </button>}
               <button
                 className="alert-btn primary"
                 onClick={() => {
@@ -285,11 +289,34 @@ export function Mine() {
       {/* ── 弹层 ── */}
       <BottomSheet open={sheet === 'account'} title="切换身份" onClose={closeSheet}>
         <SheetBody>
-          {ACCOUNTS.map(a => (
+          {[...ACCOUNTS,
+            { id: 'demo-cancelling', name: '长沙建设工程有限公司', tag: '企业租户', note: '注销中' },
+            ...(!dismissedCancelledTenant ? [{ id: 'demo-cancelled', name: '湖南机械租赁有限公司', tag: '企业租户', note: '已注销' }] : []),
+          ].map(a => (
             <div
               key={a.id}
               className={'acc' + (a.id === accId ? ' is-on' : '')}
               onClick={() => {
+                if (a.id === 'demo-cancelling' || a.id === 'demo-cancelled') {
+                  const cancelled = a.id === 'demo-cancelled';
+                  if (cancelled) setDismissedCancelledTenant(true);
+                  closeSheet();
+                  setDialog({
+                    t: cancelled ? '企业租户已注销' : '企业租户注销中',
+                    m: cancelled ? '该租户已注销完成，无法登录' : '该租户已提交注销申请，无法访问',
+                    ok: '我知道了',
+                  });
+                  return;
+                }
+                try {
+                  switchTenant(({ a1: 'personal', a2: 'enterprise', a3: 'agent' } as Record<string, string>)[a.id] || 'multi');
+                } catch (error) {
+                  if (error instanceof Error && error.message.includes('租户已注销')) {
+                    closeSheet();
+                    setDialog({ t: '企业租户已注销', m: '您当前加入的企业租户已注销，请切换租户后继续使用。', ok: '切换租户', onOk: () => setSheet('account') });
+                  }
+                  return;
+                }
                 setAccId(a.id);
                 closeSheet();
                 toast('已切换至\n' + a.name);
@@ -297,9 +324,9 @@ export function Mine() {
             >
               <span className="acc-av" />
               <div className="acc-b">
-                <div className="acc-n">{a.name}</div>
+                <div className="acc-n">{a.name}{a.id.startsWith('demo-cancel') ? `（${a.note}）` : ''}</div>
                 <div className="acc-t">
-                  {a.tag} · {a.note}
+                  {a.tag}
                 </div>
               </div>
               {a.id === accId && (

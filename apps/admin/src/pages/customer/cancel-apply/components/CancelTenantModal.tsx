@@ -1,3 +1,4 @@
+import {exportRequest} from '@/services/dataExport';
 import {getDemoCredentials} from '@/unified/shared';
 import { assertNoActiveCancellation, recordDirectUserCancellation } from '@/services/customer/cancelApply';
 import { useEffect, useState } from 'react';
@@ -25,6 +26,7 @@ export default function CancelTenantModal({
   const [form] = Form.useForm<CancelInput>();
   const { message } = App.useApp();
   const [tenants, setTenants] = useState<Tenant[]>([]);
+  const [phoneQuery, setPhoneQuery] = useState('');
   const [code, setCode] = useState('');
   const [verified, setVerified] = useState(false);
   const [sent, setSent] = useState(false);
@@ -34,12 +36,13 @@ export default function CancelTenantModal({
   useEffect(() => {
     if (open) {
       form.resetFields();
+      setPhoneQuery('');
       setCode('');
       setVerified(false);
       setSent(false);
-      void fetchCancelableTenants().then(setTenants);
+      void fetchCancelableTenants(userMode).then(setTenants);
     }
-  }, [open, form]);
+  }, [open, form, userMode]);
   async function run(action: () => Promise<void>) {
     setBusy(true);
     try {
@@ -71,9 +74,10 @@ export default function CancelTenantModal({
               void run(async () => {
                 const values = await form.validateFields();
                 if (userMode && tenant) assertNoActiveCancellation(tenant.userId);
+                if(userMode&&tenant)await exportRequest('contact',{admin:true,user:tenant.userId,phone:tenant.fullPhone.replace(/[^0-9]/g,'').slice(-11),email:tenant.email});
                 const record = await cancelTenant(values, { userMode });
                 if (userMode) recordDirectUserCancellation(record);
-                void message.success(userMode ? '已提交注销申请，用户进入 15 天冷静期，已短信通知客户' : '租户已注销（模拟），记录已生成');
+                void message.success(userMode ? '已提交注销申请，用户进入 15 天冷静期，通知为模拟发送' : '租户已注销（模拟），记录已生成');
                 onSuccess();
               })
             }
@@ -84,22 +88,35 @@ export default function CancelTenantModal({
       }
     >
       <Form form={form} layout="vertical">
-        <Form.Item
-          name="tenantId"
-          label={userMode ? '手机号' : '用户ID、手机号'}
-          rules={[{ required: true, message: '请选择租户' }]}
-        >
-          <Select
-            showSearch
-            optionFilterProp="label"
-            placeholder={userMode ? '搜索手机号' : '搜索用户ID或手机号'}
-            options={tenants.map((t) => ({ value: t.id, label: userMode ? t.fullPhone : `${t.userId} · ${t.phone}` }))}
-            onChange={() => {
+
+        <Form.Item name="tenantId" hidden rules={[{ required: true, message: '请先搜索并确认用户' }]}>
+          <Input />
+        </Form.Item>
+        <Form.Item label={userMode ? '手机号' : '用户ID、手机号'} required>
+          <Space.Compact style={{ width: '100%' }}>
+            <Input
+              value={phoneQuery}
+              placeholder={userMode ? '请输入完整手机号' : '请输入完整用户ID或手机号'}
+              onChange={(e) => {
+                setPhoneQuery(e.target.value);
+                form.setFieldValue('tenantId', undefined);
+                setVerified(false);
+                setSent(false);
+                setCode('');
+              }}
+            />
+            <Button disabled={busy || !phoneQuery.trim()} onClick={() => {
+              // 仅点击搜索后精确匹配，修改号码时清除旧用户及验证码状态。
+              const query = phoneQuery.trim().replace(/[\s-]/g, '');
+              const match = tenants.find((t) => t.fullPhone.replace(/[\s-]/g, '') === query ||
+                (!userMode && t.userId === phoneQuery.trim()));
+              form.setFieldValue('tenantId', match?.id);
               setVerified(false);
               setSent(false);
               setCode('');
-            }}
-          />
+              if (!match) void message.info('未找到匹配的用户，请输入完整手机号');
+            }}>搜索</Button>
+          </Space.Compact>
         </Form.Item>
         {tenant && (
           <Typography.Paragraph>
@@ -125,7 +142,7 @@ export default function CancelTenantModal({
               disabled={!tenant || busy || verified}
               onClick={() =>
                 void run(async () => {
-                  await sendCancelCode(tenantId);
+                  await sendCancelCode(tenantId, userMode);
                   setSent(true);
                   void message.success('模拟发送成功，演示验证码为'+getDemoCredentials().code);
                 })

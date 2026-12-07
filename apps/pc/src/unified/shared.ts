@@ -18,6 +18,11 @@ export function authenticate(mode:'password'|'otp',account:string,secret:string)
  context=result.context;epoch=result.epoch;cache.clear();window.dispatchEvent(new Event('sanvist:authenticated'));
 }
 export const sharedContext = () => context;
+export function switchTenant(tenant: string): void {
+  context = call('context', { tenant }) as typeof context;
+  cache.clear();
+}
+
 export const simulatedNow = () => new Date(Date.now() + context.offset);
 function problem(message: string): never {
   window.dispatchEvent(new CustomEvent('sanvist:error', { detail: message }));
@@ -33,7 +38,7 @@ function call(path: string, body: Record<string, unknown>): unknown {
     request.open('POST', api + '/api/' + path, false);
     request.setRequestHeader('Content-Type', 'application/json');
     request.send(
-      JSON.stringify({ ...body, tenant: context.tenant, role: context.role, client, session, epoch }),
+      JSON.stringify({ tenant: context.tenant, role: context.role, client, session, epoch, ...body }),
     );
   } catch {
     return problem('无法连接本地数据服务，变更未保存');
@@ -173,7 +178,7 @@ function syncCancellation(next: CancellationState | undefined, user = context.us
   if (version !== cancellationVersion) {
     cancellationVersion = version;
     const target = '#/login?cancellation=1';
-    if (location.hash !== target) location.replace(target);
+    if (location.hash !== target && !/^#\/cancellation-(email|download)(?:[?]|$)/.test(location.hash)) location.replace(target);
     window.dispatchEvent(new Event('sanvist:cancellation'));
   }
   return true;
@@ -246,6 +251,8 @@ export async function initializeShared(): Promise<void> {
   });
   type Update = { source: string; context: typeof context; epoch: number; credentials?:DemoCredentials; cancellation?:CancellationState };
   const consume = (next: Update) => {
+    // 独立领取页自行轮询任务，业务通知不得刷新并丢失已验证凭证。
+    if(/^#\/cancellation-download(?:[?]|$)/.test(location.hash))return;
     if (syncCancellation(next.cancellation, next.context.user || 'demo-user')) return;
     if (next.source === 'initial') return;
     if (

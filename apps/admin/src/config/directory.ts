@@ -39,6 +39,18 @@ export interface DirectoryEntry {
 }
 
 export const DIRECTORY: Record<string, DirectoryEntry> = {
+  '/system/role-user-data-permission': {
+    group: 'privacy',
+    desc: '按角色设置用户隐私字段的脱敏/明文查看及导出权限',
+    roles: ['admin', 'legal'],
+    inferred: true,
+  },
+  '/building/%E8%A7%92%E8%89%B2%E7%AE%A1%E7%90%86': {
+    group: 'account',
+    desc: '管理角色、继承关系与分配用户',
+    roles: ['admin'],
+    inferred: true,
+  },
   '/system/account-country': {
     group: 'account',
     desc: '配置后台账户可访问的国家',
@@ -55,12 +67,6 @@ export const DIRECTORY: Record<string, DirectoryEntry> = {
     group: 'account',
     desc: '维护后台子账户、角色、用户组与权限',
     roles: ['admin'],
-    inferred: true,
-  },
-  '/customer/tenant-cancel': {
-    group: 'privacy',
-    desc: '经客户验证码验证，代客注销租户并记录授权与数据处置安排',
-    roles: ['cs', 'admin', 'legal'],
     inferred: true,
   },
   '/customer/account': {
@@ -146,3 +152,19 @@ export const DIRECTORY: Record<string, DirectoryEntry> = {
     roles: ['ops', 'admin', 'legal'],
   },
 };
+
+for (const name of [
+  '操作审计配置',
+  '操作审计查询',
+  '数据审计配置',
+  '数据审计查询',
+  '单据审计配置',
+  '单据审计查询',
+  '单据审计日志',
+])
+  DIRECTORY[`/building/${encodeURIComponent(name)}`] = {
+    group: 'account',
+    desc: name,
+    roles: ['admin'],
+    inferred: true,
+  };

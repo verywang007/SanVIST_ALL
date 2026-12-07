@@ -77,6 +77,11 @@
         <div class="management">
           <section>
             <h2>场景与异常模拟</h2>
+            <label>数据打包结果<select id="export-outcome"><option value="READY">成功</option><option value="PARTIAL">部分失败</option><option value="FAILED">全部失败</option></select></label>
+            <label><input type="checkbox" id="export-cleanup-fail">模拟到期清理失败</label>
+            <button id="simulate-export">模拟当前账号各自有租户打包</button>
+            <p>先载入注销冷静期；推进 15 天生成最终快照，再推进 90 天验证到期关闭。实际业务库与备份删除仅模拟。</p>
+            <a href="/claim.html" target="_blank" rel="noopener">独立领取页（需有效凭证）</a>
             <label>预设场景 <select id="scenario">
               <option value="binding">绑定待审核</option>
               <option value="withdrawn">撤销后审核冲突</option>

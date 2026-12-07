@@ -1,3 +1,4 @@
+import { fetchAccountList } from '@/services/customer/account';
 import { persistentRows, getDemoCredentials } from '@/unified/shared';
 import dayjs from 'dayjs';
 import { CURRENT_USER } from '@/config/app';
@@ -41,8 +42,18 @@ const challenges = new Map<
   string,
   { expires: number; sent: number; attempts: number; verifiedAt?: string }
 >();
-export async function fetchCancelableTenants() {
+export async function fetchCancelableTenants(userMode = false) {
   await delay();
+  if (userMode) {
+    // 与账户管理页面共用客户查询，排除已注销客户。
+    const { list } = await fetchAccountList({ page: 1, pageSize: Number.MAX_SAFE_INTEGER });
+    return list.map((user) => ({
+      id: user.id, userId: user.userId, name: user.tenantId,
+      contact: user.alias, nickname: user.alias, phone: user.contactPhone,
+      fullPhone: user.contactPhone, email: user.email,
+      username: user.loginName,
+    }));
+  }
   return [{id:'SHARED-DEMO',name:'共享演示租户',contact:'演示用户',phone:getDemoCredentials().account,fullPhone:getDemoCredentials().account,email:'',username:getDemoCredentials().account,userId:'demo-user',nickname:'演示用户'},...tenantCancelOptions].filter((t) => !rows.some((r) => r.tenantId === t.id));
 }
 export const fetchTenantCancelList: ListFetcher<CancelRecord> = async (q) => {
@@ -64,9 +75,9 @@ export const fetchTenantCancelList: ListFetcher<CancelRecord> = async (q) => {
     q,
   );
 };
-export async function sendCancelCode(tenantId: string) {
+export async function sendCancelCode(tenantId: string, userMode = false) {
   await delay();
-  if (!(await fetchCancelableTenants()).some((t) => t.id === tenantId))
+  if (!(await fetchCancelableTenants(userMode)).some((t) => t.id === tenantId))
     throw new Error('租户不存在或已注销');
   const previous = challenges.get(tenantId);
   if (previous && Date.now() - previous.sent < 60000) throw new Error('请在发送满60秒后重试');
@@ -91,7 +102,7 @@ export async function cancelTenant(input: CancelInput, { userMode = false }: { u
     throw new Error('请先完成客户验证码验证');
   // 表单已精简为用户选择、短信验证和注销原因，不再校验已移除的授权及数据处置字段。
   if (!input.reason?.trim()) throw new Error('请填写注销原因');
-  const tenant = (await fetchCancelableTenants()).find((t) => t.id === input.tenantId);
+  const tenant = (await fetchCancelableTenants(userMode)).find((t) => t.id === input.tenantId);
   if (!tenant) throw new Error('租户不存在或已注销');
   const record: CancelRecord = {
       ...input,

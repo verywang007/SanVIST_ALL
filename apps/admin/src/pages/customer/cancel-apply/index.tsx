@@ -1,3 +1,4 @@
+import DetailModal from './components/DetailModal';
 import { useCallback, useMemo, useRef, useState } from 'react';
 import { App, Button, Form } from 'antd';
 import { PlusOutlined } from '@ant-design/icons';
@@ -16,12 +17,12 @@ import { useTableQuery } from '@/utils/useTableQuery';
 import { getColumns } from './columns';
 import { COUNTRY_OPTIONS, STATUS_OPTIONS } from './constants';
 import ConfirmModal from './components/ConfirmModal';
-import CancelTenantModal from '../tenant-cancel/components/CancelTenantModal';
+import CancelTenantModal from './components/CancelTenantModal';
 
 const fields: SearchField[] = [
   { type: 'input', name: 'no', label: '申请单号', placeholder: '请输入申请单号' },
   { type: 'input', name: 'login', label: '昵称/登录用户名', placeholder: '请输入昵称或登录用户名' },
-  { type: 'input', name: 'phone', label: '联系电话', placeholder: '请输入联系电话' },
+  { type: 'input', name: 'phone', label: '联系电话', placeholder: '请输入完整联系电话' },
   {
     type: 'select',
     name: 'status',
@@ -83,11 +84,12 @@ export default function CancelApplyPage() {
     message.info('筛选条件已重置');
   };
 
+  const [detail,setDetail]=useState<CancelApply>();
   const [cancelUserOpen, setCancelUserOpen] = useState(false);
   const [pendingAction, setPendingAction] = useState<{ row: CancelApply; action: CancelAction }>();
 
   const columns = useMemo(
-    () => getColumns((row, action) => setPendingAction({ row, action })),
+    () => getColumns((row, action) => setPendingAction({ row, action }),setDetail),
     [],
   );
 
@@ -135,6 +137,7 @@ export default function CancelApplyPage() {
         onClose={() => setCancelUserOpen(false)}
         onSuccess={() => { setCancelUserOpen(false); void reload(); }}
       />
+      <DetailModal row={detail} onClose={()=>setDetail(undefined)}/>
       <ConfirmModal
         action={pendingAction?.action}
         onCancel={() => setPendingAction(undefined)}

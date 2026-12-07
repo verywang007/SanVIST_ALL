@@ -17,6 +17,10 @@ export function authenticate(mode:'password'|'otp',account:string,secret:string)
  const result=call('auth/login',{mode,account,...(mode==='password'?{password:secret}:{code:secret})}) as {context:typeof context;epoch:number};
  context=result.context;epoch=result.epoch;cache.clear();window.dispatchEvent(new Event('sanvist:authenticated'));
 }
+export function switchTenant(tenant: string): void {
+ const result = call('context', { tenant }) as typeof context;
+ context = result; cache.clear(); window.location.hash = '#/home'; window.location.reload();
+}
 export const sharedContext = () => context;
 export const simulatedNow = () => new Date(Date.now() + context.offset);
 function problem(message: string): never {
@@ -222,6 +226,8 @@ export async function initializeShared(): Promise<void> {
   });
   type Update = { source: string; context: typeof context; epoch: number; credentials?:DemoCredentials };
   const consume = (next: Update) => {
+    // 独立领取页自行轮询任务，业务通知不得刷新并丢失已验证凭证。
+    if(/^#\/cancellation-data(?:[?]|$)/.test(location.hash))return;
     if (next.source === 'initial') return;
     if (
       next.source !== session ||

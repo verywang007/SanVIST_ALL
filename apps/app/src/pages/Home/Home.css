@@ -1215,3 +1215,11 @@
 .pg-home .avatar-consent-actions button { height:50px; padding:0; border-radius:16px; background:#e2e3e7; color:#17171c; font-size:17px; }
 .pg-home .avatar-consent-actions button:last-child { background:#e2e3e7; color:#17171c; font-weight:600; }
 .pg-home .avatar-consent-actions button:active { background:#d6d7dc; }
+
+:where(.pg-home) {
+  .tenant-cancel-mask { position: absolute; inset: 0; z-index: 1000; background: rgb(0 0 0 / 45%); display: grid; place-items: center; }
+  .tenant-cancel-dialog { width: 280px; padding: 24px 24px 0; border-radius: 16px; background: var(--bg-card, #fff); text-align: center; }
+  .tenant-cancel-dialog h2 { margin: 0 0 12px; font-size: 18px; }
+  .tenant-cancel-dialog p { margin: 0 0 24px; font-size: 14px; line-height: 1.6; color: var(--text-secondary, #666); }
+  .tenant-cancel-dialog button { width: 100%; padding: 16px 0; border: 0; border-top: 1px solid #eee; background: transparent; color: var(--primary, #e60012); font-size: 16px; cursor: pointer; }
+}

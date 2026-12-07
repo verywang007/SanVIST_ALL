@@ -21,8 +21,8 @@ export function resolveRoute(path: string): ResolvedRoute {
     return { title: '工作台', trail: [], Component: Workbench, closable: false };
   }
   const leaf = findLeafByPath(path);
-  if (leaf && PAGES[path]) {
-    return { title: leaf.name, trail: leaf.trail, Component: PAGES[path], closable: true };
+  if (PAGES[path]) {
+    return { title: leaf?.name ?? '角色管理', trail: leaf?.trail ?? ['系统管理', '角色管理'], Component: PAGES[path], closable: true };
   }
   if (path.startsWith(BUILDING_PREFIX)) {
     const name = decodeURIComponent(path.slice(BUILDING_PREFIX.length));

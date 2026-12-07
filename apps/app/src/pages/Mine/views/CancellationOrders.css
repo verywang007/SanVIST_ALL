@@ -1,0 +1,21 @@
+:where(.pg-mine) {
+  .cancellation-precheck .sub-hd { flex-shrink: 0; }
+  .cancellation-type-row { display: flex; align-items: center; width: 100%; min-height: 58px; padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--line-soft); }
+  .cancellation-type-row:last-child { border-bottom: 0; }
+  .cancellation-type-row .pf-lbl { font-size: 14px; }
+  .cancellation-count { font-size: 13px; font-weight: 400; color: var(--text-muted); }
+  .cancellation-count.is-pending { color: var(--primary); }
+
+
+  .cancellation-order-list { padding-top: 18px; }
+  .cancellation-order-row { height: auto; min-height: 78px; gap: 12px; }
+  .cancellation-order-row .pf-lbl { font-size: 14px; }
+  .cancellation-order-status { display: block; margin-top: 8px; font-size: 12px; color: var(--text-muted); }
+  .cancellation-order-action { margin-left: auto; flex-shrink: 0; border: 1px solid var(--primary-weak); color: var(--primary); border-radius: 8px; padding: 7px 10px; font-size: 12px; }
+}
+
+:where(.pg-mine) .cancellation-tenant-group{border-bottom:1px solid var(--line-soft);}
+:where(.pg-mine) .cancellation-tenant-group:last-child{border-bottom:0;}
+:where(.pg-mine) .cancellation-tenant-group .cancellation-type-row{border-bottom:0;}
+:where(.pg-mine) .cancellation-tenant-categories{padding:0 14px 12px 26px;}
+:where(.pg-mine) .cancellation-category-row{display:flex;justify-content:space-between;gap:12px;padding:6px 0;color:var(--text-muted);font-size:13px;}

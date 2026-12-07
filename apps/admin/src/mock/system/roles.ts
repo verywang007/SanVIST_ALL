@@ -1,0 +1,20 @@
+export const roleSamples = [
+  ['三一集团租户管理员', 'administrator', '租户管理员模板'],
+  ['服务部长', 'gcp.aftersale.minister', ''],
+  ['MySANY管理员', 'mysany.admin', ''],
+  ['业务管理员', 'mysany.bus.admin', 'MySANY管理员'],
+  ['开发管理', 'mysany.developer', ''],
+  ['测试角色1', 'test1', ''],
+  ['yyh测试', 'yyh_test', ''],
+].map(([name, code, inherit], i) => ({
+  id: String(i),
+  name,
+  code,
+  inherit,
+  tenant: '三一集团',
+  enabled: true,
+  description: i === 1 ? '海外一线客户认证' : '',
+  tags: [] as string[],
+  members: [] as string[],
+  translations: {} as Record<string, string>,
+}));

@@ -18,6 +18,7 @@ const QUICK = [
 const ROWS_1 = [
   { k: 'inquiry', t: '主机询价', ico: <Ico.chat />, bg: '#EAF2FF' },
   { k: 'delivery', t: '主机交付', ico: <Ico.doc />, bg: '#F0EAFF' },
+  { k: 'partsInquiry', t: '配件询价', ico: <Ico.chat />, bg: '#EAF2FF' },
   { k: 'parts', t: '配件交付', ico: <Ico.cog />, bg: '#FFECEE' },
 ];
 

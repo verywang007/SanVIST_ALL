@@ -1,3 +1,4 @@
+import DataExport from '@/components/DataExport';
 import { Alert, Button, Descriptions, Modal, Tabs, Timeline } from 'antd';
 import StatusTag from '@/components/StatusTag';
 import { ACCOUNT_CANCEL_SOURCE, ACCOUNT_CANCEL_STATUS } from '@/constants/accountCancel';
@@ -17,7 +18,7 @@ const CHECKS: { level: 'pass' | 'soft' | 'block'; label: string; detail: string 
   { level: 'soft', label: '积分', detail: '账户仍有 120 积分，注销后将清零' },
   { level: 'soft', label: '已关联企业子账户', detail: '已关联 1 个企业子账户，注销后将解除关联' },
   { level: 'soft', label: '已关联设备', detail: '已关联 3 台设备，注销后将解除设备关系' },
-  { level: 'soft', label: '已产生维护记录', detail: '已产生 6 条维护记录，将匿名化后保留' },
+  { level: 'soft', label: '已产生维护记录', detail: '维护业务数据按注销数据导出规则限期保留' },
 ];
 
 const LEVEL_COLOR = { pass: colors.success, soft: colors.warning, block: colors.error };
@@ -60,6 +61,7 @@ export default function DetailModal({ row, onClose }: Props) {
       {r && (
         <Tabs
           items={[
+            {key:'data',label:'数据打包、交付与保留',children:r.id==='shared-current'?<DataExport admin user={r.userId}/>:<p>此历史原型记录尚未关联实际业务数据包；请使用当前共享账号的注销申请演示数据处理。</p>},
             {
               key: 'info',
               label: '申请信息',
@@ -69,7 +71,7 @@ export default function DetailModal({ row, onClose }: Props) {
                     type="warning"
                     showIcon={false}
                     style={{ marginBottom: 12 }}
-                    message="注销执行后将自动完成解绑、锁定和个人信息匿名化处理，冷静期结束后不可恢复。当前申请来源和用户快照仅用于合规回溯。"
+                    message="注销生效后关闭账号及自有租户正常访问；业务数据仅为导出保留 90 天。账号状态与打包、交付、删除状态分别记录。"
                   />
                   <Descriptions
                     bordered
@@ -173,13 +175,15 @@ export default function DetailModal({ row, onClose }: Props) {
                       },
                       {
                         title: '注销任务执行',
-                        time: '待触发',
-                        desc: '账号匿名化、认证信息删除、资产清零、绑定解除',
+                        time: r.finish || '待触发',
+                        desc: '停止正常访问、关闭自有租户，生成最终数据快照（原型）',
+                        done: r.status === 'CANCELLED',
                       },
                       {
                         title: '注销完成',
-                        time: '待完成',
-                        desc: '保留审计与隐私授权记录，停止账号登录',
+                        time: r.finish || '待完成',
+                        desc: '停止账号登录，数据独立保留 90 天供领取',
+                        done: r.status === 'CANCELLED',
                       },
                     ])}
                   />
@@ -211,7 +215,7 @@ export default function DetailModal({ row, onClose }: Props) {
                               done: true,
                             },
                             {
-                              title: '已短信通知客户',
+                              title: '短信通知客户（原型模拟）',
                               time: r.apply,
                               desc: '告知冷静期截止时间及 APP 撤销方式',
                               done: true,

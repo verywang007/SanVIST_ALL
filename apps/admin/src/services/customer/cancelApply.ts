@@ -1,3 +1,4 @@
+import {exportRequest,type ExportView} from '@/services/dataExport';
 import { sharedRead, sharedAction, getDemoCredentials } from '@/unified/shared';
 import { persistentRows } from '@/unified/shared';
 import { CURRENT_USER } from '@/config/app';
@@ -11,6 +12,8 @@ import type { ListFetcher } from '@/types/common';
 /** 注销申请 */
 export interface CancelApply {
   id: string;
+  dataStatus?: string;
+  downloadDeadline?: string;
   /** 申请单号 */
   no: string;
   /** 昵称 */
@@ -67,12 +70,13 @@ const rows: CancelApply[] = rowsCollection.rows;
 export const fetchCancelApplyList: ListFetcher<CancelApply, CancelApplyQuery> = async (q) => {
   await delay();
   const current = sharedRead<{status: AccountCancelStatus;no:string;reason:string;source:'APP'|'MANUAL';applyTime:string;coolingEnd:string;finishTime:string} | null>('mysany.cancelPrototype.v1',null);
-  const live: CancelApply[] = current ? [{id:'shared-current',no:current.no,user:'演示用户',userId:'demo-user',login:getDemoCredentials().account,phone:getDemoCredentials().account,email:'',userType:'个人租户',operator:'',country:'',source:current.source,reason:current.reason,status:current.status,apply:current.applyTime,cool:current.coolingEnd,finish:current.finishTime}] : [];
+  const processing=current?await exportRequest<ExportView>('view',{admin:true,user:'demo-user'}):undefined;
+  const live: CancelApply[] = current ? [{id:'shared-current',no:current.no,user:'演示用户',userId:'demo-user',login:getDemoCredentials().account,phone:getDemoCredentials().account,email:processing?.contact.email||'',dataStatus:processing?.cleanup==='DELETED_SIMULATED'?'原型文件已清理（业务删除模拟）':processing?.cleanup==='CLEANUP_FAILED'?'清理失败':processing?.tenants.some(t=>t.jobs.some(j=>j.status==='PACKING'))?'打包中':processing?.tenants.some(t=>t.jobs.some(j=>j.status==='PARTIAL'||j.status==='FAILED'))?'失败 / 部分失败':processing?.tenants.some(t=>t.jobs.some(j=>j.status==='READY'))?'可下载':'待打包',downloadDeadline:processing?.deadline||'',userType:'个体及自建租户',operator:'',country:'',source:current.source,reason:current.reason,status:current.status,apply:current.applyTime,cool:current.coolingEnd,finish:current.finishTime}] : [];
   const list = [...live, ...rows].filter(
     (r) =>
       fuzzy(r.no, q.no) &&
       (fuzzy(r.user, q.login) || fuzzy(r.login, q.login)) &&
-      fuzzy(r.phone, q.phone) &&
+      exact(r.phone, q.phone) &&
       exact(r.status, q.status) &&
       exact(r.source, q.source) &&
       exact(r.country, q.country) &&

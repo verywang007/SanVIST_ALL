@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { App, Button, Select, type RefSelectProps } from 'antd';
+import { useNavigate } from 'react-router-dom';
+import { LOGIN_PATH } from '@/router/resolve';
 import {
-  findTenantUser,
   listTenantUsers,
   transferOwner,
   type TenantInfo,
@@ -20,7 +21,8 @@ interface Props {
 
 /** 转让租户负责人：无二次确认，确认后同步根组织负责人 */
 export default function TransferOwnerModal({ open, owner, onClose, onTransferred }: Props) {
-  const { message } = App.useApp();
+  const { modal } = App.useApp();
+  const navigate = useNavigate();
   const [ownerId, setOwnerId] = useState<string>();
   const [error, setError] = useState('');
   const selectRef = useRef<RefSelectProps>(null);
@@ -47,7 +49,15 @@ export default function TransferOwnerModal({ open, owner, onClose, onTransferred
     }
     const tenant = await transferOwner(ownerId);
     onTransferred(tenant);
-    message.success(`租户负责人已转让给“${findTenantUser(ownerId).name}”`);
+    modal.success({
+      title: '租住转让成功个',
+      content: '租户转让成功，请退出应用后重新登录。',
+      okText: '重新登录',
+      closable: false,
+      maskClosable: false,
+      keyboard: false,
+      onOk: () => navigate(LOGIN_PATH),
+    });
   };
 
   return (

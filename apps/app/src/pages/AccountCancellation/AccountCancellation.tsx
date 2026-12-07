@@ -1,3 +1,6 @@
+import {matchesAccountPhone} from '@/services/cancellationPhone';
+import DataExport from '@/components/DataExport';
+import {exportRequest} from '@/services/dataExport';
 import { simulatedNow } from '@/unified/shared';
 import { useEffect, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
@@ -72,11 +75,14 @@ export function AccountCancellation() {
       cancel: '再想想',
       ok: '确认提交',
       danger: true,
-      onOk: () => {
+      onOk: async () => {
+        if(!matchesAccountPhone(form.phone)){toast('请输入当前账户绑定的手机号');return;}
+        try {if(form.email.trim())await exportRequest('contact',{phone:form.phone,email:form.email});} catch(e){toast((e as Error).message);return;}
         const next: CancelRecord = {
           ...createRecord('COOLING', true),
           reason: form.desc.trim() || '未填写',
           tenantContact,
+          deliveryEmail:form.email,
           source: 'APP',
         };
         saveRecord(next);
@@ -100,6 +106,7 @@ export function AccountCancellation() {
       },
     });
 
+  if(record.status==='CANCELLED')return <><StatusBar signal="dots" network="5g" battery={83}/><Header title="注销已生效" onBack={()=>navigate(PATHS.login)}/><main className="cancel-scroll"><p>账号及名下租户已注销，正常业务访问已停止。请通过独立领取链接下载最终数据。</p><DataExport/></main></>;
   return (
     <>
       <StatusBar time="15:19" signal="bars" network="wifi" battery={49} />

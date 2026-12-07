@@ -1,0 +1,25 @@
+.drawer :global(.ant-drawer-body) {
+  padding: 28px 24px;
+}
+.drawer :global(.ant-drawer-footer) {
+  text-align: right;
+  padding: 12px 24px;
+}
+.search {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin: 8px 0 30px;
+}
+.search input {
+  width: 165px;
+}
+.toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 16px;
+}
+.drawer :global(.ant-table-cell) {
+  height: 32px;
+}

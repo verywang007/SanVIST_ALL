@@ -1,3 +1,4 @@
+import { CURRENT_TENANT } from './app';
 /**
  * 菜单树：侧栏菜单、路由、页面标题的唯一来源。
  *
@@ -21,7 +22,7 @@ export interface MenuNode {
   children?: MenuNode[];
 }
 
-export const MENU: MenuNode[] = [
+const BASE_MENU: MenuNode[] = [
   {
     key: 'workbench',
     label: '工作台',
@@ -240,6 +241,41 @@ export const MENU: MenuNode[] = [
   },
 ];
 
+/** 按租户类型展示本地原型菜单；页面路由沿用既有 key。 */
+const personalTenant = CURRENT_TENANT.type === '个体租户';
+const node = (key: string): MenuNode => structuredClone(BASE_MENU.find((item) => item.key === key)!);
+const training = { ...node('training'), label: '重起培训中心', pro: !personalTenant };
+const audit = { ...node('audit'), children: [
+  node('audit').children![0],
+  ...(!personalTenant ? [{ key: 'audit-task', label: '任务' }] : []),
+  { key: 'audit-inspection', label: '检查' },
+] };
+const monitor = { ...node('monitor'), children: [
+  ...node('monitor').children!,
+  { key: 'monitor-settings', label: '预警设置' },
+  ...(!personalTenant ? [node('maintain')] : []),
+] };
+const enterprise = node('enterprise');
+if (personalTenant) enterprise.children = enterprise.children!.filter((item) => ['tenant', 'personal', 'selfservice'].includes(item.key));
+export const MENU: MenuNode[] = [
+  node('workbench'), node('device'), audit, training,
+  ...(personalTenant ? [{ key: 'vehicle-parts', label: '整车部件', icon: 'device' }] : []),
+  node('screen'), { ...node('fleet-report'), pro: true },
+  ...(!personalTenant ? [node('personnel')] : []),
+  node('project'), monitor,
+  ...(personalTenant ? [node('maintain'), { key: 'service-orders', label: '服务工单', icon: 'repair' },
+    { key: 'parts', label: '配件', icon: 'repair', children: [
+      { key: 'parts-request', label: '我要配件' }, { key: 'parts-delivery', label: '配件交付' },
+    ] }] : []),
+  node('repair'), node('cost'), { ...node('audio-video'), pro: personalTenant }, enterprise,
+  { ...node('truck'), pro: true },
+  ...(personalTenant ? [{ key: 'overseas', label: '海外车联网', icon: 'monitor', children: [
+    { key: 'overseas-alerts', label: '预警提醒' }, { key: 'overseas-records', label: '预警记录' },
+    { key: 'overseas-screen', label: '经营大屏' }, { key: 'overseas-vehicles', label: '车辆管理' },
+    { key: 'overseas-fleets', label: '车队管理' },
+  ] }] : []),
+];
+
 /** 未实现页面的路由前缀，后接菜单 key */
 export const BUILDING_PREFIX = '/building/';
 
@@ -258,6 +294,8 @@ export const COOKIE_CONSENT_PATH = '/cookies-consent';
  * （https://dzgh-test.sany.com.cn/#/project/welcome）；/lift-activation 落地页仅保留直接输 URL 访问。
  */
 export const HIDDEN_PAGES: MenuNode[] = [
+  {key:'cancellation-email',label:'注销完成邮件',path:'/cancellation-email'},
+  {key:'cancellation-download',label:'注销后业务数据下载（邮件链接）',path:'/cancellation-download'},
   { key: 'login-cancelling', label: '登录-注销中', path: LOGIN_CANCELLING_PATH },
   {
     key: 'lift-plan',

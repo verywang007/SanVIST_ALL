@@ -1,3 +1,4 @@
+import DataExport from '@/components/DataExport';
 import { buildTimeline } from '@/flows/cancellation';
 import { formatDateTime, type CancelRecord } from '@/mock/cancellation';
 
@@ -37,21 +38,21 @@ export function DetailScreen({
   return (
     <>
       <div className="cancel-scroll fade-in">
-        <div className="status-card cooling">
-          <span className="status-pill">
-            <i />
-            冷静期
-          </span>
-          <h2>注销中</h2>
-          <p>
-            {record.source === 'MANUAL' ? '本次申请由客服代为提交。' : ''}
-            冷静期内账号仍可登录，您可以随时撤销本次申请。
-          </p>
-          <div className="countdown">
-            {countdown}
-            <small>后开始处理</small>
+        <div className="status-card cooling cooling-summary">
+          <div className="cooling-summary-head">
+            <div className="cooling-summary-title">
+              <h2>注销中</h2>
+              <span className="status-pill"><i />冷静期</span>
+            </div>
+            <div className="countdown">{countdown}<small>后生效</small></div>
           </div>
+          <p>
+            {record.source === 'MANUAL' ? '客服代为申请。' : ''}
+            冷静期内可下载数据或撤销注销，正常业务访问暂停。
+            冷静期内可下载数据，<strong className="cooling-deadline-inline">结束后数据将匿名化处理且不可恢复</strong>。
+          </p>
         </div>
+        <DataExport />
         <Timeline record={record} />
         <div className="detail-card">
           <div className="detail-head">申请详情</div>

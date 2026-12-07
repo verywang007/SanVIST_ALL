@@ -364,7 +364,7 @@
   }
 
   .cancel-btn:disabled {
-    background: #e9aaad;
+    background: var(--primary-weak);
     box-shadow: none;
     color: rgba(255, 255, 255, 0.88);
     cursor: default;
@@ -803,3 +803,51 @@
   width: 0;
   margin: 0;
 }
+
+/* 冷静期状态与倒计时集中在一行，说明紧随其后。 */
+.pg-cancel .cooling-summary{padding:14px 16px;}
+.pg-cancel .cooling-summary-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 12px;}
+.pg-cancel .cooling-summary-title{display:flex;align-items:center;gap:8px;}
+.pg-cancel .cooling-summary h2{margin:0;font-size:19px;line-height:1.4;}
+.pg-cancel .cooling-summary .status-pill{height:22px;padding:0 8px;font-size:11px;}
+.pg-cancel .cooling-summary .countdown{margin:0;font-size:18px;letter-spacing:0;white-space:nowrap;}
+.pg-cancel .cooling-summary .countdown small{margin-left:4px;}
+.pg-cancel .cooling-summary p{margin-top:8px;max-width:none;}
+
+.pg-cancel .cooling-summary .cooling-deadline-inline{margin:0 3px;color:#b66a0e;font-weight:650;}
+
+:where(.pg-cancel) {
+  .tenant-warning { color: var(--danger, #e53935); }
+  .tenant-transfer { margin-left: auto; border: 0; background: transparent; color: var(--primary, #1677ff); font-size: 13px; padding: 4px; }
+  .tenant-name-row { display: flex; align-items: center; gap: 8px; }
+  .tenant-name-row strong { flex: 1; min-width: 0; }
+  .tenant-transfer { flex-shrink: 0; }
+  .tenant-item-copy .tenant-new-owner { display: flex; align-items: center; gap: 4px; }
+  .tenant-owner-delete { margin-left: auto; flex-shrink: 0; padding: 10px; color: var(--text-muted); background: transparent; border: 0; }
+  .tenant-picker-note { color: var(--text-muted); font-size: 13px; margin: 0 0 12px; }
+  .tenant-owner-options { margin-bottom: 24px; }
+  .tenant-owner-option { width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 16px 0; background: transparent; border: 0; border-bottom: 1px solid var(--line-soft); text-align: left; }
+  .tenant-owner-option strong { display: block; font-size: 16px; color: var(--text-strong); }
+  .tenant-owner-option span { display: block; margin-top: 6px; font-size: 13px; color: var(--text-muted); }
+  .tenant-owner-option i { display: flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--line-soft); font-style: normal; }
+  .tenant-owner-option i.is-selected { background: var(--primary); color: white; border-color: var(--primary); }
+}
+
+:where(.pg-cancel) {
+  .cancel-app { position: relative; }
+  .tenant-transfer-overlay { position: absolute; inset: 0; z-index: 100; pointer-events: none; }
+  .tenant-transfer-overlay > * { pointer-events: auto; }
+  .cancel-app:has(.tenant-transfer-overlay[data-open="true"]) .cancel-scroll { overflow: hidden; }
+  .cancel-app:has(.tenant-transfer-overlay[data-open="true"]) .cancel-foot { visibility: hidden; }
+}
+
+:where(.pg-cancel) .tenant-group-created .tenant-item-copy strong { white-space: normal; overflow: visible; overflow-wrap: anywhere; }
+
+:where(.pg-cancel) {
+  .tenant-owner-search { display: block; box-sizing: border-box; width: 100%; height: 42px; margin: 12px 0 4px; padding: 0 12px; border: 1px solid transparent; border-radius: 10px; background: var(--bg-field); color: var(--text-strong); font-size: 14px; outline: none; }
+  .tenant-owner-search:focus { border-color: var(--primary); }
+  .tenant-owner-search::placeholder { color: var(--text-muted); }
+  .tenant-owner-search-empty { padding: 24px 0; text-align: center; color: var(--text-muted); font-size: 13px; }
+}
+
+.cancellation-demo-controls{display:flex;flex-direction:column;align-items:stretch;gap:10px;}

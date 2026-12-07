@@ -1,3 +1,4 @@
+import { switchTenant } from '@/unified/shared';
 import { markMessagesRead } from '@/services/common/messages';
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -95,9 +96,16 @@ export default function Header({ collapsed }: Props) {
   };
 
   const tenantMenu: MenuProps = {
-    items: TENANT_LIST.map((t) => ({ key: t.name, label: t.name })),
+    items: TENANT_LIST.map((t) => ({ key: t.name, label: `${t.name}（${t.type}）` })),
     selectable: true,
-    selectedKeys: TENANT_LIST.filter((t) => t.current).map((t) => t.name),
+    selectedKeys: [CURRENT_TENANT.name],
+    onClick: ({ key }) => {
+      const tenant = TENANT_LIST.find((item) => item.name === key);
+      if (!tenant || tenant === CURRENT_TENANT) return;
+      try { switchTenant(tenant.id); } catch { return; }
+      window.location.hash = '/workbench';
+      window.location.reload();
+    },
   };
 
   const userMenu: MenuProps = {

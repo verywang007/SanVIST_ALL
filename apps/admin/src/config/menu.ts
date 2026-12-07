@@ -63,7 +63,6 @@ export const MENU: MenuNode[] = [
       leaf('设备管理员配置', '/customer/device-admin'),
       leaf('组织管理', '/customer/organization'),
       leaf('直接创建租户', '/customer/tenant-create'),
-      leaf('直接注销租户', '/customer/tenant-cancel'),
       leaf('客户认证使用', '/customer/certification'),
     ],
   },
@@ -126,7 +125,15 @@ export const MENU: MenuNode[] = [
     name: '系统管理',
     children: [
       leaf('系统配置'),
-      { name: '角色管理', children: leaves('角色管理', '角色管理树形', '角色管理(单级)') },
+      {
+        name: '角色管理',
+        children: [
+          leaf('角色管理', '/building/角色管理'),
+          leaf('角色管理树形'),
+          leaf('角色管理(单级)'),
+          leaf('用户数据查看权限配置', '/system/role-user-data-permission'),
+        ],
+      },
       { name: '菜单管理', children: leaves('菜单配置') },
       {
         name: '用户管理',
@@ -183,6 +190,15 @@ for (const config of PRIVACY_WORKFLOWS) {
 }
 
 /** 未实现页面的路由前缀，后接菜单名 */
+MENU.push({
+  name: '审计管理',
+  children: [
+    { name: '操作审计', children: [leaf('操作审计配置'), leaf('操作审计查询'), leaf('操作日志', '/audit/operation-log')] },
+    { name: '数据审计', children: leaves('数据审计配置', '数据审计查询') },
+    { name: '单据审计', children: leaves('单据审计配置', '单据审计查询', '单据审计日志') },
+  ],
+});
+
 export const BUILDING_PREFIX = '/building/';
 
 /** 叶子节点的实际跳转地址：已配 path 用 path，否则进「建设中」 */

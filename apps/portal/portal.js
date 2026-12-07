@@ -185,7 +185,16 @@ async function refresh() {
   }
 }
 $("#tenant").onchange = () => post("context", { tenant: $("#tenant").value });
-$("#user").onchange = () => post("context", { user: $("#user").value });
+$("#user").onchange = async () => {
+  const frame = document.querySelector('[data-app="app"] iframe[data-mode="original"]');
+  const currentUrl = frame.getAttribute('src') ? currentFrameUrl(frame, apps.app.url) : null;
+  const result = await post("context", { user: $("#user").value });
+  // iframe 的 src 不会跟随内部路由变化，使用切换前上报的完整地址刷新。
+  if (result && currentUrl) {
+    frame.dataset.currentUrl = currentUrl;
+    frame.src = currentUrl;
+  }
+};
 $("#identity").onchange = () => post("context", { identity: $("#identity").value });
 $("#fault").onchange = () => post("context", { fault: $("#fault").value });
 $("#advance").onclick = () =>
@@ -242,4 +251,8 @@ await versions();
 $("#apply-scenario").onclick = () => {
   if (confirm("在当前业务数据中添加此演示场景？"))
     post("scenarios/apply", { id: $("#scenario").value });
+};
+
+$('#simulate-export').onclick=async()=>{
+ try{const r=await fetch('/api/exports/simulate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({client:'portal',admin:true,outcome:$('#export-outcome').value,cleanupFailure:$('#export-cleanup-fail').checked})});const data=await r.json();if(!r.ok)throw Error(data.error);$('#feedback').textContent='已创建模拟打包任务，请到各端查看结果';}catch(e){$('#feedback').textContent=e.message;}
 };

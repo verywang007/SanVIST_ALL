@@ -1,3 +1,4 @@
+import {matchesAccountPhone} from '@/services/cancellationPhone';
 import type { Dispatch, SetStateAction } from 'react';
 import { ACCOUNT_TENANTS, groupTenants, TENANT_DEMO_CODE, type ApplyForm } from '../data';
 import { Ico } from '../icons';
@@ -15,7 +16,8 @@ interface Props {
 export function NoticeScreen({ form, setForm, onNext }: Props) {
   const toast = useToast();
   const [seconds, startTimer] = useResendTimer(60);
-  const phoneReady = /^1\d{10}$/.test(form.phone);
+  const phoneReady = matchesAccountPhone(form.phone);
+  const phoneMismatch = form.phone.length === 11 && !phoneReady;
   const sendCode = () => {
     if (!phoneReady || seconds) return;
     startTimer();
@@ -37,7 +39,7 @@ export function NoticeScreen({ form, setForm, onNext }: Props) {
           <p>
             <strong>注销后账号不可恢复</strong>
             {removed} 个租户将随账号注销
-            {groups.joined.length > 0 && <>，{groups.joined.length} 个租户中您将显示为“已注销”</>}。
+            {groups.joined.length > 0 && <>，{groups.joined.length} 个租户中您将显示为“已注销”</>}。<b>注销前请将您的数据进行导出</b>，如未导出，<b>冷静期后将进行匿名处理</b>。
           </p>
         </div>
 
@@ -66,9 +68,10 @@ export function NoticeScreen({ form, setForm, onNext }: Props) {
             <div className="tenant-verify-row">
               <label>手机号</label>
               <input className="tenant-verify-input" type="tel" inputMode="numeric" maxLength={11}
-                value={form.phone} placeholder="请输入 11 位手机号"
+                value={form.phone} placeholder="请输入当前账户绑定的手机号" aria-invalid={phoneMismatch} aria-describedby={phoneMismatch?'cancellation-phone-error':undefined}
                 onChange={e => setForm(f => ({ ...f, phone: e.target.value.replace(/\D/g, '').slice(0, 11), tenantCode: '' }))} />
             </div>
+            {phoneMismatch&&<div id="cancellation-phone-error" className="tenant-verify-error" role="alert">请输入当前账户绑定的手机号</div>}
             <div className="tenant-verify-row">
               <label>验证码</label>
               <input className="tenant-verify-input tenant-verify-code" inputMode="numeric" autoComplete="one-time-code" maxLength={6}

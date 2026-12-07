@@ -4,6 +4,7 @@ const client = new URLSearchParams(location.search).get("client") || "app";
 document.body.classList.add(client);
 if(client==='portal')document.querySelector('h1').textContent='公共业务中心';
 const session = crypto.randomUUID();
+let editingUser = null;
 let state,
   tab = new URLSearchParams(location.search).get("tab") || "overview";
 const sections = {
@@ -176,6 +177,7 @@ function render() {
     if (tab === "users")
       fields +=
         field("phone", "手机号", "tel") +
+        field("email", "邮箱", "email") +
         select("deviceScope", "设备范围", [
           ["0", "全部设备"],
           ["1", "组织及项目"],
@@ -203,12 +205,20 @@ function render() {
       "reviewer",
       "owner",
     ]);
+    if (tab === "users" && editingUser) {
+      const user = docs("users").find(x => x.id === editingUser);
+      if (user) html += form("user.update-profile",
+        `<input type="hidden" name="id" value="${escape(user.id)}">` +
+        field("name", "用户名称", "text", user.name) +
+        field("phone", "手机号码", "tel", user.phone) +
+        field("email", "邮箱", "email", user.email), "编辑用户", ["editor", "reviewer", "owner"]);
+    }
     html += docs(tab)
       .map((x) =>
         row(
           x.name || x.companyName || x.id,
-          x.phone || x.description || x.type || "设备范围 " + x.deviceScope,
-          btn("编辑名称", type + ".edit", x.id, [
+          tab === "users" ? [x.phone, x.email].filter(Boolean).join(" · ") : x.description || x.type || "设备范围 " + x.deviceScope,
+          btn(tab === "users" ? "编辑用户" : "编辑名称", type + ".edit", x.id, [
             "editor",
             "reviewer",
             "owner",
@@ -381,6 +391,11 @@ $("#content").onsubmit = (e) => {
     name = "cancellation.set";
     values.record = { status: "COOLING", reason: values.reason };
   }
+  if (name === "user.update-profile") {
+    Object.assign(values, { ...docs("users").find(x => x.id === values.id), ...values });
+    name = "user.save";
+    editingUser = null;
+  }
   action(name, values);
 };
 $("#content").onclick = (e) => {
@@ -393,6 +408,11 @@ $("#content").onclick = (e) => {
     const value = prompt("新的设备昵称");
     if (value === null) return;
     body.alias = value;
+  }
+  if (name === "user.edit") {
+    editingUser = body.id;
+    render();
+    return;
   }
   if (name?.endsWith(".edit")) {
     const value = prompt("新的名称");

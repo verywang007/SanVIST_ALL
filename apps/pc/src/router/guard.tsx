@@ -20,6 +20,8 @@ export function RequireConsent({ children }: { children: ReactNode }) {
 
   if (pathname === '/login' && new URLSearchParams(search).get('cancellation') === '1' && isAccountCancelling('', 'active')) return <>{children}</>;
 
+  if (!pathname.startsWith('/login') && isAccountCancelling('', 'active')) return <Navigate to="/login?cancellation=1" replace/>;
+
   if (hasCookieConsent()) return <>{children}</>;
 
   const redirect = encodeURIComponent(pathname + search);

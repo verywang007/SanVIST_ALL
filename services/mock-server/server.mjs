@@ -1,3 +1,4 @@
+import {Exports} from '../../packages/business/exports.mjs';
 import {DEMO_ACCOUNT} from '../../packages/business/auth.mjs';
 import { scenarios, applyScenario } from "../../packages/scenarios/index.mjs";
 import http from "node:http";
@@ -11,11 +12,18 @@ mkdirSync(runtime, { recursive: true });
 const business = new Business(
   process.env.SANVIST_DB || runtime + "prototype.sqlite",
 );
+const exportsService=new Exports(business);
 const streams = new Set();
 let serial = 0;
+function accountCancellation(tenant,user){
+ const local=business.read(tenant,'cancellation:'+user);
+ if(local.value&&['COOLING','CANCELLED'].includes(local.value.status))return {...local,tenant};
+ const related=business.db.prepare("SELECT tenant,value,revision FROM documents WHERE key=?").all('cancellation:'+user).find(row=>['COOLING','CANCELLED'].includes(JSON.parse(row.value)?.status));
+ return related?{tenant:related.tenant,value:JSON.parse(related.value),revision:related.revision}:{...local,tenant};
+}
 function cancellationState() {
   const context = business.meta("context");
-  const record = business.read(context.tenant, "cancellation");
+  const record = accountCancellation(context.tenant,context.user||"demo-user");
   return {user: context.user || "demo-user", revision: record.revision, status: record.value?.status || "NORMAL"};
 }
 function broadcast(source = "system") {
@@ -52,6 +60,7 @@ function keyOf(key) {
   return canonical[key] || "legacy:" + key;
 }
 function getValue(tenant, key, a) {
+  if (key === "tenants") return business.read(tenant, "tenants", []);
   if (key === "pc.profile" && a) {
     const stored = business.read(tenant, "legacy:pc.profile:" + a.user, {});
     const person = business
@@ -98,7 +107,7 @@ function getValue(tenant, key, a) {
     if (!stored.revision) return stored;
     const sample = stored.value[0] || {};
     const users = business.read(tenant, "users", []).value;
-    const projected = users.map((u) => ({
+    const projected = users.filter(u=>accountCancellation(tenant,u.id).value?.status!=='CANCELLED').map((u) => ({
       ...sample,
       ...stored.value.find((x) => x.id === "unified:" + u.id),
       id: "unified:" + u.id,
@@ -131,7 +140,7 @@ function getValue(tenant, key, a) {
     };
   }
   if (key === "mysany.cancelPrototype.v1")
-    return business.read(tenant, "cancellation");
+    return accountCancellation(tenant,a?.user||business.meta("context").user||"demo-user");
   return business.read(tenant, keyOf(key));
 }
 function validateLegacy(key, previous, value) {
@@ -159,6 +168,14 @@ function validateLegacy(key, previous, value) {
 }
 function saveValue(tenant, key, value, revision, body, init = false) {
   const actual = keyOf(key);
+  if(key==='ms_tenant_management_demo'&&!init){
+    const previous=business.read(tenant,actual).value;
+    if(previous?.tenant?.ownerId&&value?.tenant?.ownerId&&previous.tenant.ownerId!==value.tenant.ownerId){
+      const tenants=business.read(tenant,'tenants').value;const current=tenants?.find(t=>t.id===tenant);
+      if(current){current.creatorId??='demo-user';current.ownerId=value.tenant.ownerId;business.write(tenant,'tenants',tenants);}
+    }
+  }
+
   if (key === "pc.profile") {
     const a = business.actor(body);
     if(revision!==undefined&&revision!==business.read(tenant,"users").revision)fail("用户资料已修改，请刷新后重试",409);
@@ -178,11 +195,11 @@ function saveValue(tenant, key, value, revision, body, init = false) {
     return {
       value: business.mutate({
         ...body,
-        tenant,
+        tenant:accountCancellation(tenant,business.meta("context").user||"demo-user").tenant,
         action: "cancellation.set",
         record: value,
       }),
-      revision: business.read(tenant, "cancellation").revision,
+      revision: accountCancellation(tenant,business.meta("context").user||"demo-user").revision,
     };
   }
   if (key === "ms_user_management_demo") {
@@ -313,7 +330,7 @@ const server = http.createServer(async (req, res) => {
       });
       return;
     }
-    if(req.method==='GET' && url.pathname==='/api/context')return json(res,200,{context:business.meta('context'),epoch:business.meta('epoch'),credentials:DEMO_ACCOUNT,cancellation:cancellationState()});
+    if(req.method==='GET' && url.pathname==='/api/context')return json(res,200,{context:business.meta('context'),epoch:business.meta('epoch'),credentials:business.credentials(),cancellation:cancellationState()});
     if (req.method === "GET" && url.pathname === "/api/state") {
       if (!["personal", "enterprise", "agent", "multi"].includes(tenant))
         fail("租户不存在");
@@ -370,7 +387,26 @@ const server = http.createServer(async (req, res) => {
         if (raw.length > 8 * 1024 * 1024) fail("请求过大", 413);
       }
       const body = JSON.parse(raw || "{}");
+      if(url.pathname.startsWith('/api/exports/')){
+        const op=url.pathname.split('/').pop();
+        const methods={view:'view',contact:'contact',pack:'pack',notify:'notify',issue:'issue',claim:'claim',cleanup:'cleanup',simulate:'simulate',preview:'preview',sms:'sms',email:'email','sms-code':'smsCode','claim-view':'claimView','claim-pack':'claimPack'};
+        business.tick();exportsService.tick();
+        if(op==='download'){
+          const file=exportsService.download(body);res.writeHead(200,{'Content-Type':'application/zip','Content-Disposition':`attachment; filename="${file.name}"`});return res.end(file.data);
+        }
+        if(!methods[op])fail('接口不存在',404);
+        return json(res,200,exportsService[methods[op]](body));
+      }
       const a = business.actor(body);
+      if(['app','pc'].includes(a.client)&&['/api/storage','/api/action'].includes(url.pathname)){
+        const cancellation=accountCancellation(a.tenant,a.user).value;
+        const closed=(business.read(a.tenant,'tenants',[]).value||[]).some(t=>t.id===a.tenant&&t.status==='cancelled');
+        const cancellationRead=url.pathname==='/api/storage'&&body.key==='mysany.cancelPrototype.v1'&&body.op==='read';
+        const tenantRead=url.pathname==='/api/storage'&&body.key==='tenants'&&body.op==='read';
+        if((cancellation?.status==='CANCELLED'||closed)&&!cancellationRead&&!tenantRead)fail('账号或租户已注销，仅可访问独立数据领取',403);
+        if(cancellation?.status==='COOLING'&&((url.pathname==='/api/action'&&body.action!=='cancellation.set')||(url.pathname==='/api/storage'&&body.op==='write'&&body.key!=='mysany.cancelPrototype.v1')))fail('冷静期仅允许注销处理及数据下载',403);
+      }
+
       if(body.epoch!==undefined&&body.epoch!==business.meta('epoch')&&['/api/action','/api/storage'].includes(url.pathname)&&body.op!=='read')fail('演示场景已恢复或重置，请刷新后重试',409);
       if (
         business.meta("context").fault === "latency" &&
@@ -380,12 +416,13 @@ const server = http.createServer(async (req, res) => {
       let result;
       if(url.pathname==='/api/auth/login'){result=business.login(body);}
       else if (url.pathname === "/api/action") {
-        result = business.mutate(body);
+        result = business.mutate(body.action==='cancellation.set'?{...body,tenant:accountCancellation(a.tenant,a.user).tenant}:body);
       } else if (url.pathname === "/api/storage") {
         if (
           typeof body.key !== "string" ||
           body.key.length > 180 ||
-          !/^(ms_|mysany\.|admin\.|pc\.|workflow:|system-)/.test(body.key)
+          (!/^(ms_|mysany\.|admin\.|pc\.|workflow:|system-)/.test(body.key) &&
+            !(body.key === "tenants" && body.op === "read"))
         )
           fail("存储键无效");
         business.seed(a.tenant);
@@ -451,6 +488,9 @@ const server = http.createServer(async (req, res) => {
         "/": "apps/portal/index.html",
         "/portal.js": "apps/portal/portal.js",
         "/portal.css": "apps/portal/portal.css",
+        "/claim.html":"apps/portal/claim.html",
+        "/claim.js":"apps/portal/claim.js",
+        "/claim.css":"apps/portal/claim.css",
         "/center.html": "apps/portal/center.html",
         "/center.js": "apps/portal/center.js",
         "/center.css": "apps/portal/center.css",
@@ -475,6 +515,7 @@ const server = http.createServer(async (req, res) => {
 const ticker = setInterval(() => {
   const before = business.db.prepare("SELECT COUNT(*) AS n FROM audit").get().n;
   business.tick();
+  exportsService.tick();
   if (before !== business.db.prepare("SELECT COUNT(*) AS n FROM audit").get().n)
     broadcast();
 }, 1000);

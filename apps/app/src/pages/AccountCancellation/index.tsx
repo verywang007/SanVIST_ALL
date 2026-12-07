@@ -1,5 +1,8 @@
+import {useState} from 'react';
+import {PackingDemoContext,type PackingDemoState} from '@/components/DataExport/demo';
 import { readStoredRecord } from '@/mock/cancellation';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { pendingOrders } from '@/mock/pendingOrders';
+import { Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import { DemoBar, DemoSelect } from '@/components/DemoBar/DemoBar';
 import { DeviceFrame } from '@/components/DeviceFrame/DeviceFrame';
 import { statusLabel } from '@/flows/cancellation';
@@ -24,6 +27,12 @@ const SOURCE_OPTIONS = [
   { value: 'manual', label: '后管代客' },
 ];
 export default function AccountCancellationPage() {
+  const [packingState,updatePackingState]=useState<PackingDemoState>('INITIAL');
+  const [completedAt,setCompletedAt]=useState<string|null>(null);
+  const setPackingState=(next:PackingDemoState)=>{
+    setCompletedAt(next==='READY'?new Date().toISOString():null);
+    updatePackingState(next);
+  };
   const navigate = useNavigate();
   const [params] = useSearchParams();
   const requestedState=String(params.get('state')||'').toUpperCase();
@@ -43,11 +52,14 @@ export default function AccountCancellationPage() {
     );
   };
 
+  if (pendingOrders().length && (!state || state === 'NORMAL')) return <Navigate to={withQuery(PATHS.mine, { view: 'cancellationOrders' })} replace />;
+
   return (
-    <DeviceFrame
+    <PackingDemoContext.Provider value={{state:packingState,completedAt,setState:setPackingState}}><DeviceFrame
       className="pg-cancel kit"
       demo={
         <DemoBar>
+          <div className="cancellation-demo-controls">
           <DemoSelect
             label="申请状态"
             value={state}
@@ -62,10 +74,12 @@ export default function AccountCancellationPage() {
               onChange={v => go({ source: v })}
             />
           )}
+          <DemoSelect label="打包状态" value={packingState} options={[{value:'INITIAL',label:'初始化'},{value:'PACKING',label:'打包中'},{value:'READY',label:'打包完成'},{value:'FAILED',label:'打包失败'}]} onChange={setPackingState}/>
+          </div>
         </DemoBar>
       }
     >
       <AccountCancellation />
-    </DeviceFrame>
+    </DeviceFrame></PackingDemoContext.Provider>
   );
 }
