@@ -25,3 +25,7 @@ export function useMine(): MineContextValue {
   if (!v) throw new Error('useMine 必须在 MineContext 内使用');
   return v;
 }
+
+export function useMineOptional(): MineContextValue | null {
+  return useContext(MineContext);
+}

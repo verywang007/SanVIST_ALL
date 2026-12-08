@@ -722,6 +722,33 @@
     color: #25262c;
   }
 
+  .tenant-verify-dial {
+    position: relative;
+    width: 68px;
+    flex: none;
+    border: 0;
+    border-right: 1px solid #f0f1f3;
+    background: transparent;
+    color: #25262c;
+    font: inherit;
+    font-size: 14px;
+  }
+
+  .tenant-verify-dial select {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .tenant-verify-dial:focus-within {
+    outline: 2px solid var(--color-primary, #1677ff);
+    outline-offset: 3px;
+    border-radius: 3px;
+  }
+
   .tenant-verify-input {
     flex: 1;
     min-width: 0;

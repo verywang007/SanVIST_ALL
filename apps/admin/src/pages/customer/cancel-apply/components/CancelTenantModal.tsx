@@ -11,6 +11,8 @@ import {
   type CancelInput,
 } from '@/services/customer/tenantCancel';
 
+import { fetchCallPrefixes } from '@/services/customer/account';
+
 type Tenant = Awaited<ReturnType<typeof fetchCancelableTenants>>[number];
 export default function CancelTenantModal({
   open,
@@ -27,6 +29,8 @@ export default function CancelTenantModal({
   const { message } = App.useApp();
   const [tenants, setTenants] = useState<Tenant[]>([]);
   const [phoneQuery, setPhoneQuery] = useState('');
+  const [prefix, setPrefix] = useState('+86');
+  const [prefixOptions, setPrefixOptions] = useState<{ value: string; label: string }[]>([]);
   const [code, setCode] = useState('');
   const [verified, setVerified] = useState(false);
   const [sent, setSent] = useState(false);
@@ -37,6 +41,15 @@ export default function CancelTenantModal({
     if (open) {
       form.resetFields();
       setPhoneQuery('');
+      setPrefix('+86');
+      void fetchCallPrefixes().then((list) => {
+        const grouped = new Map<string, string[]>();
+        list.forEach((item) => {
+          const value = `+${item.internationalCallPrefix.replace(/^\+/, '')}`;
+          grouped.set(value, [...(grouped.get(value) ?? []), item.cityName]);
+        });
+        setPrefixOptions([...grouped].map(([value, names]) => ({ value, label: `${names.join('/')} ${value}` })));
+      });
       setCode('');
       setVerified(false);
       setSent(false);
@@ -94,6 +107,23 @@ export default function CancelTenantModal({
         </Form.Item>
         <Form.Item label={userMode ? '手机号' : '用户ID、手机号'} required>
           <Space.Compact style={{ width: '100%' }}>
+            {userMode && <Select
+              aria-label="国家区号"
+              value={prefix}
+              options={prefixOptions}
+              showSearch
+              optionFilterProp="label"
+              labelRender={() => prefix}
+              popupMatchSelectWidth={280}
+              style={{ width: 110, flexShrink: 0 }}
+              onChange={(value) => {
+                setPrefix(value);
+                form.setFieldValue('tenantId', undefined);
+                setVerified(false);
+                setSent(false);
+                setCode('');
+              }}
+            />}
             <Input
               value={phoneQuery}
               placeholder={userMode ? '请输入完整手机号' : '请输入完整用户ID或手机号'}
@@ -108,7 +138,7 @@ export default function CancelTenantModal({
             <Button disabled={busy || !phoneQuery.trim()} onClick={() => {
               // 仅点击搜索后精确匹配，修改号码时清除旧用户及验证码状态。
               const query = phoneQuery.trim().replace(/[\s-]/g, '');
-              const match = tenants.find((t) => t.fullPhone.replace(/[\s-]/g, '') === query ||
+              const match = tenants.find((t) => t.fullPhone.replace(/[\s-]/g, '') === (userMode ? `${prefix}${query}` : query) ||
                 (!userMode && t.userId === phoneQuery.trim()));
               form.setFieldValue('tenantId', match?.id);
               setVerified(false);
@@ -125,8 +155,7 @@ export default function CancelTenantModal({
             手机号码：{userMode ? tenant.fullPhone : tenant.phone}
             <br />
             邮箱：{tenant.email}
-            <br />
-            用户名：{tenant.username}
+
           </Typography.Paragraph>
         )}
         <Form.Item label="客户验证码（发送至客户已绑定手机）" required>

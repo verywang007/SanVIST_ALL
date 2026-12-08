@@ -1,4 +1,4 @@
-import {matchesAccountPhone} from '@/services/cancellationPhone';
+import {currentAccountPhone, matchesAccountPhone} from '@/services/cancellationPhone';
 import DataExport from '@/components/DataExport';
 import {exportRequest} from '@/services/dataExport';
 import { simulatedNow } from '@/unified/shared';
@@ -14,7 +14,7 @@ import {
 } from '@/flows/cancellation';
 import { createRecord, maskPhone, saveRecord, type CancelRecord } from '@/mock/cancellation';
 import { PATHS, withQuery } from '@/router/paths';
-import { EMPTY_FORM, type ApplyForm } from './data';
+import { EMPTY_FORM, TENANT_DEMO_CODE, type ApplyForm } from './data';
 import { Alert, Header, type AlertSpec } from './parts';
 import { ConfirmScreen } from './screens/ConfirmScreen';
 import { NoticeScreen } from './screens/NoticeScreen';
@@ -47,12 +47,12 @@ export function AccountCancellation() {
     resolveInitialRecord({ state: params.get('state'), reset: params.get('reset') === '1', source: params.get('source') }),
   );
   const [nav, setNav] = useState<CancelScreen[]>(() => [entryScreen(record)]);
-  const [form, setForm] = useState<ApplyForm>(EMPTY_FORM);
+  const [form, setForm] = useState<ApplyForm>(() => ({ ...EMPTY_FORM, phone: currentAccountPhone(), tenantCode: TENANT_DEMO_CODE }));
   const [dialog, setDialog] = useState<AlertSpec | null>(null);
   const [countdown, setCountdown] = useState(() => remainingText(record.coolingEnd));
 
   const screen = nav[nav.length - 1];
-  const tenantContact = form.phone ? maskPhone(form.phone) : '';
+  const tenantContact = form.phone ? '+' + form.dial + ' ' + maskPhone(form.phone) : '';
 
   const goBack = () => {
     if (nav.length <= 1) return navigate(withQuery(PATHS.mine, { view: 'setting' }));
@@ -76,7 +76,7 @@ export function AccountCancellation() {
       ok: '确认提交',
       danger: true,
       onOk: async () => {
-        if(!matchesAccountPhone(form.phone)){toast('请输入当前账户绑定的手机号');return;}
+        if(form.dial !== '86'||!matchesAccountPhone(form.phone)){toast('请输入当前账户绑定的手机号');return;}
         try {if(form.email.trim())await exportRequest('contact',{phone:form.phone,email:form.email});} catch(e){toast((e as Error).message);return;}
         const next: CancelRecord = {
           ...createRecord('COOLING', true),

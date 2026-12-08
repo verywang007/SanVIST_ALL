@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { App, Badge, Button, Card, Col, Input, Radio, Row, Select, Space, Switch, Tag, Typography } from 'antd';
+import { App, Badge, Button, Card, Col, Input, Radio, Row, Select, Space, Typography } from 'antd';
 import { SafetyCertificateOutlined, EyeOutlined } from '@ant-design/icons';
 import PageContainer from '@/components/PageContainer';
 import DataTable from '@/components/DataTable';
@@ -32,7 +32,7 @@ export default function RoleUserDataPermissionPage() {
 
   const update = (
     roleId: string,
-    changes: Partial<Pick<RoleUserDataPermission, 'viewMode' | 'exportEnabled'>>,
+    changes: Partial<Pick<RoleUserDataPermission, 'viewMode'>>,
   ) => {
     const updated = saveRoleUserDataPermission(roleId, changes);
     setRows(getRoleUserDataPermissions());
@@ -120,24 +120,6 @@ export default function RoleUserDataPermissionPage() {
             ),
           },
           {
-            title: '导出权限',
-            width: 190,
-            render: (_, row) => (
-              <Space>
-                <Switch
-                  size="small"
-                  checked={row.exportEnabled}
-                  disabled={row.viewMode !== 'plaintext'}
-                  onChange={(checked) => update(row.roleId, { exportEnabled: checked })}
-                />
-                <Text type={row.exportEnabled ? undefined : 'secondary'}>
-                  {row.exportEnabled ? '允许导出' : '关闭'}
-                </Text>
-                {row.viewMode !== 'plaintext' && <Tag>需明文查看</Tag>}
-              </Space>
-            ),
-          },
-          {
             title: '配置状态',
             width: 125,
             render: (_, row) => (
@@ -167,10 +149,10 @@ export default function RoleUserDataPermissionPage() {
         style={{ marginTop: 12 }}
       >
         <Row gutter={[8, 6]}>
-          <Col xs={24} sm={12} lg={6}><RuleCard field="姓名 / 昵称" example="张*华" detail="保留首尾字符，中间隐藏" /></Col>
-          <Col xs={24} sm={12} lg={6}><RuleCard field="联系电话" example="******42" detail="仅显示末 2 位，国家区号一并隐藏" /></Col>
-          <Col xs={24} sm={12} lg={6}><RuleCard field="邮箱" example="a***@example.com" detail="隐藏邮箱前缀主体，保留域名" /></Col>
-          <Col xs={24} sm={12} lg={6}><RuleCard field="地址" example="中国 · 上海市 · 详细地址已隐藏" detail="显示国家/地区及城市，不显示街道门牌" /></Col>
+          <Col xs={24} sm={12} lg={6}><RuleCard field="姓名 / 昵称" example="张*华" detail="保留首尾字符，中间字符替换为星号" /></Col>
+          <Col xs={24} sm={12} lg={6}><RuleCard field="联系电话" example="173****9842" detail="隐藏国家/地区区号，保留前三位和末四位" /></Col>
+          <Col xs={24} sm={12} lg={6}><RuleCard field="邮箱" example="a***@example.com" detail="隐藏邮箱前缀主体，保留首字符和域名" /></Col>
+          <Col xs={24} sm={12} lg={6}><RuleCard field="详细地址" example="中******路" detail="仅保留地址首尾字符，中间替换为星号" /></Col>
         </Row>
       </Card>
 

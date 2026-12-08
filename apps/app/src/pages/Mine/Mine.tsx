@@ -236,7 +236,7 @@ export function Mine({ dismissedCancelledTenant, setDismissedCancelledTenant }: 
           >
             {dialog.icon && <PermIcon kind={dialog.icon} />}
             <div className="alert-t">{dialog.t}</div>
-            <p className="alert-m">{dialog.m}</p>
+            <p className="alert-m" style={{ textAlign: dialog.messageAlign }}>{dialog.m}</p>
             <div className="alert-btns">
               {dialog.cancel && <button
                 className="alert-btn"

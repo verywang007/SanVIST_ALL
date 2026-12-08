@@ -26,6 +26,11 @@ export function SettingsView() {
           <Chev />
         </div>
 
+        <div className="pf-row" onClick={() => push('tenantManagement')}>
+          <span className="pf-lbl">租户管理</span>
+          <Chev />
+        </div>
+
         <div className="pf-row" onClick={() => push('privacySettings')}>
           <span className="pf-lbl">隐私设置</span>
           <Chev />

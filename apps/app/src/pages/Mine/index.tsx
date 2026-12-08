@@ -20,6 +20,8 @@ export default function MinePage() {
           setReplay(value => value + 1);
         }}>注销前置条件待处理</DemoButton>
 
+        {new URLSearchParams(window.location.hash.split('?')[1] || '').get('view') === 'cancellationOrders' && <DemoButton onClick={() => navigate(withQuery(PATHS.cancellation, { skipOrders: '1' }))}>注销前工单已处理</DemoButton>}
+
         <DemoButton onClick={() => setDismissedCancelledTenant(value => !value)}>
           {dismissedCancelledTenant ? '显示已注销租户' : '隐藏已注销租户'}
         </DemoButton>

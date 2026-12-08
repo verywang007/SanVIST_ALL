@@ -50,7 +50,7 @@ export async function fetchCancelableTenants(userMode = false) {
     return list.map((user) => ({
       id: user.id, userId: user.userId, name: user.tenantId,
       contact: user.alias, nickname: user.alias, phone: user.contactPhone,
-      fullPhone: user.contactPhone, email: user.email,
+      fullPhone: `+${(user.internationalCallPrefix || '86').replace(/^\+/, '')} ${user.contactPhone}`, email: user.email,
       username: user.loginName,
     }));
   }

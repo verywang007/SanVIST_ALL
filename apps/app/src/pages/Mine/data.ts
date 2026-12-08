@@ -41,6 +41,7 @@ export interface WeekDay {
 
 /** 系统弹窗：权限授权 / 二次确认 */
 export interface DialogSpec {
+  messageAlign?: 'left';
   t: string;
   m: string;
   cancel?: string;
@@ -59,6 +60,7 @@ export type SheetKey = 'account' | 'service' | 'lang' | 'star' | 'avatar' | 'nic
 /* ── 二级页 ─────────────────────────────────────────── */
 
 export type ViewKind =
+  | 'tenant-management'
   | 'setting'
   | 'privacy-settings'
   | 'cookies'
@@ -97,6 +99,7 @@ export interface SubView {
 }
 
 export const SUBS = {
+  tenantManagement: { k: 'tenant-management', t: '租户管理' },
   cancellationOrders: { k: 'cancellation-orders', t: '注销前工单处理' },
   partsInquiry: { k: 'orders', t: '配件询价', orderType: 'partsInquiry' },
   bind: { k: 'bind', t: '绑定设备' },

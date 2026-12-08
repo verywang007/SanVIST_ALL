@@ -1,4 +1,3 @@
-import DataExport from '@/components/DataExport';
 import { buildTimeline } from '@/flows/cancellation';
 import { formatDateTime, type CancelRecord } from '@/mock/cancellation';
 
@@ -49,10 +48,9 @@ export function DetailScreen({
           <p>
             {record.source === 'MANUAL' ? '客服代为申请。' : ''}
             冷静期内可下载数据或撤销注销，正常业务访问暂停。
-            冷静期内可下载数据，<strong className="cooling-deadline-inline">结束后数据将匿名化处理且不可恢复</strong>。
+            <strong className="cooling-deadline-inline">结束后数据将匿名化处理且不可恢复</strong>。
           </p>
         </div>
-        <DataExport />
         <Timeline record={record} />
         <div className="detail-card">
           <div className="detail-head">申请详情</div>

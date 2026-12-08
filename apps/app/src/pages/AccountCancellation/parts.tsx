@@ -3,6 +3,8 @@ import { BottomSheet, SheetBody } from '@/components/BottomSheet/BottomSheet';
 import { useState } from 'react';
 import { ChevronLeft } from '@/components/icons';
 import { groupTenants, TENANT_KIND_LABEL, type AccountTenant } from './data';
+import { useMineOptional } from '../Mine/MineContext';
+import type { DialogSpec } from '../Mine/data';
 
 /* 注销申请页内复用的小组件 */
 
@@ -27,6 +29,7 @@ export const Header = ({
 export interface AlertSpec {
   title: string;
   message: string;
+  messageAlign?: 'left';
   cancel?: string;
   ok?: string;
   /** 确认按钮用红字 */
@@ -41,7 +44,7 @@ export const Alert = ({ data, onClose }: { data: AlertSpec | null; onClose: () =
     <div className="alert-wrap">
       <div className="alert">
         <div className="alert-t">{data.title}</div>
-        <p className="alert-m">{data.message}</p>
+        <p className="alert-m" style={{ textAlign: data.messageAlign }}>{data.message}</p>
         <div className="alert-btns">
           <button
             className="alert-btn"
@@ -72,14 +75,14 @@ const TENANT_GROUPS = [
     title: '个体租户',
     badge: '随账号注销',
     tone: 'danger',
-    desc: '账号默认拥有。',
+    desc: '账号默认拥有，租户内数据将按规则删除或匿名化。',
   },
   {
     key: 'created',
     title: '创建的租户',
     badge: '随账号注销',
     tone: 'danger',
-    desc: '提交注销申请后，其他成员无法继续访问',
+    desc: '注销后租户下的其他成员也将无法继续访问。可以在「设置-租户管理」中将租户转让给其他人。',
   },
   {
     key: 'joined',
@@ -91,8 +94,12 @@ const TENANT_GROUPS = [
 ] as const;
 
 /** 注销后各租户的处理方式 */
-export function TenantImpact({ tenants }: { tenants: AccountTenant[] }) {
+export function TenantImpact({ tenants, allowTransfer = true, showMetadata = true, showTreatment = false }: { tenants: AccountTenant[]; allowTransfer?: boolean; showMetadata?: boolean; showTreatment?: boolean }) {
+  const mine = useMineOptional();
+  const [dialog, setDialog] = useState<AlertSpec | null>(null);
+  const confirm = mine?.confirm ?? ((spec: DialogSpec) => setDialog({ title: spec.t, message: spec.m, messageAlign: spec.messageAlign, cancel: spec.cancel, ok: spec.ok, onOk: spec.onOk }));
   const groups = groupTenants(tenants);
+  const [transferred, setTransferred] = useState<string[]>([]);
   const [owners, setOwners] = useState<Record<string, string>>({});
   const [overlayRoot, setOverlayRoot] = useState<Element | null>(null);
   const [editing, setEditing] = useState<string | null>(null);
@@ -107,39 +114,38 @@ export function TenantImpact({ tenants }: { tenants: AccountTenant[] }) {
   const filteredCandidates = candidates.filter(u => `${u.name} ${u.phone}`.toLocaleLowerCase().includes(keyword));
   return (
     <section className="cancel-section">
-      <div className="cancel-section-title">
-        名下租户处理方式
-        <em>共 {tenants.length} 个</em>
-      </div>
       <div className="tenant-groups">
-        {TENANT_GROUPS.filter(g => g.key !== 'joined' || groups.joined.length > 0).map(g => (
+        {TENANT_GROUPS.filter(g => g.key !== 'joined' || groups.joined.length > 0 || transferred.length > 0).map(g => {
+          const groupTenants = g.key === 'created'
+            ? groups.created.filter(t => !transferred.includes(t.name))
+            : g.key === 'joined'
+              ? [...groups.joined, ...tenants.filter(t => transferred.includes(t.name)).map(t => ({ ...t, relation: 'joined' as const, role: '', meta: '受邀加入' }))]
+              : groups.personal;
+          return (
           <div className={"tenant-group" + (g.key === 'created' ? ' tenant-group-created' : '')} key={g.key}>
             <div className="tenant-group-hd">
               <strong>{g.title}</strong>
-              <span className={'tenant-badge is-' + g.tone}>{g.badge}</span>
+              {showTreatment && g.badge && <span className={'tenant-badge is-' + g.tone}>{g.badge}</span>}
             </div>
-            <p className={"tenant-group-desc" + (g.key === 'created' ? ' tenant-warning' : '')}>{g.desc}</p>
+            {showTreatment ? <p className="tenant-group-desc">{g.desc}</p> : g.key === 'personal' && <p className="tenant-group-desc">账号默认拥有。</p>}
             <ul className="tenant-list">
-              {groups[g.key].length === 0 && <li className="tenant-empty">您当前未创建企业或代理商租户</li>}
-              {groups[g.key].map(t => (
+              {groupTenants.length === 0 && g.key === 'created' && <li className="tenant-empty">您当前未创建企业或代理商租户</li>}
+              {groupTenants.map(t => (
                 <li className="tenant-item" key={t.name + t.kind}>
                   <span className={'tenant-kind is-' + t.kind}>{TENANT_KIND_LABEL[t.kind]}</span>
                   <div className="tenant-item-copy">
                     <div className="tenant-name-row"><strong>{t.name}</strong>
-                    {g.key === 'created' && <button type="button" className="tenant-transfer" onClick={e => { setOverlayRoot(e.currentTarget.closest('.cancel-app')); setDraft(owners[t.name] || ''); setOwnerSearch(''); setEditing(t.name); }}>{owners[t.name] ? '重新选择' : '转让租户'}</button>}</div>
-                    <span>
-                      {t.role}
-                      {t.meta ? '：' + t.meta : ''}
-                    </span>
-                    {owners[t.name] && <span className="tenant-new-owner">新租户负责人：{owners[t.name]}<button type="button" className="tenant-owner-delete" aria-label={'删除' + t.name + '的新负责人'} onClick={() => setOwners(current => { const next = { ...current }; delete next[t.name]; return next; })}><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="m9 9 6 6m0-6-6 6" stroke="white" strokeWidth="2" strokeLinecap="round"/></svg></button></span>}
+                    {allowTransfer && g.key === 'created' && <button type="button" className="tenant-transfer" onClick={e => { setOverlayRoot(e.currentTarget.closest('.cancel-app')); setDraft(owners[t.name] || ''); setOwnerSearch(''); setEditing(t.name); }}>{owners[t.name] ? '重新选择' : '转让租户'}</button>}</div>
+                    {showMetadata && (t.role || t.meta) && <span>{t.role}{t.role && t.meta ? '：' : ''}{t.meta}</span>}
                   </div>
                 </li>
               ))}
             </ul>
           </div>
-        ))}
+          );
+        })}
       </div>
-      {overlayRoot && createPortal(<div className="tenant-transfer-overlay" data-open={editing !== null}><BottomSheet open={editing !== null} onClose={() => setEditing(null)} title="选择新租户负责人">
+      {allowTransfer && overlayRoot && createPortal(<div className="tenant-transfer-overlay" data-open={editing !== null}><BottomSheet open={editing !== null} onClose={() => setEditing(null)} title="选择新租户负责人">
         <SheetBody>
           <p className="tenant-picker-note">{editing} · 请选择一名成员</p>
           <input className="tenant-owner-search" type="search" value={ownerSearch} onChange={e => setOwnerSearch(e.target.value)} placeholder="搜索成员姓名或手机号" aria-label="搜索新租户负责人" />
@@ -153,9 +159,16 @@ export function TenantImpact({ tenants }: { tenants: AccountTenant[] }) {
               </button>;
             })}
           </div>
-          <button type="button" className="cancel-btn" disabled={!draft} onClick={() => { if (editing) setOwners(current => ({ ...current, [editing]: draft })); setEditing(null); }}>确认选择</button>
+          <button type="button" className="cancel-btn" disabled={!draft} onClick={() => {
+            if (!editing) return;
+            const tenantName = editing;
+            const newOwner = draft;
+            setEditing(null);
+            confirm({ t: '是否确认转让？', messageAlign: 'left', m: '租户负责人转让后，新负责人将成为该租户的所有者，您将只会是该租户内的受邀用户。确认后您需要重新登录应用。', cancel: '取消', ok: '确认', onOk: () => { setOwners(current => ({ ...current, [tenantName]: newOwner })); setTransferred(current => current.includes(tenantName) ? current : [...current, tenantName]); } });
+          }}>确认选择</button>
         </SheetBody>
       </BottomSheet></div>, overlayRoot)}
+      {!mine && <Alert data={dialog} onClose={() => setDialog(null)} />}
     </section>
   );
 }

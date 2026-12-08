@@ -14,7 +14,7 @@ export interface Scenario {
 }
 
 export const SCENARIOS: Scenario[] = [
-  { group: '账号注销', title: '注销前工单处理', to: withQuery(PATHS.mine, { view: 'cancellationOrders' }), note: '注销前置条件检查：五类工单待处理数量、取消工单及继续申请；右上角可重放待处理流程' },
+  { group: '账号注销', title: '注销申请', to: withQuery(PATHS.cancellation, { reset: '1', skipOrders: '1' }), note: '注销前工单已处理完成后进入注销申请流程' },
   { group: '我的与设置', title: '设置', to: withQuery(PATHS.mine, { view: 'setting' }), note: '我 → 右上角设置' },
   { group: '我的与设置', title: '个人信息', to: withQuery(PATHS.mine, { view: 'profile' }), note: '我 → 头像 / 昵称' },
   { group: '隐私与协议', title: '隐私设置', to: withQuery(PATHS.mine, { view: 'privacySettings' }), note: '我 → 设置 → 隐私设置' },

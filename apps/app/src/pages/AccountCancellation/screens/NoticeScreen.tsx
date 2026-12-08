@@ -1,3 +1,4 @@
+import { COUNTRIES } from '@/data/countries';
 import {matchesAccountPhone} from '@/services/cancellationPhone';
 import type { Dispatch, SetStateAction } from 'react';
 import { ACCOUNT_TENANTS, groupTenants, TENANT_DEMO_CODE, type ApplyForm } from '../data';
@@ -16,7 +17,7 @@ interface Props {
 export function NoticeScreen({ form, setForm, onNext }: Props) {
   const toast = useToast();
   const [seconds, startTimer] = useResendTimer(60);
-  const phoneReady = matchesAccountPhone(form.phone);
+  const phoneReady = form.dial === '86' && matchesAccountPhone(form.phone);
   const phoneMismatch = form.phone.length === 11 && !phoneReady;
   const sendCode = () => {
     if (!phoneReady || seconds) return;
@@ -43,7 +44,7 @@ export function NoticeScreen({ form, setForm, onNext }: Props) {
           </p>
         </div>
 
-        <TenantImpact tenants={tenants} />
+        <TenantImpact tenants={tenants} allowTransfer={false} showMetadata={false} showTreatment />
 
         <section className="cancel-section">
           <div className="cancel-section-title">其他影响</div>
@@ -67,6 +68,10 @@ export function NoticeScreen({ form, setForm, onNext }: Props) {
           <div className="tenant-verify-card">
             <div className="tenant-verify-row">
               <label>手机号</label>
+              <div className="tenant-verify-dial"><span aria-hidden="true">+{form.dial} ▾</span>
+              <select aria-label="国家或地区区号" value={form.dial} onChange={e => setForm(f => ({ ...f, dial: e.target.value, tenantCode: '' }))}>
+                {[...new Set(COUNTRIES.map(country => country.dial))].map(dial => <option key={dial} value={dial}>+{dial} {COUNTRIES.filter(country => country.dial === dial).map(country => country.name).join(' / ')}</option>)}
+              </select></div>
               <input className="tenant-verify-input" type="tel" inputMode="numeric" maxLength={11}
                 value={form.phone} placeholder="请输入当前账户绑定的手机号" aria-invalid={phoneMismatch} aria-describedby={phoneMismatch?'cancellation-phone-error':undefined}
                 onChange={e => setForm(f => ({ ...f, phone: e.target.value.replace(/\D/g, '').slice(0, 11), tenantCode: '' }))} />

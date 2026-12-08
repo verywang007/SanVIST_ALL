@@ -52,7 +52,7 @@ export default function AccountCancellationPage() {
     );
   };
 
-  if (pendingOrders().length && (!state || state === 'NORMAL')) return <Navigate to={withQuery(PATHS.mine, { view: 'cancellationOrders' })} replace />;
+  if (pendingOrders().length && (!state || state === 'NORMAL') && params.get('skipOrders') !== '1') return <Navigate to={withQuery(PATHS.mine, { view: 'cancellationOrders' })} replace />;
 
   return (
     <PackingDemoContext.Provider value={{state:packingState,completedAt,setState:setPackingState}}><DeviceFrame

@@ -56,8 +56,8 @@ export default function DataExport({admin=false,user,ticket}:{admin?:boolean;use
      return <li className="tenant-export-entry" key={tenant.id}>
       <div className="tenant-item">
        <span className={'tenant-kind is-'+kind}>{kind==='personal'?'个体':kind==='agent'?'代理商':'企业'}</span>
-       <div className="tenant-item-copy"><strong title={tenant.name}>{tenant.name}</strong><span>{tenant.role}{tenant.meta?' · '+tenant.meta:''}{latest?.final?' · 最终数据包':''}</span></div>
-       <button className="export-text-action" disabled={busy||pending||!enabled} onClick={()=>pack(tenant.id,tenant.name,latest?.status==='PARTIAL')}>{tenant.relation==='joined'?'不可下载':!tenant.available?'暂无数据':expired?'已到期':pending?'打包中':demo?.state==='FAILED'?'重新打包':latest?.status==='PARTIAL'?'重试打包':latest?'重新打包':'打包数据'}</button>
+       <div className="tenant-item-copy"><strong title={tenant.name}>{tenant.name}</strong>{latest?.final&&<span>最终数据包</span>}</div>
+       {(tenant.relation==='joined'||!tenant.available||expired||pending||demo?.state==='FAILED'||latest)&&<button className="export-text-action" disabled={busy||pending||!enabled} onClick={()=>pack(tenant.id,tenant.name,latest?.status==='PARTIAL')}>{tenant.relation==='joined'?'不可下载':!tenant.available?'暂无数据':expired?'已到期':pending?'打包中':demo?.state==='FAILED'?'重新打包':latest?.status==='PARTIAL'?'重试打包':latest?'重新打包':''}</button>}
       </div>
       {demo?.state==='FAILED'&&<div className="export-row-footer"><span className="export-failed">打包失败</span></div>}
       {demo?.state==='READY'&&<div className="export-row-footer"><span>打包完成 · {demo.completedAt&&new Date(demo.completedAt).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false})}</span><button className="export-text-action export-download" onClick={()=>{const job=tenant.jobs.at(-1);if(job&&['READY','PARTIAL'].includes(job.status))void run('download',{id:job.id});else toast('当前为打包完成演示，暂无实际数据包');}}>下载数据包</button></div>}

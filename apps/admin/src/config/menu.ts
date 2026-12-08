@@ -193,9 +193,13 @@ for (const config of PRIVACY_WORKFLOWS) {
 MENU.push({
   name: '审计管理',
   children: [
-    { name: '操作审计', children: [leaf('操作审计配置'), leaf('操作审计查询'), leaf('操作日志', '/audit/operation-log')] },
+    { name: '操作审计', children: [leaf('操作审计配置'), leaf('操作审计查询')] },
     { name: '数据审计', children: leaves('数据审计配置', '数据审计查询') },
-    { name: '单据审计', children: leaves('单据审计配置', '单据审计查询', '单据审计日志') },
+    {
+      name: '单据审计',
+      children: leaves('单据审计配置', '单据审计查询', '单据审计日志'),
+    },
+    leaf('操作日志', '/audit/operation-log'),
   ],
 });
 

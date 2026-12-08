@@ -51,6 +51,7 @@ export const TENANT_DEMO_CODE = getDemoCredentials().code;
 export interface ApplyForm {
   /** 验证手机 */
   phone: string;
+  dial: string;
   email: string;
   tenantCode: string;
   /** 注销原因（选填） */
@@ -59,6 +60,7 @@ export interface ApplyForm {
 
 export const EMPTY_FORM: ApplyForm = {
   phone: '',
+  dial: '86',
   email: '',
   tenantCode: '',
   desc: '',
