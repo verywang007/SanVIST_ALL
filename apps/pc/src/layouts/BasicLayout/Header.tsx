@@ -96,10 +96,25 @@ export default function Header({ collapsed }: Props) {
   };
 
   const tenantMenu: MenuProps = {
-    items: TENANT_LIST.map((t) => ({ key: t.name, label: `${t.name}（${t.type}）` })),
+    items: [
+      ...TENANT_LIST.map((t) => ({ key: t.name, label: `${t.name}（${t.type}）` })),
+      { key: 'demo-tenant-cancelling', label: '测试租户（注销中）' },
+      { key: 'demo-tenant-cancelled', label: '测试租户（已注销）' },
+    ],
     selectable: true,
     selectedKeys: [CURRENT_TENANT.name],
     onClick: ({ key }) => {
+      if (key === 'demo-tenant-cancelling' || key === 'demo-tenant-cancelled') {
+        const cancelling = key === 'demo-tenant-cancelling';
+        modal.info({
+          title: cancelling ? '租户注销中' : '租户已注销',
+          content: cancelling
+            ? '您当前加入的租户提交注销申请，暂不可访问。选择其他租户继续使用。'
+            : '您当前加入的租户已注销，请选择其他租户后继续使用。',
+          okText: '关闭',
+        });
+        return;
+      }
       const tenant = TENANT_LIST.find((item) => item.name === key);
       if (!tenant || tenant === CURRENT_TENANT) return;
       try { switchTenant(tenant.id); } catch { return; }

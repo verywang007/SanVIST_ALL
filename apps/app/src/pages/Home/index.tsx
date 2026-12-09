@@ -62,8 +62,8 @@ export default function HomePage() {
       <Home key={`${avatarScene}-${replay}`} />
       {!switchingTenant && (tenantCancelled || tenantPrompt) && <div className="tenant-cancel-mask">
         <section className="tenant-cancel-dialog" role="alertdialog" aria-modal="true" aria-labelledby="tenant-cancel-title" aria-describedby="tenant-cancel-message">
-          <h2 id="tenant-cancel-title">{tenantPrompt === 'cooling' ? '企业租户注销中' : '企业租户已注销'}</h2>
-          <p id="tenant-cancel-message">{tenantPrompt === 'cooling' ? '您当前加入的企业租户提交注销申请，暂不可访问。请切换租户后继续使用。' : '您当前加入的企业租户已注销，请切换租户后继续使用。'}</p>
+          <h2 id="tenant-cancel-title">{tenantPrompt === 'cooling' ? '租户注销中' : '租户已注销'}</h2>
+          <p id="tenant-cancel-message">{tenantPrompt === 'cooling' ? '您当前加入的租户提交注销申请，暂不可访问。选择其他租户继续使用。' : '您当前加入的租户已注销，请选择其他租户后继续使用。'}</p>
           <button autoFocus onClick={() => { setSwitchError(''); setSwitchingTenant(true); }}>切换租户</button>
         </section>
       </div>}
