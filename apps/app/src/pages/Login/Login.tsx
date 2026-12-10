@@ -50,7 +50,7 @@ export function Login({ locked = false }: LoginProps = {}) {
   const [country, setCountry] = useState<Country>(COUNTRIES[0]);
   const [phone, setPhone] = useState(getDemoCredentials().account);
   const [code, setCode] = useState(getDemoCredentials().code);
-  const [sentCode, setSentCode] = useState<string | null>(null);
+  const [, setSentCode] = useState<string | null>(null);
   const [seconds, startTimer, resetTimer] = useResendTimer(60);
   const [account, setAccount] = useState(getDemoCredentials().account);
   const [password, setPassword] = useState(getDemoCredentials().password);
@@ -66,10 +66,7 @@ export function Login({ locked = false }: LoginProps = {}) {
 
   const phoneInput = useRef<HTMLInputElement>(null);
   const bothAgreed = agreeService && agreePrivacy;
-  const phoneOk = (() => {
-    const v = digits(phone);
-    return country.dial === '86' ? v.length === 11 && /^1/.test(v) : v.length >= 5;
-  })();
+  const phoneOk = true;
 
   /* 锁定模式下：账号/密码 Tab 禁用，强制停留在手机号 Tab。
      原因：cookie 未完成前不允许账号密码登录（需求约束）。 */
@@ -146,8 +143,6 @@ export function Login({ locked = false }: LoginProps = {}) {
   const fieldError = (): string | null => {
     if (tab === 'phone') {
       if (!phoneOk) return '请输入正确的手机号码';
-      if (code.length !== 6) return '请输入 6 位验证码';
-      if (code !== (sentCode || getDemoCredentials().code)) return '验证码不正确';
       return null;
     }
     if (!account.trim()) return '请输入账号';

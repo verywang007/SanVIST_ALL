@@ -3,8 +3,8 @@
 本文件说明怎么定位页面、怎么改常见内容，供 Claude 和团队成员共用。完整规范见 `docs/CONVENTIONS.md`。
 
 - 技术栈：React 18 + TypeScript + Ant Design 5 + React Router 6（HashRouter）+ Vite
-- 数据全部是本地 mock，页面只通过 `src/services/` 取数
-- 启动：`npm run dev`（http://localhost:5173）；检查：`npm run typecheck`、`npm run lint`；构建：`npm run build`
+- 页面只通过 `src/services/` 取数；业务数据由本端 `mock/` 服务持久化，外观偏好使用 localStorage
+- 启动：`npm run dev`（http://127.0.0.1:5183）；检查：`npm run typecheck`、`npm run lint`；构建：`npm run build`
 - 界面文案保留原型原文（中文）；回复使用中文
 
 ## 1. 按菜单找页面
@@ -101,7 +101,7 @@
 ## 5. 改完后检查
 
 1. 运行 `npm run typecheck` 和 `npm run lint`。
-2. 浏览器打开 `http://localhost:5173/#/<路由>` 查看效果，路由即第 1 节中的目录路径，如 `#/customer/account`。
+2. 浏览器打开 `http://127.0.0.1:5183/#/<路由>` 查看效果，路由即第 1 节中的目录路径，如 `#/customer/account`。
 3. 移动或重命名文件后，检查 `.css` 的 import 路径：CSS Modules 的类型声明是通配的，tsc 发现不了这类错误，只会在浏览器里报错。
 
 ## 6. 容易踩的坑

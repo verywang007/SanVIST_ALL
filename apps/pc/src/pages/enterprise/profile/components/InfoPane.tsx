@@ -9,7 +9,7 @@ import {
   updateProfile,
   useProfile,
 } from '@/services/common/account';
-import { EMAIL_RE, PHONE_RE } from '../constants';
+import { EMAIL_RE } from '../constants';
 import PromptModal, { type PromptOptions } from './PromptModal';
 import styles from '../index.module.css';
 
@@ -40,7 +40,6 @@ export default function InfoPane() {
             desc: '本地演示：直接填写新的手机号即可。',
             placeholder: '请输入新手机号',
             onOk: (v) => {
-              if (!PHONE_RE.test(v)) return '手机号格式不正确';
               updateProfile({ phone: maskPhone(v) });
               message.success('换绑成功');
             },

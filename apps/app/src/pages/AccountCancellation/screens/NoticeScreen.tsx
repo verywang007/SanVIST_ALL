@@ -1,7 +1,6 @@
 import { COUNTRIES } from '@/data/countries';
-import {matchesAccountPhone} from '@/services/cancellationPhone';
 import type { Dispatch, SetStateAction } from 'react';
-import { ACCOUNT_TENANTS, groupTenants, TENANT_DEMO_CODE, type ApplyForm } from '../data';
+import { ACCOUNT_TENANTS, groupTenants, type ApplyForm } from '../data';
 import { Ico } from '../icons';
 import { TenantImpact } from '../parts';
 import { useResendTimer } from '@/hooks/useResendTimer';
@@ -17,15 +16,15 @@ interface Props {
 export function NoticeScreen({ form, setForm, onNext }: Props) {
   const toast = useToast();
   const [seconds, startTimer] = useResendTimer(60);
-  const phoneReady = form.dial === '86' && matchesAccountPhone(form.phone);
-  const phoneMismatch = form.phone.length === 11 && !phoneReady;
+  const phoneReady = true;
+  const phoneMismatch = false;
   const sendCode = () => {
     if (!phoneReady || seconds) return;
     startTimer();
     setForm(f => ({ ...f, tenantCode: '' }));
     toast('验证码已发送');
   };
-  const valid = phoneReady && form.tenantCode === TENANT_DEMO_CODE;
+  const valid = true;
   const tenants = ACCOUNT_TENANTS;
   const groups = groupTenants(tenants);
   const removed = groups.personal.length + groups.created.length;
@@ -86,7 +85,6 @@ export function NoticeScreen({ form, setForm, onNext }: Props) {
                 {seconds ? seconds + 's 后重发' : '获取验证码'}
               </button>
             </div>
-            {form.tenantCode.length === 6 && form.tenantCode !== TENANT_DEMO_CODE && <div className="tenant-verify-error">验证码不正确</div>}
           </div>
           <textarea
             className="reason-note"

@@ -1,29 +1,29 @@
-# MySANY 管理平台（后管）前端原型
+# ADMIN 后管独立原型
 
-后管功能的高保真交互原型，与 PRD / 方案文档一起维护，供产品评审和研发对照实现。
+React 18、TypeScript、Ant Design 5、Vite、Hash 路由。页面与数据独立维护，不与其他端同步。
 
-- 技术栈：React 18 + TypeScript + Ant Design 5 + React Router 6 + Vite
-- 数据：全部为本地 mock（`src/mock`），页面通过 `src/services` 取数，不依赖后端
+## 运行与检查
 
-## 快速开始
+需要 Node.js 24，在本目录执行：
 
-需要 Node.js 18 及以上版本。
-
-```bash
-npm install      # 首次安装依赖
-npm run dev      # 启动开发服务器，浏览器打开 http://localhost:5173
+```sh
+npm ci             # 首次安装
+npm run dev        # 页面 5183，本端数据服务 5193
+npm run build      # 构建
+npm run typecheck  # 类型检查
+npm run lint       # 静态检查
 ```
 
-修改代码并保存后，浏览器会自动刷新。
+访问 http://127.0.0.1:5183 。根目录执行 `npm run dev` 可通过统一工作台同时展示三端。
 
-| 命令 | 说明 |
-|---|---|
-| `npm run dev` | 本地开发 |
-| `npm run build` | 类型检查并打包到 `dist/` |
-| `npm run preview` | 本地预览打包结果 |
-| `npm run typecheck` | 仅类型检查 |
-| `npm run lint` | ESLint 检查 |
-| `npm run format` | Prettier 格式化 |
+## 数据与文件定位
+
+页面在 `src/pages/`，页面通过 `src/services/` 访问数据；`src/mock/` 是前端样本，`mock/` 是本端服务、业务校验与种子数据。
+
+业务数据持久化在 `mock/data/runtime/prototype.sqlite`，快照在 `mock/data/snapshots/`；外观偏好等仍使用浏览器 localStorage。清空 localStorage 不会清除数据库。运行数据、`node_modules/`、`dist/` 不作为日常源码搜索范围。
+
+按需求只读取相关页面和规格。通用约定见 [docs/CONVENTIONS.md](docs/CONVENTIONS.md)。
+
 
 ## 页面清单
 
@@ -46,7 +46,7 @@ npm run dev      # 启动开发服务器，浏览器打开 http://localhost:5173
 
 其余菜单保留在侧栏中，点击后显示「建设中」。
 
-**场景目录**：打开 `http://localhost:5173/#/directory`（工作台右上角也有入口），可以按「功能」或「角色」分组查看全部页面，点击卡片直达。分类在 `src/config/directory.ts` 中维护。
+**场景目录**：打开 `http://127.0.0.1:5183/#/directory`（工作台右上角也有入口），可以按「功能」或「角色」分组查看全部页面，点击卡片直达。分类在 `src/config/directory.ts` 中维护。
 
 ## 目录与规范
 

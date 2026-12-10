@@ -50,10 +50,10 @@ export function Mine({ dismissedCancelledTenant, setDismissedCancelledTenant }: 
   const toast = useToast();
   const [params] = useSearchParams();
 
-  const [accs, updateAccounts] = useState(()=>{const profile=sharedRead<{name:string}>('pc.profile',{name:ACCOUNTS[0].name});return ACCOUNTS.map((a,i)=>i===0?{...a,name:profile.name}:a);});
+  const [accs, updateAccounts] = useState(()=>{const profile=sharedRead<{name:string}>('mysany.profile',{name:ACCOUNTS[0].name});return ACCOUNTS.map((a,i)=>i===0?{...a,name:profile.name}:a);});
   const setAccs=(next: typeof ACCOUNTS | ((previous:typeof ACCOUNTS)=>typeof ACCOUNTS))=>{const value=typeof next==='function'?next(accs):next;sharedAction('profile.update',{name:value[0].name});updateAccounts(value);};
   const [accId, setAccId] = useState('a1');
-  const [profile, updateProfile] = useState<Profile>(()=>({...sharedRead('mysany.mineProfile.'+(sharedContext().user||'demo-user'),PROFILE_INIT),...(()=>{const user=sharedRead<{phone:string;email:string}>('pc.profile',{phone:PROFILE_INIT.phone,email:PROFILE_INIT.email});return{phone:user.phone,email:user.email};})()}));
+  const [profile, updateProfile] = useState<Profile>(()=>({...sharedRead('mysany.mineProfile.'+(sharedContext().user||'demo-user'),PROFILE_INIT),...(()=>{const user=sharedRead<{phone:string;email:string}>('mysany.profile',{phone:PROFILE_INIT.phone,email:PROFILE_INIT.email});return{phone:user.phone,email:user.email};})()}));
   const setProfile=(next: Profile | ((previous:Profile)=>Profile))=>{const value=typeof next==='function'?next(profile):next;sharedWrite('mysany.mineProfile.'+(sharedContext().user||'demo-user'),value);updateProfile(value);};
   const [settings, setSettings] = useState<Settings>(() => {
     const cookies = readConsentChoices();

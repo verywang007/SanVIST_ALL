@@ -55,7 +55,7 @@ test("旧同步页面适配器：新增、字段修改、数组替换、Map 保�
     const source = readFileSync(
       new URL("../../apps/admin/src/unified/shared.ts", import.meta.url),
       "utf8",
-    ).replace("http://127.0.0.1:5180", "http://127.0.0.1:15881");
+    ).replace("http://127.0.0.1:5193", "http://127.0.0.1:15881");
     const { code } = await transform(source, { loader: "ts", format: "esm" });
     const adapter = await import(
       "data:text/javascript;base64," + Buffer.from(code).toString("base64")
@@ -90,7 +90,7 @@ test("旧同步页面适配器：新增、字段修改、数组替换、Map 保�
     async function service(app, file) {
       const src = fileURLToPath(new URL('../../apps/'+app+'/src/', import.meta.url));
       const result = await build({entryPoints:[src+file],bundle:true,format:'esm',platform:'browser',write:false,alias:{'@':src}});
-      const code=result.outputFiles[0].text.replaceAll('http://127.0.0.1:5180','http://127.0.0.1:15881');
+      const code=result.outputFiles[0].text.replace(/http:\/\/127\.0\.0\.1:519[1-3]/g,'http://127.0.0.1:15881');
       const output=join(dir,app+'-'+file.replaceAll('/','-')+'.mjs');writeFileSync(output,code);return import(pathToFileURL(output).href);
     }
     const devices=await service('pc','services/device/devices.ts');const deviceRows=devices.listDevices();deviceRows[0].alias='原PC页面变更';devices.saveDevices(deviceRows);assert.equal((await read('ms_devices'))[0].alias,'原PC页面变更');

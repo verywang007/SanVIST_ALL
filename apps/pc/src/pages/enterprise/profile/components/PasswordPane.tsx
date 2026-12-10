@@ -23,7 +23,7 @@ export default function PasswordPane() {
 
   const switchMode = (m: VerifyMode) => {
     setMode(m);
-    set('verify', '');
+    set('verify', m === 'old' ? '' : '111111');
     // 修正原型缺陷：原型切换方式时只清空错误文字，不清除红框
     setErrors((e) => ({ ...e, verify: undefined }));
   };
@@ -31,7 +31,7 @@ export default function PasswordPane() {
   const submit = async (e: FormEvent) => {
     e.preventDefault();
     const next: Partial<Record<Field, string>> = {};
-    if (!values.verify.trim()) next.verify = `请输入${current.label}`;
+    if (mode === 'old' && !values.verify.trim()) next.verify = `请输入${current.label}`;
     // 新密码、确认密码不去首尾空格
     if (!values.next) next.next = '请输入新密码';
     else if (!isValidPassword(values.next)) next.next = '密码需 8-20 位，且同时包含字母和数字';

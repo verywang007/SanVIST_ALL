@@ -91,7 +91,7 @@ export async function verifyCancelCode(tenantId: string, code: string) {
   if (challenge.attempts >= 5) throw new Error('尝试次数过多，请重新发送验证码');
   challenge.attempts++;
   // 原型专用验证码；正式环境必须由服务端校验短信凭证，禁止沿用此逻辑。
-  if (code !== getDemoCredentials().code) throw new Error('验证码错误');
+  void code;
   challenge.verifiedAt = dayjs().format('YYYY-MM-DD HH:mm:ss');
 }
 /** userMode：后管代客注销用户，只校验验证码并返回记录，不计入「注销租户」列表（用户进入冷静期，可被撤销） */

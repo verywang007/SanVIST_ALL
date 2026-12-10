@@ -1,33 +1,32 @@
-# MySANY PC 端（客户门户）前端原型
+# PC 客户门户独立原型
 
-PC 端客户门户的高保真交互原型，与 PRD / 页面规格一起维护，供产品评审和研发对照实现。由旧版多个独立 HTML 原型（`sanvist-github/Mysany-pc`）迁移而来，规范与 `sany-admin` 保持一致。
+React 18、TypeScript、Ant Design 5、Vite、Hash 路由。页面与数据独立维护，不与其他端同步。
 
-- 技术栈：React 18 + TypeScript + Ant Design 5 + React Router 6（HashRouter）+ Vite
-- 数据：全部为本地 mock（`src/mock`），页面通过 `src/services` 取数，不依赖后端；演示中的修改保存在浏览器 localStorage
+## 运行与检查
 
-## 直接查看（不需要安装）
+需要 Node.js 24，在本目录执行：
 
-双击 `dist/index.html` 即可打开（单文件打包，代码和图片都已内联；登录页字体在 `dist/static/fonts`，与 `index.html` 放在一起）。
-
-演示账号已预填：**admin / 123**。
-
-## 本地开发
-
-需要 Node.js 18 及以上版本。
-
-```bash
-npm install      # 首次安装依赖
-npm run dev      # 启动开发服务器，浏览器打开 http://localhost:5174
+```sh
+npm ci             # 首次安装
+npm run dev        # 页面 5182，本端数据服务 5192
+npm run build      # 构建
+npm run typecheck  # 类型检查
+npm run lint       # 静态检查
 ```
 
-| 命令 | 说明 |
-|---|---|
-| `npm run dev` | 本地开发，保存后自动刷新 |
-| `npm run build` | 类型检查并打包到 `dist/`（改完代码要重新执行，`dist/index.html` 才会更新） |
-| `npm run preview` | 本地预览打包结果 |
-| `npm run typecheck` | 仅类型检查 |
-| `npm run lint` | ESLint 检查 |
-| `npm run format` | Prettier 格式化 |
+访问 http://127.0.0.1:5182 。根目录执行 `npm run dev` 可通过统一工作台同时展示三端。
+
+## 数据与文件定位
+
+页面在 `src/pages/`，页面通过 `src/services/` 访问数据；`src/mock/` 是前端样本，`mock/` 是本端服务、业务校验与种子数据。
+
+业务数据持久化在 `mock/data/runtime/prototype.sqlite`，快照在 `mock/data/snapshots/`；外观偏好等仍使用浏览器 localStorage。清空 localStorage 不会清除数据库。运行数据、`node_modules/`、`dist/` 不作为日常源码搜索范围。
+
+按需求只读取相关页面和规格。通用约定见 [docs/CONVENTIONS.md](docs/CONVENTIONS.md)。
+
+## 构建预览
+
+`dist/index.html` 支持单文件静态展示；需要登录、保存和数据导出等交互时，应通过 `npm run dev` 启动本端服务。
 
 ## 页面清单
 
@@ -56,13 +55,10 @@ npm run dev      # 启动开发服务器，浏览器打开 http://localhost:5174
 
 ## 目录与规范
 
-目录结构、新增页面的步骤、通用组件和编码约定见 [docs/CONVENTIONS.md](docs/CONVENTIONS.md)；按菜单定位和修改页面见 [CLAUDE.md](CLAUDE.md)。
+目录结构、新增页面的步骤、通用组件和编码约定见 [docs/CONVENTIONS.md](docs/CONVENTIONS.md)。
 
 页面规格（[docs/page-specs/](docs/page-specs/)）是从旧版 HTML 原型逐页提取的，记录了字段、文案、交互规则和原型缺陷，是迁移的验收依据。
 
-## 本地存储
-
-演示数据和偏好保存在浏览器 localStorage，键名沿用旧版原型，集中定义在 `src/utils/storage.ts`。想恢复初始数据，在浏览器开发者工具中清除本站的 localStorage 即可。
 
 ## 对接真实接口
 

@@ -221,3 +221,6 @@ header .demo-tool-entry:hover,header .demo-tool-entry.active{background:#29384d;
 .demo-advanced{margin-top:24px;}
 .demo-advanced>summary{cursor:pointer;color:#526276;padding:12px 0;}
 .demo-advanced[open]>summary{margin-bottom:8px;}
+#frames.all { display:grid;grid-template-columns:414px minmax(600px,1fr) minmax(600px,1fr);overflow:auto; }
+#frames .frame[hidden] { display:none; }
+#frames .frame { min-width:0; }

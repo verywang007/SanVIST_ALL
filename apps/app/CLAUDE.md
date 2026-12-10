@@ -16,7 +16,7 @@
 | 页面 | 路由 | 主要文件 | 说明 |
 |---|---|---|---|
 | 场景目录 | `#/` | `pages/Directory/index.tsx` | 列出路由表 + `router/scenarios.ts` 中的分支直达链接 |
-| 登录 | `#/login` | `pages/Login/Login.tsx`（531 行）、`Login.css`（648 行） | 入口 `index.tsx`：无 Cookie 授权时 `Login locked` + 弹出 `CookieSheet`；国家选择 `CountrySheet.tsx`；图标 `icons.tsx` |
+| 登录 | `#/login` | `pages/Login/Login.tsx`（531 行）、`Login.css`（648 行） | 入口 `index.tsx`：直接展示登录表单；国家选择 `CountrySheet.tsx`；图标 `icons.tsx` |
 | 首页 | `#/home` | `pages/Home/HomeScreen.tsx`（399 行）、`Home.css`（1133 行） | 入口 `index.tsx`（`?from=login`、`?cancelState=`）；应用宫格 `AppGrid.tsx`；图表数据 `data.ts`；注销状态弹窗 `CancelLoginPrompt.tsx` |
 | 我的 | `#/mine?view=` | `pages/Mine/Mine.tsx`（视图栈）、`MineHome.tsx`（主页） | 二级页分发 `SubPage.tsx`；视图在 `views/`：`SettingsView`（设置）、`CookieViews`（Cookie 设置）、`ProfileView`（个人信息）、`ServiceViews`（帮助 / FAQ 等）；静态数据 `data.ts`；共享状态 `MineContext.tsx`；样式全部在 `styles/kit.css` |
 | 注销申请 | `#/account-cancellation` | `pages/AccountCancellation/AccountCancellation.tsx`（步骤编排） | 各步骤在 `screens/`：`NoticeScreen` 须知 → `CheckScreens` 检查 → `VerifyScreen` 验证 → `ConfirmScreen` 确认 → `ResultScreens` 结果 / 详情；弹层 `sheets.tsx`；演示参数 `index.tsx`（`?reset=1`、`?state=`、`?tenant=`、`?scenario=`） |
@@ -27,9 +27,8 @@
 
 | 内容 | 文件 | 被谁用 |
 |---|---|---|
-| Cookie 授权弹层（登录前） | `components/CookieSheet/CookieSheet.tsx` + `.css` | 登录页 |
-| Cookie 授权记录（读写 / 摘要文案） | `mock/cookieConsent.ts` | 登录页、我的 - Cookie 设置 |
-| Cookie 目录（各类 Cookie 明细） | `data/cookieCatalog.ts` | CookieSheet、我的 - Cookie 设置 |
+| Cookie 授权记录（读写 / 摘要文案） | `mock/cookieConsent.ts` | 我的 - Cookie 设置 |
+| Cookie 目录（各类 Cookie 明细） | `data/cookieCatalog.ts` | 我的 - Cookie 设置 |
 | 注销状态 → 界面 / 按钮 / 首页弹窗规则 | `flows/cancellation.ts`（377 行） | 注销申请、首页、设置页 |
 | 注销申请记录 | `mock/cancellation.ts` | 同上 |
 | 登录成功后去向 | `flows/login.ts` | 登录页 |
@@ -49,7 +48,7 @@
 - **改某页文案 / 交互**：只动页面索引里对应的 `.tsx`。
 - **改某页样式**：页面 `.css`（整份包在 `:where(.pg-xxx)` 里）；我的、注销、广告授权页先看 `styles/kit.css`。
 - **改“什么状态显示什么、点了去哪”**：`flows/` 下的规则或配置表（如 `STATUS_META`、`DETAIL_BUTTONS`、`homePrompt()`）。
-- **改 Cookie 分类或明细**：`data/cookieCatalog.ts`；分类卡片文案在 `CookieSheet.tsx` 和 `Mine/views/CookieViews.tsx` 各有一份，改文案时两处都要改。
+- **改 Cookie 分类或明细**：`data/cookieCatalog.ts`；分类卡片文案在 `Mine/views/CookieViews.tsx`。
 - **加演示切换项**：页面 `index.tsx` 里的 `<DemoBar>`。
 
 ## 新增页面

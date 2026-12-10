@@ -9,3 +9,6 @@ node_modules
 
 # Claude Code 本地目录（子代理工作树等）
 .claude/
+
+mock/data/runtime/
+mock/data/snapshots/

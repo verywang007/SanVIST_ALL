@@ -7,7 +7,7 @@ export default function DataExport({admin=false,user}:{admin?:boolean;user?:stri
  const [phone,setPhone]=useState('');const [email,setEmail]=useState('');const [contactLoaded,setContactLoaded]=useState(false);
  const refresh=useCallback(async()=>{try{const result=await exportRequest<ExportView>('view',{admin,user});setView(result);setError('');return result;}catch(e){setError((e as Error).message);}},[admin,user]);
  useEffect(()=>{let mounted=true;void refresh().then(result=>{if(result&&mounted){setPhone(result.contact.phone);setEmail(result.contact.email);setContactLoaded(true);}});const timer=setInterval(()=>{void refresh();},3000);return()=>{mounted=false;clearInterval(timer);};},[refresh]);
- const run=async(op:string,body:Record<string,unknown>={})=>{setBusy(true);setError('');try{const result=await exportRequest<{url?:string}>(op,{admin,user,...body});if(result?.url)window.open('http://127.0.0.1:5180'+result.url,'_blank','noopener');await refresh();}catch(e){setError((e as Error).message);}finally{setBusy(false);}};
+ const run=async(op:string,body:Record<string,unknown>={})=>{setBusy(true);setError('');try{const result=await exportRequest<{url?:string}>(op,{admin,user,...body});if(result?.url)window.open('http://127.0.0.1:5193'+result.url,'_blank','noopener');await refresh();}catch(e){setError((e as Error).message);}finally{setBusy(false);}};
  const pack=(tenantId:string,name:string,retryFailed=false)=>{if(window.confirm(`打包 ${name} 的结构化业务数据？包含设备保养、维修、费用、预警、考勤等已开通模块；不包含附件。打包不阻塞注销。`))void run('pack',{tenantId,retryFailed});};
  return <section className="data-export" aria-label="业务数据下载">
   <h2>{admin?'租户数据处理与交付':'业务数据下载'}</h2>

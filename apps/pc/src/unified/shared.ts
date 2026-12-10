@@ -1,5 +1,5 @@
 /** 本地原型兼容层：保留旧 service 的同步签名，写入成功后才返回；无静默离线成功。 */
-const api = 'http://127.0.0.1:5180';
+const api = 'http://127.0.0.1:5192';
 const client = 'pc';
 const session = crypto.randomUUID();
 let context: { tenant: string; role: string; offset: number; user?: string } = {
@@ -264,24 +264,7 @@ export async function initializeShared(): Promise<void> {
     )
       remoteRefresh();
   };
-  const trustedOrigin=(origin:string)=>/^http:\/\/(127\.0\.0\.1|localhost):518[0-3]$/.test(origin);
-  if(window.top && window.top!==window){
-    window.addEventListener('message',(event:MessageEvent)=>{
-      if(event.source===window.top && trustedOrigin(event.origin) && event.data?.type==='sanvist:event')consume(event.data.payload as Update);
-    });
-    // 仅发送订阅请求；由顶层窗口按请求者的确切 origin 转发业务通知。
-    window.top.postMessage({type:'sanvist:subscribe'},'*');
-  }else{
-    const subscribers=new Map<Window,{origin:string}>();
-    window.addEventListener('message',(event:MessageEvent)=>{
-      if(event.data?.type==='sanvist:subscribe' && trustedOrigin(event.origin) && event.source && event.source!==window)subscribers.set(event.source as Window,{origin:event.origin});
-    });
-    const events=new EventSource(api+'/api/events');
-    events.onmessage=event=>{
-      const update=JSON.parse(event.data) as Update;
-      for(const[target,{origin}]of subscribers){try{target.postMessage({type:'sanvist:event',payload:update},origin);}catch{subscribers.delete(target);}}
-      consume(update);
-    };
-    window.addEventListener('pagehide',()=>events.close(),{once:true});
-  }
+  const events=new EventSource(api+'/api/events');
+  events.onmessage=event=>consume(JSON.parse(event.data) as Update);
+  window.addEventListener('pagehide',()=>events.close(),{once:true});
 }

@@ -9,7 +9,7 @@
     "lint": "node scripts/check.mjs lint",
     "test": "node --test tests/cross-platform/*.test.mjs",
     "start": "node scripts/dev.mjs",
-    "server": "node services/mock-server/server.mjs",
+    "server": "node apps/portal/server.mjs",
     "setup": "node scripts/install.mjs",
     "dev:app": "node scripts/dev.mjs app",
     "dev:pc": "node scripts/dev.mjs pc",

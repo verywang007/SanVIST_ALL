@@ -6,3 +6,6 @@ dist
 !.vscode/extensions.json
 .idea
 *.log
+
+mock/data/runtime/
+mock/data/snapshots/

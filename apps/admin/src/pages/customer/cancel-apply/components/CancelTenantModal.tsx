@@ -28,10 +28,10 @@ export default function CancelTenantModal({
   const [form] = Form.useForm<CancelInput>();
   const { message } = App.useApp();
   const [tenants, setTenants] = useState<Tenant[]>([]);
-  const [phoneQuery, setPhoneQuery] = useState('');
+  const [phoneQuery, setPhoneQuery] = useState(getDemoCredentials().account);
   const [prefix, setPrefix] = useState('+86');
   const [prefixOptions, setPrefixOptions] = useState<{ value: string; label: string }[]>([]);
-  const [code, setCode] = useState('');
+  const [code, setCode] = useState(getDemoCredentials().code);
   const [verified, setVerified] = useState(false);
   const [sent, setSent] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -180,7 +180,7 @@ export default function CancelTenantModal({
               {sent ? '重新发送' : '发送验证码'}
             </Button>
             <Button
-              disabled={!sent || verified || busy || !/^\d{6}$/.test(code)}
+              disabled={!sent || verified || busy}
               onClick={() =>
                 void run(async () => {
                   await verifyCancelCode(tenantId, code);
