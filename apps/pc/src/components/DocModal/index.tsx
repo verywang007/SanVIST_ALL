@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Button, Modal } from 'antd';
 import { LeftOutlined } from '@ant-design/icons';
 import type { AgreementDoc } from '@/services/common/agreements';
+import { COOKIES_LIST_DOC } from '@/mock/common/agreements';
 import styles from './index.module.css';
 
 interface Props {
@@ -28,7 +29,7 @@ export default function DocModal({
   zIndex = 1000,
   relatedDoc,
 }: Props) {
-  const [relatedOpen, setRelatedOpen] = useState(false);
+  const [relatedOpen, setRelatedOpen] = useState<AgreementDoc | null>(null);
 
   return (
     <>
@@ -55,17 +56,20 @@ export default function DocModal({
           // 正文为本地 mock 中的固定 HTML，不含用户输入
           <div className={styles.doc} dangerouslySetInnerHTML={{ __html: doc.body }} />
         )}
-        {doc && relatedDoc && (
-          <Button type="link" onClick={() => setRelatedOpen(true)}>
+        {doc && relatedDoc && (<>
+          <Button type="link" onClick={() => setRelatedOpen(relatedDoc)}>
             《{relatedDoc.title}》
           </Button>
-        )}
+          <Button type="link" onClick={() => setRelatedOpen(COOKIES_LIST_DOC)}>
+            《{COOKIES_LIST_DOC.title}》
+          </Button>
+        </>)}
       </Modal>
       {relatedDoc && (
         <DocModal
-          doc={relatedOpen ? relatedDoc : null}
+          doc={doc ? relatedOpen : null}
           backText="返回隐私政策"
-          onBack={() => setRelatedOpen(false)}
+          onBack={() => setRelatedOpen(null)}
           zIndex={zIndex + 10}
         />
       )}

@@ -45,6 +45,7 @@ export default function AccountCancellationPage() {
     navigate(
       withQuery(PATHS.cancellation, {
         reset: s === 'NORMAL' ? '1' : undefined,
+        skipOrders: s === 'NORMAL' ? '1' : undefined,
         state: s && s !== 'NORMAL' ? s : undefined,
         source: s === 'COOLING' && (next.source ?? source) === 'manual' ? 'manual' : undefined,
       }),
@@ -79,7 +80,8 @@ export default function AccountCancellationPage() {
         </DemoBar>
       }
     >
-      <AccountCancellation />
+      {/* 状态参数变化时重新初始化流程，确保控制按钮立即生效。 */}
+      <AccountCancellation key={`${state}-${source}`} />
     </DeviceFrame></PackingDemoContext.Provider>
   );
 }

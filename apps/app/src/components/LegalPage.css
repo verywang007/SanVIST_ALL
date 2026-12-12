@@ -35,3 +35,6 @@
 .legal-page-link { padding: 0; text-decoration: underline; }
 .legal-page footer { padding: 16px 20px 30px; }
 .legal-page footer button { width: 100%; padding: 12px; background: var(--primary); color: white; border-radius: 8px; }
+
+.legal-page-body a { color: #1677ff; overflow-wrap: anywhere; }
+.legal-page-body h4 { overflow-wrap: anywhere; }

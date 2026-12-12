@@ -10,7 +10,11 @@ function Paragraph({ text }: { text: string }) {
       {lines.map((line, i) => (
         <Fragment key={i}>
           {i > 0 && <br />}
-          {bold && i === 0 ? <b>{line}</b> : line}
+          {bold && i === 0 ? <b>{line}</b> : line.split(/(https?:\/\/[^\s]+)/g).map((part, j) =>
+            /^https?:\/\//.test(part)
+              ? <a key={j} href={part} target="_blank" rel="noopener noreferrer">{part}</a>
+              : part
+          )}
         </Fragment>
       ))}
     </p>

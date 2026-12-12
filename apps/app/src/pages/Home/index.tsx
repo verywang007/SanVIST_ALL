@@ -44,6 +44,9 @@ export default function HomePage() {
       toastDuration={1600}
       demo={
         <DemoBar>
+          <DemoButton onClick={() => { setTenantPrompt(null); setSwitchingTenant(false); setSwitchError(''); navigate(PATHS.home, { replace: true }); }}>正常首页</DemoButton>
+          <DemoButton onClick={() => { setSwitchError(''); setSwitchingTenant(true); }}>切换租户</DemoButton>
+          {!avatarDemo && <DemoButton onClick={() => { resetAvatar(); navigate(withQuery(PATHS.home, { avatarConsent: '1' }), { replace: true }); }}>首次头像授权</DemoButton>}
           {avatarDemo ? <>
             <DemoSelect label="场景" value={avatarScene} options={[{ value: 'comment', label: '首次发表评论' }, { value: 'publish', label: '首次发布帖子' }]} onChange={v => { navigate(withQuery(PATHS.home, { avatarConsent: '1', avatarScene: v }), { replace: true }); setReplay(k => k + 1); }} />
             <DemoText>个人头像展示授权 · 同意或暂不授权均继续发送，暂不授权展示系统默认头像</DemoText>

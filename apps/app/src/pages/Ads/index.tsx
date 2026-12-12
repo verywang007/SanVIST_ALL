@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
+import { DemoBar, DemoButton } from '@/components/DemoBar/DemoBar';
 import { DeviceFrame } from '@/components/DeviceFrame/DeviceFrame';
 import { BatteryIcon, SignalIcon, WifiIcon } from '@/components/StatusBar/StatusBar';
 import { useToast } from '@/components/Toast/useToast';
@@ -20,14 +21,12 @@ const ADS_ALERT = {
 function Ads() {
   const toast = useToast();
   const [open, setOpen] = useState(true);
-  const reopen = useRef(0);
-  useEffect(() => () => clearTimeout(reopen.current), []);
 
-  /* 选择后关闭，稍后重新弹出，便于反复演示 */
+  /* 选择后保持结果，通过右上角控制按钮手动重放。 */
   const choose = (ok: boolean) => {
     setOpen(false);
     toast(ok ? '已开启个性化推荐' : '已关闭个性化推荐');
-    reopen.current = window.setTimeout(() => setOpen(true), 1400);
+
   };
 
   return (
@@ -86,9 +85,10 @@ function Ads() {
 }
 
 export default function AdsPage() {
+  const [replay, setReplay] = useState(0);
   return (
-    <DeviceFrame className="pg-ads kit" toastDuration={1600}>
-      <Ads />
+    <DeviceFrame className="pg-ads kit" toastDuration={1600} demo={<DemoBar><DemoButton onClick={() => setReplay(value => value + 1)}>重放个性化推荐授权</DemoButton></DemoBar>}>
+      <Ads key={replay} />
     </DeviceFrame>
   );
 }

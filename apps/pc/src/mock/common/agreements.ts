@@ -1,3 +1,4 @@
+import { sdkListBody, cookiesListBody } from './complianceLists';
 import type { AgreementDoc } from '@/services/common/agreements';
 
 /**
@@ -36,12 +37,5 @@ export const POLICY_UPDATE_DOCS: Record<'service' | 'privacy' | 'share', Agreeme
   },
 };
 
-export const THIRD_PARTY_SDK_DOC: AgreementDoc = {
-  title: '第三方SDK列表',
-  body: [
-    '<div class="note">以下条目来自 RMMS 主应用及微前端的审计清单，实际启用情况以部署环境为准。</div>',
-    '<h4>Google Firebase Analytics（GA4）</h4><p>提供方：Google。用途：访问与交互统计。涉及的数据包括页面事件、设备标识及配置上报的用户和租户标识。</p>',
-    '<h4>Google Maps JavaScript API</h4><p>提供方：Google。用途：地图展示、地址解析和路线查询。地图操作可能发送坐标、地址或路线参数。</p>',
-    '<h4>腾讯云验证码</h4><p>提供方：腾讯云。用途：登录滑块验证与防刷。在登录验证时加载和调用。</p>',
-  ].join(''),
-};
+export const THIRD_PARTY_SDK_DOC: AgreementDoc = { title: '第三方SDK列表', body: sdkListBody };
+export const COOKIES_LIST_DOC: AgreementDoc = { title: 'cookies列表', body: cookiesListBody };

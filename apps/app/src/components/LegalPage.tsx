@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { LegalDocBody } from './LegalDocBody';
-import { PRIVACY_SETTINGS, SERVICE_TERMS, SHARE_LIST_V32, type LegalDoc } from '@/data/legal';
+import { PRIVACY_SETTINGS, SERVICE_TERMS, type LegalDoc } from '@/data/legal';
+import { SDK_LIST_DOC, COOKIES_LIST_DOC } from '@/data/complianceLists';
 import './LegalPage.css';
 
 export function LegalPage({ kind, onBack, onAgree, doc }: {
@@ -10,27 +11,30 @@ export function LegalPage({ kind, onBack, onAgree, doc }: {
   doc?: LegalDoc;
 }) {
   const [sdkOpen, setSdkOpen] = useState(false);
+  const [cookiesOpen, setCookiesOpen] = useState(false);
+  const back = () => { setSdkOpen(false); setCookiesOpen(false); };
   const sdk = kind === 'share' || sdkOpen;
-  const content = sdk
-    ? { ...SHARE_LIST_V32, title: '第三方SDK列表', sections: SHARE_LIST_V32.sections.slice(0, 4) }
+  const content = cookiesOpen ? COOKIES_LIST_DOC : sdk
+    ? SDK_LIST_DOC
     : doc ?? (kind === 'privacy' ? PRIVACY_SETTINGS : SERVICE_TERMS);
   return (
-    <section className="legal-page" role="dialog" aria-modal="true" aria-label={sdk ? '第三方SDK列表' : kind === 'privacy' ? '隐私政策' : content.title}>
+    <section className="legal-page" role="dialog" aria-modal="true" aria-label={cookiesOpen ? 'cookies列表' : sdk ? '第三方SDK列表' : kind === 'privacy' ? '隐私政策' : content.title}>
       <header>
-        <button type="button" onClick={sdkOpen ? () => setSdkOpen(false) : onBack}>返回</button>
-        <strong>{sdk ? '第三方SDK列表' : kind === 'privacy' ? '隐私政策' : content.title}</strong>
+        <button type="button" onClick={sdkOpen || cookiesOpen ? back : onBack}>返回</button>
+        <strong>{cookiesOpen ? 'cookies列表' : sdk ? '第三方SDK列表' : kind === 'privacy' ? '隐私政策' : content.title}</strong>
         <span />
       </header>
-      <div className="legal-page-body" key={sdk ? 'sdk' : kind}>
+      <div className="legal-page-body" key={cookiesOpen ? 'cookies' : sdk ? 'sdk' : kind}>
         <LegalDocBody doc={content} />
-        {!sdk && kind === 'privacy' && (
-          <p>第三方 SDK 的服务用途及信息处理情况详见
-            <button type="button" className="legal-page-link" onClick={() => setSdkOpen(true)}>《第三方SDK列表》</button>。
-          </p>
-        )}
         <p>（原型演示文本，不构成正式法律文件。）</p>
+        {!sdk && !cookiesOpen && kind === 'privacy' && (
+          <>
+            <p><button type="button" className="legal-page-link" onClick={() => setSdkOpen(true)}>《SDK列表》</button></p>
+            <p><button type="button" className="legal-page-link" onClick={() => setCookiesOpen(true)}>《cookies列表》</button></p>
+          </>
+        )}
       </div>
-      {!sdk && onAgree && <footer><button type="button" onClick={onAgree}>同意并继续</button></footer>}
+      {!sdk && !cookiesOpen && onAgree && <footer><button type="button" onClick={onAgree}>同意并继续</button></footer>}
     </section>
   );
 }
