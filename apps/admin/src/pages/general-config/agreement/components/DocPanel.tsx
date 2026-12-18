@@ -1,6 +1,6 @@
 import dayjs from 'dayjs';
 import { Input } from 'antd';
-import { LANGS, type LangCode } from '@/components/LangTabs/langs';
+import { LANGS, type LangCode } from '@/services/general-config/agreement-langs';
 import type { AgreementDoc, DocKind } from '@/services/general-config/agreement';
 import { DOC_PLACEHOLDERS } from '../constants';
 import { Field } from '@/components/EditForm';
@@ -9,6 +9,7 @@ import styles from '@/components/EditForm/index.module.css';
 
 interface Props {
   kind: DocKind;
+  placeholder?: string;
   lang: LangCode;
   docs: Record<LangCode, AgreementDoc>;
   readOnly: boolean;
@@ -16,7 +17,7 @@ interface Props {
 }
 
 /** 隐私政策 / 用户服务协议某一语言的编辑面板 */
-export default function DocPanel({ kind, lang, docs, readOnly, onChange }: Props) {
+export default function DocPanel({ kind, placeholder, lang, docs, readOnly, onChange }: Props) {
   const doc = docs[lang];
   const patch = (p: Partial<AgreementDoc>) => onChange({ ...docs, [lang]: { ...doc, ...p } });
 
@@ -50,7 +51,7 @@ export default function DocPanel({ kind, lang, docs, readOnly, onChange }: Props
       <RichEditor
         value={doc.body}
         readOnly={readOnly}
-        placeholder={DOC_PLACEHOLDERS[kind][lang]}
+        placeholder={placeholder ?? DOC_PLACEHOLDERS[kind][lang]}
         onChange={(body) => patch({ body, editedAt: dayjs().format('YYYY-MM-DD HH:mm') })}
         footerExtra={` · 最后编辑 ${doc.editedAt || '—'}`}
       />

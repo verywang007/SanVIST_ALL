@@ -1,5 +1,5 @@
 import type { Lookup } from '@/components/StatusTag';
-import type { LangCode } from '@/components/LangTabs';
+import type { LangCode } from '@/services/general-config/agreement-langs';
 import type { DocKind } from '@/services/general-config/agreement';
 import { colors } from '@/theme';
 
@@ -11,8 +11,6 @@ export const AGREEMENT_STATUS: Lookup = {
   EXPIRED: { text: '已失效', color: '#8c8c8c' },
 };
 
-export const SITES = ['新加坡', '法兰克福'];
-export const SITE_OPTIONS = SITES.map((s) => ({ label: s, value: s }));
 export const STATUS_OPTIONS = Object.entries(AGREEMENT_STATUS).map(([value, { text }]) => ({
   label: text,
   value,
@@ -28,7 +26,7 @@ export const MAIN_TABS: { key: MainTab; label: string }[] = [
 ];
 export const tabLabel = (k: MainTab) => MAIN_TABS.find((t) => t.key === k)?.label ?? k;
 
-export const DOC_PLACEHOLDERS: Record<DocKind, Record<LangCode, string>> = {
+export const DOC_PLACEHOLDERS: Record<DocKind, Partial<Record<LangCode, string>>> = {
   privacy: {
     'zh-CN': '请输入简体中文版隐私政策正文',
     'en-US': 'Please enter the English version of the privacy policy',

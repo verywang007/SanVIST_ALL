@@ -1,26 +1,18 @@
 import { useEffect, useState } from 'react';
 import dayjs from 'dayjs';
-import { App, Button, DatePicker, Input, Radio, Select, Spin, Tabs, Typography } from 'antd';
-import LangTabs, { type LangCode } from '@/components/LangTabs';
+import { App, Button, DatePicker, Radio, Spin, Tabs, Typography } from 'antd';
+import LangTabs from '@/components/LangTabs';
+import { LANGS, LEGACY_LANG, type LangCode } from '@/services/general-config/agreement-langs';
 import StatusTag from '@/components/StatusTag';
 import DataTable from '@/components/DataTable';
 import {
-  getAgreementDetail,
-  getCopyAgreementForm,
-  getNewAgreementForm,
-  saveAgreementDraft,
-  submitAgreement,
+  missingDocumentLanguages,
   type AgreementForm,
   type AgreementLog,
   type AgreementRelease,
+  type AgreementService,
 } from '@/services/general-config/agreement';
-import {
-  AGREEMENT_STATUS,
-  MAIN_TABS,
-  SITE_OPTIONS,
-  type EditMode,
-  type MainTab,
-} from '../constants';
+import { AGREEMENT_STATUS, MAIN_TABS, type EditMode, type MainTab } from '../constants';
 import { validateForSubmit } from '../validate';
 import { Card, Field } from '@/components/EditForm';
 import DocPanel from './DocPanel';
@@ -38,6 +30,8 @@ export interface EditTarget {
 
 interface Props {
   target: EditTarget;
+  service: AgreementService;
+  subscriptionTerms: boolean;
   onBack: () => void;
   /** 数据有变化（保存 / 发布）时通知列表刷新 */
   onSaved: () => void;
@@ -49,10 +43,34 @@ const logColumns = [
   { title: '时间', dataIndex: 'time', width: 160 },
   { title: '操作人', dataIndex: 'operator', width: 100 },
   { title: '动作', dataIndex: 'action', width: 120 },
-  { title: '备注', dataIndex: 'remark' },
+  {
+    title: '备注',
+    dataIndex: 'remark',
+    render: (remark: string, log: AgreementLog) => {
+      if (log.action === '取消发布') return remark;
+      return remark
+        .replace(/^由 (?:SV\d+|V[\d.]+) 复制而来$/, '基于已有版本新建')
+        .replace(/^取代 V[\d.]+$/, '取代旧版本')
+        .replace(/^被 V[\d.]+ 取代$/, '被新版本取代');
+    },
+  },
 ];
 
-export default function EditView({ target, onBack, onSaved, onSwitch }: Props) {
+export default function EditView({
+  target,
+  service,
+  subscriptionTerms,
+  onBack,
+  onSaved,
+  onSwitch,
+}: Props) {
+  const {
+    getAgreementDetail,
+    getCopyAgreementForm,
+    getNewAgreementForm,
+    saveAgreementDraft,
+    submitAgreement,
+  } = service;
   const { message, modal } = App.useApp();
   const { mode, id } = target;
   const readOnly = mode === 'view';
@@ -81,13 +99,14 @@ export default function EditView({ target, onBack, onSaved, onSwitch }: Props) {
       setForm(f);
       setSource(detail.release);
       setLogs(detail.logs);
-      const first = detail.release.langs[0] ?? 'zh-CN';
+      const first =
+        detail.release.langs.find((code) => LANGS.some((lang) => lang.code === code)) ?? 'zh-CN';
       setLangs({ privacy: first, service: first, popup: first });
     })();
     return () => {
       alive = false;
     };
-  }, [mode, id]);
+  }, [mode, id, getAgreementDetail, getCopyAgreementForm, getNewAgreementForm]);
 
   if (!form) return <Spin style={{ display: 'block', margin: '80px auto' }} />;
 
@@ -96,15 +115,15 @@ export default function EditView({ target, onBack, onSaved, onSwitch }: Props) {
     set({ content: { ...form.content, ...p } });
   const setLang = (t: MainTab, l: LangCode) => setLangs((s) => ({ ...s, [t]: l }));
 
-  // 标题沿用原型：copy 模式显示源记录编号、状态与日志
+  const documentName = subscriptionTerms ? '订阅使用条款' : '协议';
   const titleText = {
-    new: `新建协议版本 · ${form.version}`,
-    edit: `编辑协议版本 · ${source?.version ?? form.version}`,
-    view: `协议版本详情 · ${source?.version ?? form.version}`,
-    copy: `基于此版本新建 · ${source?.version ?? ''}`,
+    new: `新建${documentName}版本`,
+    edit: `编辑${documentName}版本`,
+    view: `${documentName}版本详情`,
+    copy: '基于此版本新建',
   }[mode];
   const recordId = mode === 'edit' ? id : undefined;
-  const remark = mode === 'copy' ? `由 ${source?.version} 复制而来` : '新建';
+  const remark = mode === 'copy' ? '基于已有版本新建' : '新建';
 
   const saveDraft = async () => {
     setSaving('draft');
@@ -120,7 +139,26 @@ export default function EditView({ target, onBack, onSaved, onSwitch }: Props) {
   };
 
   const submit = () => {
-    const err = validateForSubmit(form, langs);
+    if (subscriptionTerms) {
+      const docs = form.content.service;
+      if (!docs[langs.service].version.trim()) {
+        message.error('订阅使用条款版本号不能为空');
+        return;
+      }
+      const missing = missingDocumentLanguages(docs);
+      if (missing.length) {
+        setLang('service', missing[0].code);
+        message.error(
+          `订阅使用条款还有未填全的语言：${missing.map(({ label }) => label).join('、')}`,
+        );
+        return;
+      }
+      if (form.effType === 'SCHEDULED' && !dayjs(form.effectiveTime).isAfter(dayjs())) {
+        message.error('定时生效时间须晚于当前时间');
+        return;
+      }
+    }
+    const err = subscriptionTerms ? null : validateForSubmit(form, langs);
     if (err) {
       setTab(err.tab);
       if (err.lang) setLang(err.tab, err.lang);
@@ -132,7 +170,11 @@ export default function EditView({ target, onBack, onSaved, onSwitch }: Props) {
       width: 460,
       content: (
         <>
-          <div>确定提交发布版本 {form.version}？提交后将进入「待生效」状态，不再可编辑。</div>
+          <div>
+            {subscriptionTerms && form.effType === 'IMMEDIATE'
+              ? '确定立即发布此订阅使用条款版本？'
+              : '确定提交发布此版本？提交后将进入「待生效」状态，不再可编辑。'}
+          </div>
           <Typography.Text type="secondary" style={{ fontSize: 12 }}>
             {form.effType === 'IMMEDIATE'
               ? '本次为立即生效，提交后即刻向用户展示。'
@@ -144,12 +186,19 @@ export default function EditView({ target, onBack, onSaved, onSwitch }: Props) {
       onOk: async () => {
         // 原型缺陷：copy 模式提交会把源（已发布 / 已失效）记录改为待生效。这里始终新建记录
         const row = await submitAgreement(recordId, form, remark);
-        message.success(`已提交发布，${row.effectiveTime} 生效`);
+        message.success(
+          row.status === 'PUBLISHED'
+            ? '已发布订阅使用条款'
+            : `已提交发布，${row.effectiveTime} 生效`,
+        );
         onSaved();
         onBack();
       },
     });
   };
+
+  const languageOptions =
+    readOnly && source?.langs.includes(LEGACY_LANG.code) ? [...LANGS, LEGACY_LANG] : LANGS;
 
   const tabItems = MAIN_TABS.map((t) => ({
     key: t.key,
@@ -163,6 +212,7 @@ export default function EditView({ target, onBack, onSaved, onSwitch }: Props) {
       t.key === 'popup' ? (
         <PopupPanel
           lang={langs.popup}
+          languageOptions={languageOptions}
           onLangChange={(l) => setLang('popup', l)}
           popup={form.content.popup}
           readOnly={readOnly}
@@ -170,7 +220,12 @@ export default function EditView({ target, onBack, onSaved, onSwitch }: Props) {
         />
       ) : (
         <>
-          <LangTabs value={langs[t.key]} onChange={(l) => setLang(t.key, l)} hint={LANG_HINT} />
+          <LangTabs
+            langs={languageOptions}
+            value={langs[t.key]}
+            onChange={(l) => setLang(t.key, l)}
+            hint={LANG_HINT}
+          />
           <DocPanel
             kind={t.key}
             lang={langs[t.key]}
@@ -208,20 +263,6 @@ export default function EditView({ target, onBack, onSaved, onSwitch }: Props) {
 
       <Card title="基础信息">
         <div className={styles.grid}>
-          {/* 发布编号由系统按「SV+年月日+2位序号」规则自动生成，不允许编辑 */}
-          <Field label="发布编号" required>
-            <Input value={form.version} disabled />
-          </Field>
-          {/* 原型提示为「可多选」，但实际为单选下拉，按原型实现；原型只读模式未禁用该下拉，这里修正 */}
-          <Field label="适用站点" required hint="可多选，多站点共用同一份正文">
-            <Select
-              style={{ width: 200 }}
-              value={form.site}
-              options={SITE_OPTIONS}
-              disabled={readOnly}
-              onChange={(site) => set({ site })}
-            />
-          </Field>
           <Field label="生效方式" required>
             <Radio.Group
               disabled={readOnly}
@@ -248,14 +289,33 @@ export default function EditView({ target, onBack, onSaved, onSwitch }: Props) {
         </div>
       </Card>
 
-      <Card title="协议内容">
-        <Tabs
-          className={styles.tabs}
-          activeKey={tab}
-          onChange={(k) => setTab(k as MainTab)}
-          items={tabItems}
-        />
-      </Card>
+      {subscriptionTerms ? (
+        <Card title="订阅使用条款">
+          <LangTabs
+            langs={languageOptions}
+            value={langs.service}
+            onChange={(lang) => setLang('service', lang)}
+            hint={LANG_HINT}
+          />
+          <DocPanel
+            kind="service"
+            placeholder="请输入当前语言的订阅使用条款正文"
+            lang={langs.service}
+            docs={form.content.service}
+            readOnly={readOnly}
+            onChange={(service) => setContent({ service })}
+          />
+        </Card>
+      ) : (
+        <Card title="协议内容">
+          <Tabs
+            className={styles.tabs}
+            activeKey={tab}
+            onChange={(k) => setTab(k as MainTab)}
+            items={tabItems}
+          />
+        </Card>
+      )}
 
       {mode !== 'new' && (
         <Card title="操作日志">

@@ -1,4 +1,4 @@
-import { LANGS, type LangCode } from '@/components/LangTabs/langs';
+import { LANGS, type LangCode } from '@/services/general-config/agreement-langs';
 import type { AgreementForm } from '@/services/general-config/agreement';
 import { isBlankHtml } from '@/utils/html';
 import { PHONE_TOKEN, tabLabel, type MainTab } from './constants';

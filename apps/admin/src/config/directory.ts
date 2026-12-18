@@ -117,6 +117,12 @@ export const DIRECTORY: Record<string, DirectoryEntry> = {
     roles: ['legal', 'admin'],
     inferred: true,
   },
+  '/general-config/subscription-terms': {
+    group: 'privacy',
+    desc: '订阅使用条款的多语言版本编辑、发布管理与操作日志',
+    roles: ['legal', 'admin'],
+    inferred: true,
+  },
   '/customer/privacy-auth': {
     group: 'privacy',
     desc: '用户对各协议、权限的同意记录查询',

@@ -7,19 +7,16 @@ import SearchForm, { type SearchField } from '@/components/SearchForm';
 import DataTable from '@/components/DataTable';
 import { useTableQuery } from '@/utils/useTableQuery';
 import {
-  cancelAgreement,
-  deleteAgreement,
-  fetchAgreementList,
+  agreementService,
   type AgreementRelease,
+  type AgreementService,
 } from '@/services/general-config/agreement';
 import { createColumns, type RowAction } from './columns';
-import { SITE_OPTIONS, STATUS_OPTIONS } from './constants';
+import { STATUS_OPTIONS } from './constants';
 import EditView, { type EditTarget } from './components/EditView';
 import CancelReasonModal from '@/components/CancelReasonModal';
 
 const fields: SearchField[] = [
-  { type: 'input', name: 'version', label: '发布编号', placeholder: '请输入发布编号' },
-  { type: 'select', name: 'site', label: '适用站点', options: SITE_OPTIONS, placeholder: '全部' },
   { type: 'select', name: 'status', label: '状态', options: STATUS_OPTIONS, placeholder: '全部' },
   {
     type: 'dateRange',
@@ -31,7 +28,16 @@ const fields: SearchField[] = [
 ];
 
 /** 通用配置 · 隐私/服务协议管理：列表视图 + 编辑视图（新建 / 编辑 / 详情 / 基于此版本新建） */
-export default function AgreementPage() {
+export default function AgreementPage({
+  title = '隐私/服务协议管理',
+  service = agreementService,
+  subscriptionTerms = false,
+}: {
+  title?: string;
+  service?: AgreementService;
+  subscriptionTerms?: boolean;
+}) {
+  const { cancelAgreement, deleteAgreement, fetchAgreementList } = service;
   const { message, modal } = App.useApp();
   const navigate = useNavigate();
   const { tableProps, search, reset, reload } = useTableQuery(fetchAgreementList);
@@ -46,7 +52,6 @@ export default function AgreementPage() {
           case 'edit':
             return setEditing({ mode: act, id: row.id });
           case 'copy':
-            message.success(`已复制 ${row.version} 的全部内容为新草稿`);
             return setEditing({ mode: 'copy', id: row.id });
           case 'cancel':
             return setCancelRow(row);
@@ -56,7 +61,7 @@ export default function AgreementPage() {
               width: 460,
               content: (
                 <>
-                  <div>确定删除草稿 {row.version}？删除后不可恢复。</div>
+                  <div>确定删除此草稿？删除后不可恢复。</div>
                   <Typography.Text type="secondary" style={{ fontSize: 12 }}>
                     仅「草稿」状态可删除。已发布 / 已失效的版本永久留存供举证，不提供删除。
                   </Typography.Text>
@@ -74,13 +79,13 @@ export default function AgreementPage() {
             // 原型仅提示；这里跳转隐私授权记录并带版本号筛选
             return navigate(`/customer/privacy-auth?version=${encodeURIComponent(row.version)}`);
         }
-      }),
-    [message, modal, navigate, reload],
+      }, subscriptionTerms),
+    [deleteAgreement, message, modal, navigate, reload, subscriptionTerms],
   );
 
   return (
     <PageContainer
-      title="隐私/服务协议管理"
+      title={title}
       extra={
         !editing && (
           <Button
@@ -108,6 +113,8 @@ export default function AgreementPage() {
         <EditView
           key={`${editing.mode}-${editing.id ?? ''}`}
           target={editing}
+          service={service}
+          subscriptionTerms={subscriptionTerms}
           onBack={() => setEditing(undefined)}
           onSaved={reload}
           onSwitch={setEditing}

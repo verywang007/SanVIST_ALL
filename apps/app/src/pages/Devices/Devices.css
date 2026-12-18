@@ -11,3 +11,203 @@
  .device-thumbnail{display:grid;place-items:center;flex:none;width:60px;height:60px;border-radius:10px;background:var(--bg-field);color:var(--primary);font-style:italic;font-weight:800;}
  .device-card dl{display:grid;grid-template-columns:100px 1fr;gap:16px;font-size:14px;margin:24px 0 8px;}.device-card dt{color:var(--text-muted);}.device-card dd{margin:0;overflow-wrap:anywhere;}.devices-empty{text-align:center;margin-top:96px;color:var(--text-muted);font-size:14px;}
 }
+
+:where(.pg-devices) {
+ .device:has(> .devices-header[data-subpage=true]) > nav[aria-label="主导航"]{display:none;}
+ .devices-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
+ .devices-header{justify-content:space-between;}
+ .devices-header button{min-height:32px;padding:4px 10px;}
+ .devices-header h1{font-size:17px;}
+ .devices-chips,.devices-search,.devices-buttons{display:flex;gap:8px;margin-bottom:12px;}
+ .devices-chips button{border-radius:20px;white-space:nowrap;padding:6px 9px;background:var(--bg-field);font-size:12px;}
+ .devices-chips button[aria-pressed=true]{background:var(--text-strong);color:white;}
+ .devices-search input{min-width:0;flex:1;}
+ .devices-search button{padding:0 8px;white-space:nowrap;}
+ .devices-row{display:flex;align-items:center;padding:0;flex-wrap:wrap;}
+ .devices-row .device-link{flex:1;width:auto;border:0;margin:0;border-radius:14px;min-width:0;}
+ .devices-row>button:not(.device-link){padding:10px;}
+ .devices-map{min-height:130px;background:#eef2f4;display:grid;place-items:center;margin-bottom:12px;border-radius:12px;}
+ .devices-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 12px;}
+ .devices-grid button{min-height:64px;border:1px solid var(--line-soft);border-radius:10px;background:white;}
+ .devices-list-item{display:block;width:100%;padding:10px;text-align:left;}
+ .devices-sort{padding:8px 10px;border-bottom:1px solid var(--line-soft);background:white;}
+ .devices-sort h2{font-size:13px;margin:4px 0 12px;}
+ .devices-sort span{display:inline-block;width:70%;}
+ .devices-sort button{padding:6px 10px;}
+ .devices-buttons{margin-top:12px;}
+ .devices-buttons button,.devices-primary{flex:1;padding:10px;border:1px solid var(--line-soft);border-radius:8px;background:white;}
+ .devices-primary,.devices-buttons button:last-child{background:var(--primary);color:white;}
+ .devices-primary{width:100%;margin:4px 0 12px;}
+ .devices-overlay{position:absolute;inset:0;z-index:30;display:flex;align-items:end;background:#0008;}
+ .devices-sheet{width:100%;padding:14px 16px 32px;background:white;border-radius:16px 16px 0 0;}
+ .devices-sheet header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
+ .devices-sheet h2{font-size:16px;margin:0;}
+ .devices-sheet header button{font-size:24px;padding:0 8px;}
+ .devices-sheet input,.devices-sheet select{padding:8px;border:1px solid var(--line-soft);border-radius:8px;}
+}
+
+:where(.pg-devices) {
+ .device{background:#fff;color:#171b26;--device-blue:#008ff2;--device-surface:#f0f2f6;}
+ .statusbar{position:relative;background:#fff;padding-inline:48px 36px;color:#171b26;}
+ .devices-island{position:absolute;left:50%;top:9px;transform:translateX(-50%);width:120px;height:34px;border-radius:30px;background:#000;}
+ .devices-header{padding:6px 15px 12px;min-height:52px;}
+ .devices-header[data-view=""] button:first-child{color:#171b26;border:1px solid #6c7079;border-radius:24px;font-size:13px;}
+ .devices-header .devices-icon{color:#171b26;font-size:20px;padding-right:0;}
+ .devices-content{padding:8px 14px;background:#f4f5f8;}
+ .devices-content[data-view=""]{background:white;}
+ .devices-content[data-view=""] .devices-chips{gap:14px;overflow:auto;scrollbar-width:none;margin-bottom:18px;}
+ .devices-chips button{background:var(--device-surface);color:#6d7280;padding:6px 13px;font-size:13px;}
+ .devices-chips button[aria-pressed=true]{background:#191d28;}
+ .devices-search{position:relative;align-items:center;background:var(--device-surface);border-radius:24px;gap:0;min-height:40px;margin-bottom:18px;padding:0 13px;}
+ .devices-search input{border:0;background:transparent;padding:9px 8px;font-size:13px;}
+ .devices-search input::placeholder,.devices-search-icon,.devices-search button{color:#999fac;}
+ .devices-search button[aria-pressed=true]{color:var(--device-blue);}
+ .devices-row{height:auto;min-height:96px;margin-bottom:15px;border:1px solid #e4e7ed;border-radius:12px;}
+ .devices-row .device-link{gap:14px;min-height:94px;padding:12px 14px;}
+ .device-thumbnail{object-fit:contain;background:white;width:68px;height:56px;}
+ .device-card h2{margin-bottom:5px;}
+ .device-card p{margin-bottom:3px;}
+ .devices-state{display:flex;align-items:center;gap:3px;}
+ .devices-state::before{content:"";width:7px;height:7px;border-radius:50%;background:#b7bdca;}
+ .devices-state[data-online=true]::before{background:#1ac46f;}
+ .devices-row>button:not(.device-link){background:var(--device-surface);padding:3px 6px;color:#9098aa;border-radius:3px 0 0 3px;}
+ .devices-header[data-view="详情"],.device:has(.devices-header[data-view="详情"]) .statusbar{background:#eff3f4;}
+ .devices-header[data-view="详情"] h1{visibility:hidden;}
+ .devices-header[data-view="详情"] button{border-radius:50%;background:#a7aab0;color:white;}
+ .devices-content[data-view="详情"]{padding-top:0;background:#eff2f6;}
+ .devices-content[data-view="详情"] .devices-map{background:#eff3f4;margin:0 -14px;min-height:104px;align-items:start;}
+ .devices-map button{background:#fff;border-radius:22px;padding:8px 14px;box-shadow:0 2px 5px #0001;font-size:13px;}
+ .devices-identity{position:relative;margin:0 -14px 14px;border:0;border-radius:17px 17px 0 0;padding:33px 14px 12px;}
+ .devices-identity::before{content:"";height:4px;width:39px;border-radius:3px;background:#d2d8e3;position:absolute;top:10px;left:calc(50% - 19px);}
+ .devices-identity .device-thumbnail{float:right;}
+ .devices-identity h2{font-size:19px;}
+ .devices-identity h2 button{padding:0 6px;}
+ .devices-identity .devices-list-item{padding:4px 0;font-size:12px;color:#747d8d;}
+ .devices-identity .devices-report-time,.devices-identity .devices-address{margin-top:6px;color:#343b48;}
+ .devices-address span{float:right;color:var(--device-blue);}
+ .devices-content[data-view="详情"] .devices-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;}
+ .devices-content[data-view="详情"] .devices-grid button{min-height:76px;border:0;font-size:11px;}
+ .devices-content[data-view="详情"] .devices-grid button::before{display:block;content:"▦";font-size:21px;margin-bottom:4px;}
+ .devices-conditions dl{grid-template-columns:1fr 1fr;row-gap:20px;}
+ .devices-conditions dt,.devices-hours strong{font-size:19px;color:#171b26;font-weight:700;}
+ .devices-conditions small{font-size:11px;margin-left:3px;}
+ .devices-conditions dd,.devices-hours small,.devices-hours-axis{display:block;font-size:11px;color:#747d8d;margin-top:7px;}
+ .devices-hours-axis{display:flex;justify-content:space-between;padding-top:11px;margin-top:15px;border-top:1px solid #e4e7ed;}
+ .devices-sheet[data-sheet="筛选"]{align-self:flex-start;margin-top:45px;max-height:calc(100% - 100px);overflow:auto;border-radius:0 0 14px 14px;padding:12px 14px;}
+ .devices-sheet[data-sheet="筛选"] header{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
+ .devices-sheet fieldset{border:0;padding:0;margin:0 0 18px;min-width:0;}
+ .devices-sheet legend{font-size:14px;font-weight:600;margin-bottom:10px;padding:0;}
+ .devices-filter-options{display:grid;grid-template-columns:1fr 1fr;gap:12px 15px;}
+ .devices-filter-options button{border-radius:20px;background:#f3f4f7;color:#626a7b;min-height:35px;font-size:13px;}
+ .devices-filter-options button[aria-pressed=true]{background:#c8eafa;color:#008eef;}
+ .devices-sheet .devices-buttons{margin:0;}
+ .devices-primary,.devices-buttons button:last-child{background:linear-gradient(100deg,#0088ee,#00b9f2);color:white;}
+ .devices-sheet[data-sheet="设备绑定"] .devices-list-item{height:57px;text-align:center;border-top:1px solid #f0f2f6;}
+}
+
+:where(.pg-devices) {
+ .devices-content[data-view="三一设备绑定"]{background:#fff;}
+ .devices-content[data-view="三一设备绑定"] .devices-chips{gap:18px;}
+ .devices-content[data-view="三一设备绑定"] .devices-chips button{position:relative;background:transparent;padding:8px 0 15px;font-weight:600;}
+ .devices-content[data-view="三一设备绑定"] .devices-chips button[aria-pressed=true]{color:var(--device-blue);}
+ .devices-content[data-view="三一设备绑定"] .devices-chips button[aria-pressed=true]::after{content:"";position:absolute;bottom:3px;left:25%;width:50%;height:2px;background:var(--device-blue);}
+ .devices-binding-help{margin-top:16px;background:var(--device-surface);border:0;}
+ .devices-binding-help p{line-height:1.65;margin-top:10px;}
+ .devices-content[data-view="更多操作"] .devices-grid{background:white;padding:16px;border-radius:10px;}
+ .devices-content[data-view="更多操作"] .devices-grid button{min-height:78px;font-size:12px;}
+ .devices-content[data-view="更多操作"] .devices-grid button::before{display:block;content:"▣";font-size:21px;margin-bottom:5px;}
+}
+
+:where(.pg-devices) {
+ .devices-detail-section{border:0;padding:16px;margin-bottom:15px;border-radius:8px;}
+ .devices-detail-section h2{font-size:15px;margin:0 0 12px;}
+ .devices-detail-section header{display:flex;align-items:baseline;justify-content:space-between;}
+ .devices-detail-section header button{color:#3477d4;font-size:13px;}
+ .devices-unsupported{border-radius:3px;background:#f3f4f5;color:#9ca1aa;font-size:12px;padding:2px 6px;}
+ .devices-fuel-chart>p{padding-left:28px;color:#9499a4;font-size:11px;}
+ .devices-fuel-plot{height:140px;display:flex;gap:7px;margin-top:8px;}
+ .devices-fuel-scale{display:flex;flex-direction:column;justify-content:space-between;text-align:right;min-width:21px;color:#9398a2;font-size:11px;}
+ .devices-fuel-bars{position:relative;flex:1;display:flex;align-items:flex-end;border-bottom:1px solid #e7e9ee;
+  background:repeating-linear-gradient(to top,#e7e9ee 0 1px,transparent 1px 20%);}
+ .devices-fuel-bars button{flex:1;background:#ffe8cd;border:0;min-height:2px;padding:0;}
+ .devices-fuel-bars button[aria-pressed=true]{background:#fbb975;}
+ .devices-fuel-bars>span{position:absolute;inset:0;display:grid;place-items:center;color:#9398a2;font-size:12px;}
+ .devices-fuel-chart .devices-hours-axis{margin:5px 0 0 28px;padding:0;border:0;}
+ .devices-total-reading{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+ .devices-total-reading strong{font-size:18px;}
+ .devices-total-reading strong small{color:inherit;}
+ .devices-total-reading p{margin-top:7px;}
+ .devices-activity{list-style:none;margin:0;padding:0;}
+ .devices-activity li{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:9px 0;font-size:13px;}
+ .devices-activity time{color:#9297a4;font-size:12px;}
+ .devices-expand{border:1px solid #e9eaee;border-radius:18px;background:#f8f9fb;padding:5px 12px;font-size:12px;}
+}
+
+:where(.pg-devices) {
+ .devices-content:is([data-view="数据报表"],[data-view="数据分析"],[data-view="动态曲线"],[data-view="油耗分析"],[data-view="操作行为分析"]),
+ .devices-header:is([data-view="数据报表"],[data-view="数据分析"],[data-view="动态曲线"],[data-view="油耗分析"],[data-view="操作行为分析"]){background:#eff3f6;}
+ .device-data-tabs{position:sticky;top:-8px;z-index:2;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;background:#eff3f6;padding:8px 0 11px;}
+ .device-data-tabs button{border-radius:24px;background:white;color:#666e80;min-height:31px;font-size:13px;}
+ .device-data-tabs button[aria-pressed=true]{color:white;background:#181c28;}
+ .device-data-card{border:0;border-radius:9px;margin-bottom:15px;padding:17px 15px;}
+ .device-data-card h2{margin-bottom:16px;}
+ .device-data-card h3{font-size:14px;margin:12px 0 3px;}
+ .device-data-card p{line-height:1.5;}
+ .device-data-controls{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 0 14px;}
+ .device-data-controls button{font-size:22px;padding:0 9px;}
+ .device-data-controls button:disabled{opacity:.3;}
+ .device-data-date-picker{position:relative;font-size:15px;font-weight:600;text-align:center;}
+ .device-data-date-picker input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer;}
+ .device-data-date-picker input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:auto;height:auto;}
+ .device-data-card .device-data-controls>*{flex:1;min-width:0;border:0;border-radius:7px;background:#f0f3f7;padding:8px;color:#171b26;font:inherit;font-size:13px;}
+ .device-data-note{text-align:center;font-size:11px;color:#82899b;margin:0 0 14px;}
+ .device-data-axis,.device-data-chart-units{display:flex;justify-content:space-between;font-size:11px;color:#8991a2;padding-bottom:4px;}
+ .device-data-axis{border-bottom:1px dashed #dfe4ee;}
+ .device-data-hour{padding-top:5px;}
+ .device-data-hour>div{display:flex;align-items:center;height:18px;background:#f0f3f8;gap:4px;}
+ .device-data-hour i{height:100%;flex-shrink:0;}
+ .device-data-hour strong{font-size:11px;transform:translateX(-2px);}
+ .device-data-hour p{margin:4px 0;font-size:11px;}
+ .device-data-band-row{display:flex;gap:5px;align-items:center;font-size:11px;color:#7d8595;}
+ .device-data-band{position:relative;background:#eef2f8;height:9px;margin:4px 0;flex:1;}
+ .device-data-band i{position:absolute;height:100%;background:#2165d5;}
+ .device-data-band i[data-idle=true]{background:#f8bd00;}
+ .device-data-legend,.device-data-calendar-legend{list-style:none;margin:12px 0 0;padding:0;font-size:11px;color:#747e90;}
+ .device-data-legend li,.device-data-calendar-legend li{display:flex;align-items:center;gap:6px;margin:5px 0;}
+ .device-data-legend li::before,.device-data-calendar-legend i{content:"";width:15px;height:7px;border-radius:1px;background:#2165d5;}
+ .device-data-legend li:nth-child(2)::before{background:#f8bd00;}
+ .device-data-legend li:nth-child(3)::before{background:#d4dbe8;}
+ .device-data-summary{display:grid;grid-template-columns:repeat(2,1fr);row-gap:15px;text-align:center;}
+ .device-data-summary>div{font-size:18px;font-weight:600;}
+ .device-data-summary>div:nth-child(odd){border-right:1px solid #edf0f5;}
+ .device-data-summary small,.device-data-days small{display:block;font-weight:400;color:#838c9d;font-size:11px;margin-top:4px;}
+ .device-data-calendar,.device-data-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center;margin-bottom:14px;}
+ .device-data-calendar>small{color:#757f90;font-size:11px;}
+ .device-data-calendar-day,.device-data-days button{border-radius:7px;background:#f7f8fa;padding:5px 2px;font-size:12px;min-width:0;}
+ .device-data-calendar-day>span{display:block;margin-top:2px;font-size:10px;border-radius:2px;}
+ .device-data-calendar-day>strong[data-current=true]{display:inline-block;background:#1899ee;color:white;border-radius:50%;padding:2px 4px;}
+ .device-data-calendar [data-level="0"],.device-data-calendar-legend [data-level="0"]{background:#f0f1f4;}
+ .device-data-calendar [data-level="1"],.device-data-calendar-legend [data-level="1"]{background:#d4eafe;}
+ .device-data-calendar [data-level="2"],.device-data-calendar-legend [data-level="2"]{background:#fff3a5;}
+ .device-data-calendar [data-level="3"],.device-data-calendar-legend [data-level="3"]{background:#ffe1c7;}
+ .device-data-days button[aria-pressed=true]{background:#1495e7;color:white;}
+ .device-data-days button[aria-pressed=true] small{color:#e6f7ff;}
+ .device-data-gears,.device-data-empty{min-height:280px;display:flex;align-items:center;justify-content:center;gap:18px;}
+ .device-data-gears ul{padding:0;list-style:none;color:#787f8d;font-size:12px;}
+ .device-data-gears strong{display:block;color:#1495e7;}
+ .device-data-ring{width:116px;height:116px;border-radius:50%;display:grid;place-items:center;}
+ .device-data-ring::after{content:"";width:70%;height:70%;border-radius:50%;background:white;}
+ .device-data-empty{min-height:235px;flex-direction:column;gap:8px;}
+ .device-data-empty img{width:104px;object-fit:contain;}
+ .device-data-trend,.device-data-columns{margin-top:12px;min-height:175px;background:repeating-linear-gradient(to top,#e9edf4 0 1px,transparent 1px 20%);}
+ .device-data-trend svg{width:100%;display:block;}
+ .device-data-columns{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;align-items:end;}
+ .device-data-columns>div>div{height:145px;display:flex;flex-direction:column;justify-content:end;align-items:center;}
+ .device-data-columns i{width:38%;background:#f8bd00;}
+ .device-data-columns i+i{background:#2165d5;}
+ .device-data-columns small{color:#878fa1;font-size:10px;}
+ .device-data-analysis-list article{display:flex;gap:30px;align-items:center;padding:16px 35px;}
+ .device-data-analysis-list article>span{font-size:30px;}
+ .device-data-analysis-list h2{margin:0 0 3px;}
+ .device-data-analysis-list button{background:#eff3f6;border-radius:7px;padding:5px 34px;font-size:13px;}
+}

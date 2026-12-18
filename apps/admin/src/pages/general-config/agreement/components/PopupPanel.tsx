@@ -1,5 +1,6 @@
 import { Input } from 'antd';
-import LangTabs, { type LangCode } from '@/components/LangTabs';
+import LangTabs from '@/components/LangTabs';
+import type { LANGS, LEGACY_LANG, LangCode } from '@/services/general-config/agreement-langs';
 import type { AgreementContent, PopupLang } from '@/services/general-config/agreement';
 import { PHONE_TOKEN, POPUP_PLACEHOLDERS } from '../constants';
 import { Field } from '@/components/EditForm';
@@ -7,6 +8,7 @@ import styles from '@/components/EditForm/index.module.css';
 
 interface Props {
   lang: LangCode;
+  languageOptions: readonly (typeof LANGS[number] | typeof LEGACY_LANG)[];
   onLangChange: (lang: LangCode) => void;
   popup: AgreementContent['popup'];
   readOnly: boolean;
@@ -14,7 +16,7 @@ interface Props {
 }
 
 /** 「变更内容弹窗」Tab：公共客服电话 + 各语言弹窗标题 / 正文 */
-export default function PopupPanel({ lang, onLangChange, popup, readOnly, onChange }: Props) {
+export default function PopupPanel({ lang, languageOptions, onLangChange, popup, readOnly, onChange }: Props) {
   const item = popup.langs[lang];
   const patch = (p: Partial<PopupLang>) =>
     onChange({ ...popup, langs: { ...popup.langs, [lang]: { ...item, ...p } } });
@@ -41,6 +43,7 @@ export default function PopupPanel({ lang, onLangChange, popup, readOnly, onChan
       <LangTabs
         style={{ marginTop: 8 }}
         value={lang}
+        langs={languageOptions}
         onChange={onLangChange}
         hint="每个语言都必须填写标题与正文，缺失则不可发布"
       />

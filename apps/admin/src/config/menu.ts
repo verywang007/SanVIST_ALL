@@ -109,6 +109,7 @@ export const MENU: MenuNode[] = [
     children: [
       leaf('设备工况数据源配置'),
       leaf('隐私/服务协议管理', '/general-config/agreement'),
+      leaf('订阅使用条款管理', '/general-config/subscription-terms'),
       leaf('公告', '/general-config/announcement'),
     ],
   },

@@ -30,6 +30,7 @@ export const PAGES: Record<string, LazyExoticComponent<ComponentType>> = {
   '/customer/analysis': lazy(() => import('@/pages/customer/analysis')),
   '/customer/privacy-auth': lazy(() => import('@/pages/customer/privacy-auth')),
   '/general-config/agreement': lazy(() => import('@/pages/general-config/agreement')),
+  '/general-config/subscription-terms': lazy(() => import('@/pages/general-config/subscription-terms')),
   '/general-config/announcement': lazy(() => import('@/pages/general-config/announcement')),
 };
 
