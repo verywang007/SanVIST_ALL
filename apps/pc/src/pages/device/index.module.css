@@ -106,3 +106,266 @@
     margin-left: 0;
   }
 }
+
+.detailToolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px 16px;
+}
+.detailToolbar > button {
+  padding-inline: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+.deviceCount {
+  display: inline-block;
+  padding: 5px 9px;
+  border-radius: 4px;
+  background: var(--color-bg-soft);
+}
+.detailCard {
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.detailCard :global(.ant-tabs-nav) {
+  padding-inline: 26px;
+  margin-bottom: 0;
+}
+.detailCard .summary {
+  gap: 0;
+  padding: 10px 16px;
+  color: var(--color-text2);
+}
+.summary img {
+  width: 70px;
+  height: 70px;
+  object-fit: contain;
+  background: var(--color-bg-soft);
+}
+.summary > div {
+  padding-inline: 20px;
+  border-right: 1px solid var(--color-line);
+}
+.summary > div:last-of-type {
+  border-right: 0;
+}
+.summary h3 {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: var(--color-text);
+}
+.online::before,
+.offline::before {
+  content: '•';
+  color: var(--color-success);
+  margin-right: 4px;
+}
+.offline::before {
+  color: var(--color-text3);
+}
+.online + .online {
+  margin-left: 10px;
+}
+
+.detailPage {
+  min-width: 0;
+  padding: 0 16px 16px;
+  background: var(--color-bg-soft);
+}
+.detailPage .detailToolbar {
+  padding-inline: 0;
+}
+.detailCard :global(.ant-tabs-tab-active .ant-tabs-tab-btn) {
+  color: var(--color-text);
+  font-weight: 600;
+}
+.detailCard :global(.ant-tabs-ink-bar) {
+  background: var(--color-text);
+}
+.summary .stopAction {
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+  background: var(--color-primary-bg);
+}
+
+.detailCard.telemetryCard {
+  background: transparent;
+}
+.telemetryCard .summary,
+.telemetryCard :global(.ant-tabs-nav) {
+  background: #fff;
+}
+.telemetryCard :global(.ant-tabs-nav) {
+  border-radius: 0 0 12px 12px;
+}
+
+.recordPane {
+  padding: 16px;
+}
+.recordFilters,
+.recordActions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.recordFilters > :global(.ant-select) {
+  min-width: 150px;
+}
+.recordFilters > :global(.ant-input-affix-wrapper) {
+  width: 180px;
+}
+.recordActions {
+  justify-content: flex-end;
+}
+.recordPane :global(.ant-table-placeholder) :global(.ant-table-cell) {
+  height: 265px;
+}
+
+.tracks {
+  margin-inline-start: auto;
+}
+.historyMap {
+  position: relative;
+}
+.historyMap > div:first-child:not([style]) {
+  min-height: 520px;
+}
+.noTrack {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  padding: 8px 12px;
+  background: #fff;
+  border-radius: 6px;
+}
+.reportChart {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-line);
+  border-radius: 8px;
+  padding: 16px;
+}
+.reportChart h3 {
+  margin-top: 0;
+}
+.maintenanceSummary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.maintenanceSummary > div {
+  padding: 16px;
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-line);
+  border-radius: 8px;
+}
+.maintenanceSummary h3 {
+  margin-top: 0;
+}
+.chart text {
+  fill: var(--color-text3);
+  font-size: 10px;
+}
+
+.listPage {
+  min-width: 0;
+  background: #fff;
+  padding: 0 16px 16px;
+}
+.listToolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 16px 0 48px;
+}
+.listToolbar .search {
+  width: 334px;
+}
+.listToolbar .select {
+  width: 174px;
+  min-width: 140px;
+}
+.listToolbar .actions {
+  gap: 8px;
+}
+.deviceTable :global(.ant-table-thead > tr > th) {
+  background: var(--color-bg-soft);
+  color: var(--color-text);
+  padding: 14px 8px;
+  white-space: nowrap;
+}
+.deviceTable :global(.ant-table-tbody > tr > td) {
+  padding: 10px 8px;
+  height: 80px;
+  color: var(--color-text2);
+}
+.deviceTable :global(.ant-btn-link) {
+  height: auto;
+  padding: 0;
+}
+.deviceTable :global(.ant-pagination) {
+  margin-block: 16px 0;
+}
+.deviceCell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.deviceCell img {
+  width: 54px;
+  height: 54px;
+  object-fit: contain;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+.deviceCell > div {
+  min-width: 0;
+}
+.deviceCell > div > span {
+  display: block;
+}
+.deviceCell :global(.ant-btn-link) {
+  white-space: normal;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.stopBadge {
+  color: var(--color-danger);
+  padding: 2px 4px;
+  background: color-mix(in srgb, var(--color-danger) 10%, white);
+}
+.statusOnline::before,
+.statusOffline::before,
+.statusIdle::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 8px;
+  background: var(--color-success);
+}
+.statusOffline::before {
+  background: var(--color-text3);
+}
+.statusIdle::before {
+  background: var(--color-warning);
+}
+.organizationIcon {
+  margin-left: 5px;
+  color: var(--color-warning);
+}
+@media (max-width: 1300px) {
+  .listToolbar {
+    padding-bottom: 24px;
+  }
+  .listToolbar .actions {
+    flex-wrap: wrap;
+  }
+}

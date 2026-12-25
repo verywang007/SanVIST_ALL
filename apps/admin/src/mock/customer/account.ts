@@ -1,3 +1,4 @@
+import { divisionMappingSeed } from '@/mock/general-config/division-mapping';
 import { profileCountries } from '@/mock/privacy-workflows/profiles';
 import { accountIdentity } from '@/mock/privacy-workflows/profiles';
 import type { Account, CountryNode } from '@/services/customer/account';
@@ -1273,8 +1274,22 @@ const accountSeedSamples: Account[] = [
   },
 ];
 
+export const boundDeviceTypes = [
+  '伸缩臂叉车',
+  '供液撬',
+  '保障装备',
+  '全液压打桩机',
+  '全路面起重机',
+  '养护车',
+];
+
 export const accountSeed: Account[] = accountSeedSamples.map((row, i) => {
-  return { ...row, ...accountIdentity(i) };
+  return {
+    ...row,
+    ...accountIdentity(i),
+    boundDeviceTypes: [boundDeviceTypes[i % boundDeviceTypes.length]],
+    divisionId: divisionMappingSeed.divisions[i % divisionMappingSeed.divisions.length].id,
+  };
 });
 
 // 将统一档案所用国家并入现有大区 / 国区树，列表与查询条件保持一致。

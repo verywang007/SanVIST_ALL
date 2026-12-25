@@ -1,0 +1,18 @@
+[
+  {"id": "PG001", "name": "挖掘机", "division": "挖掘机械事业部"},
+  {"id": "PG002", "name": "轮式装载机", "division": "挖掘机械事业部"},
+  {"id": "PG003", "name": "汽车起重机", "division": "起重机械事业部"},
+  {"id": "PG004", "name": "混凝土泵车", "division": "泵送事业部"},
+  {"id": "PG005", "name": "履带起重机", "division": "起重机械事业部"},
+  {"id": "PG006", "name": "塔式起重机", "division": "起重机械事业部"},
+  {"id": "PG007", "name": "混凝土搅拌车", "division": "泵送事业部"},
+  {"id": "PG008", "name": "湿喷机", "division": "泵送事业部"},
+  {"id": "PG009", "name": "压路机", "division": "路面机械事业部"},
+  {"id": "PG010", "name": "摊铺机", "division": "路面机械事业部"},
+  {"id": "PG011", "name": "旋挖钻机", "division": "桩工机械事业部"},
+  {"id": "PG012", "name": "连续墙抓斗", "division": "桩工机械事业部"},
+  {"id": "PG013", "name": "矿用自卸车", "division": "矿山装备事业部"},
+  {"id": "PG014", "name": "矿用挖掘机", "division": "矿山装备事业部"},
+  {"id": "PG015", "name": "高空作业平台", "division": "高空机械事业部"},
+  {"id": "PG016", "name": "电动牵引车", "division": "重卡事业部"}
+]

@@ -1,0 +1,169 @@
+.page {
+  padding: 12px 16px 16px 0;
+  background: var(--color-bg-soft);
+}
+.summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.card {
+  padding: 16px;
+  min-height: 138px;
+  background: #fff;
+  border-radius: 12px;
+}
+.card header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 39px;
+}
+.card h3 {
+  font-size: 16px;
+  margin: 0;
+}
+.card header > span {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 12px;
+  color: #fff;
+  font-size: 18px;
+}
+.blue {
+  background: linear-gradient(145deg, #79d0ff, #288fec);
+}
+.purple {
+  background: linear-gradient(145deg, #ceb0ff, #a16bee);
+}
+.orange {
+  background: linear-gradient(145deg, #ff925c, #f13d16);
+}
+.card :global(.ant-tag) {
+  margin: 2px 0 0;
+  font-size: 10px;
+  line-height: 14px;
+  border-radius: 2px;
+}
+.body {
+  padding: 12px 0 0 46px;
+  color: var(--color-text2);
+}
+.body strong {
+  display: block;
+  font-size: 24px;
+  color: var(--color-text);
+}
+.body small {
+  font-size: 12px;
+}
+.caption {
+  color: var(--color-text3);
+}
+.missing {
+  margin: 9px 0 0;
+  font-size: 12px;
+}
+.missing :global(.anticon) {
+  color: var(--color-text4);
+  margin-right: 5px;
+}
+.tableCard {
+  background: #fff;
+  padding: 16px;
+  border-radius: 4px;
+}
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.toolbar > :global(.ant-picker) {
+  width: 266px;
+}
+.toolbar > :global(.ant-select) {
+  width: 183px;
+}
+.actions {
+  margin-left: auto;
+}
+.tableCard :global(.ant-table-thead > tr > th) {
+  background: var(--color-bg-soft);
+}
+.tableCard :global(.ant-pagination) {
+  margin-bottom: 0;
+}
+.empty {
+  min-height: 120px;
+  color: var(--color-text3);
+}
+.illustration {
+  position: relative;
+  margin: 0 auto 10px;
+  width: 264px;
+  max-width: 100%;
+  height: 98px;
+  overflow: hidden;
+}
+.illustration::before {
+  content: '';
+  position: absolute;
+  inset: 48px 0 -38px;
+  border-radius: 50%;
+  background: linear-gradient(var(--color-primary-bg), transparent 58%);
+}
+.illustration i {
+  position: absolute;
+  bottom: 25px;
+  left: 50%;
+  width: 52px;
+  height: 44px;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    var(--color-primary-bg),
+    color-mix(in srgb, var(--color-primary) 25%, white)
+  );
+  clip-path: polygon(8% 0, 92% 0, 100% 23%, 100% 100%, 0 100%, 0 23%);
+}
+.illustration i::after {
+  content: '';
+  position: absolute;
+  left: 30%;
+  top: 35%;
+  width: 40%;
+  height: 3px;
+  background: color-mix(in srgb, var(--color-primary) 30%, white);
+}
+.illustration b {
+  position: absolute;
+  left: calc(50% - 17px);
+  bottom: 59px;
+  width: 34px;
+  height: 22px;
+  background: var(--color-bg-card);
+  border-radius: 3px 3px 0 0;
+}
+.illustration b::after {
+  content: '';
+  position: absolute;
+  right: -10px;
+  top: -7px;
+  width: 7px;
+  height: 11px;
+  border: solid var(--color-primary-bg);
+  border-width: 0 3px 3px 0;
+  transform: rotate(36deg);
+}
+@media (max-width: 950px) {
+  .summary {
+    grid-template-columns: 1fr;
+  }
+  .actions {
+    margin-left: 0;
+  }
+}

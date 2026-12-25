@@ -1,3 +1,4 @@
+import { sanyBindingCatalog } from '@/mock/device/binding';
 import { readJSON, writeJSON, STORAGE_KEYS } from '@/utils/storage';
 import { initialDevices } from '@/mock/device/devices';
 export interface StopRecord {
@@ -17,11 +18,21 @@ export interface MaintenanceRecord {
   fee: number;
 }
 export interface Device {
+  terminalSn?: string;
+  projectJoinedAt?: string;
+  coordinates?: { latitude: number; longitude: number };
+  group?: string;
+  plate?: string;
+  image?: string;
+  connectionStatus?: string;
   id: string;
   type: string;
   online: boolean;
   running: string;
   updated: string;
+  archiveUpdated?: string;
+  archiveUpdater?: string;
+  boundAt?: string;
   asset: string;
   alias: string;
   ownership: string;
@@ -32,10 +43,16 @@ export interface Device {
   phone: string;
   supplier: string;
   dailyHours: number;
+  tonnage?: number;
   hours: number;
   stops: StopRecord[];
   maintenance: MaintenanceRecord[];
+  maintenanceIntervalHours?: number;
 }
+export function lookupSanyBindingDevice(id: string) {
+  return sanyBindingCatalog.find((record) => record.id === id.trim().toUpperCase());
+}
+
 export function listDevices(): Device[] {
   return readJSON(STORAGE_KEYS.devices, initialDevices);
 }

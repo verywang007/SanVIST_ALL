@@ -44,6 +44,7 @@ interface Props {
   labelWidth?: number;
   /** 由页面持有的表单实例：需要在查询区外读写条件时传入（如统计卡、快捷日期） */
   form?: FormInstance;
+  inlineActions?: boolean;
   onSearch: (values: SearchValues) => void;
   onReset?: () => void;
 }
@@ -97,6 +98,7 @@ export default function SearchForm({
   initialValues,
   labelWidth = 96,
   form: outerForm,
+  inlineActions = false,
   onSearch,
   onReset,
 }: Props) {
@@ -111,14 +113,14 @@ export default function SearchForm({
   return (
     <Form
       form={form}
-      className={styles.form}
+      className={inlineActions ? `${styles.form} ${styles.inline}` : styles.form}
       initialValues={initialValues}
       labelCol={{ flex: `${labelWidth}px` }}
       wrapperCol={{ flex: '1 1 0', style: { minWidth: 0 } }}
       // 取全部值：收起状态下被隐藏的字段条件也要带上
       onFinish={() => onSearch(form.getFieldsValue(true))}
     >
-      <Row gutter={16}>
+      <Row gutter={inlineActions ? [16, 8] : 16} className={inlineActions ? styles.fields : undefined}>
         {visible.map((f) => (
           <Col span={span} key={f.name}>
             <Form.Item name={f.name} label={f.label}>

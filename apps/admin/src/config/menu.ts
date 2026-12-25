@@ -111,6 +111,8 @@ export const MENU: MenuNode[] = [
       leaf('隐私/服务协议管理', '/general-config/agreement'),
       leaf('订阅使用条款管理', '/general-config/subscription-terms'),
       leaf('公告', '/general-config/announcement'),
+      leaf('CRM系统管理配置'),
+      leaf('事业部映射管理', '/general-config/division-mapping'),
     ],
   },
   {

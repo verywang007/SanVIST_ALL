@@ -1,3 +1,4 @@
+import d365ProductGroups from "../../../src/mock/general-config/d365-product-groups.json" with { type: "json" };
 import {Exports} from '../../packages/business/exports.mjs';
 import {DEMO_ACCOUNT} from '../../packages/business/auth.mjs';
 import { scenarios, applyScenario } from "../../packages/scenarios/index.mjs";
@@ -7,6 +8,37 @@ import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
 import { Business, fail } from "../../packages/business/core.mjs";
 const root = new URL("../../", import.meta.url);
+const d365GroupIds = new Set(d365ProductGroups.map(({ id }) => id));
+const d365Divisions = new Set(d365ProductGroups.map(({ division }) => division));
+
+function validateDivisionMappings(value) {
+  if (!Array.isArray(value?.divisions) || !value.assignments ||
+      typeof value.assignments !== "object" || Array.isArray(value.assignments)) {
+    fail("事业部映射数据格式错误");
+  }
+  const ids = new Set();
+  const names = new Set();
+  const mappedSources = new Set();
+  for (const row of value.divisions) {
+    const sources = row?.sourceDivisions;
+    if (typeof row?.id !== "string" || !row.id ||
+        typeof row.name !== "string" || !row.name || row.name !== row.name.trim() ||
+        row.name.length > 80 || !Array.isArray(sources) || !sources.length ||
+        new Set(sources).size !== sources.length || sources.some((name) => !d365Divisions.has(name))) {
+      fail("事业部名称或 D365 事业部无效");
+    }
+    if (ids.has(row.id) || names.has(row.name)) fail("事业部映射重复");
+    ids.add(row.id);
+    names.add(row.name);
+    for (const source of sources) {
+      if (mappedSources.has(source)) fail(`「${source}」已被其他事业部映射`);
+      mappedSources.add(source);
+    }
+  }
+  for (const [groupId, divisionId] of Object.entries(value.assignments)) {
+    if (!d365GroupIds.has(groupId) || !ids.has(divisionId)) fail("D365 产品组或关联事业部无效");
+  }
+}
 const runtime = fileURLToPath(new URL("data/runtime/", root));
 mkdirSync(runtime, { recursive: true });
 const business = new Business(
@@ -148,6 +180,7 @@ function validateLegacy(key, previous, value) {
 }
 function saveValue(tenant, key, value, revision, body, init = false) {
   const actual = keyOf(key);
+  if (key === "admin.general-config.division-mapping") validateDivisionMappings(value);
   if(key==='ms_tenant_management_demo'&&!init){
     const previous=business.read(tenant,actual).value;
     if(previous?.tenant?.ownerId&&value?.tenant?.ownerId&&previous.tenant.ownerId!==value.tenant.ownerId){

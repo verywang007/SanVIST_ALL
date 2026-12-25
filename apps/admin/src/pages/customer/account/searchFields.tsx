@@ -1,6 +1,6 @@
 import { TreeSelect } from 'antd';
 import type { SearchField } from '@/components/SearchForm';
-import type { CountryNode } from '@/services/customer/account';
+import { boundDeviceTypes, getAccountDivisionOptions, type CountryNode } from '@/services/customer/account';
 import { DeviceSwitch } from './components/SearchControls';
 import { AUTH_STATUS, AUTH_TYPE, IDENTITY, LOCK_STATUS } from './constants';
 import { toOptions } from '@/utils/lookup';
@@ -81,6 +81,20 @@ export function buildFields(countries: CountryNode[]): SearchField[] {
       label: '认证类型',
       placeholder: noPlaceholder,
       options: toOptions(AUTH_TYPE),
+    },
+    {
+      type: 'select',
+      name: 'divisionId',
+      label: '事业部',
+      placeholder: '请选择',
+      options: getAccountDivisionOptions(),
+    },
+    {
+      type: 'select',
+      name: 'boundDeviceType',
+      label: '绑定设备类型',
+      placeholder: '请选择',
+      options: boundDeviceTypes.map((value) => ({ label: value, value })),
     },
     {
       type: 'select',

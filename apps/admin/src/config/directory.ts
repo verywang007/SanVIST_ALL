@@ -111,6 +111,11 @@ export const DIRECTORY: Record<string, DirectoryEntry> = {
     roles: ['ops', 'cs'],
     inferred: true,
   },
+  '/general-config/division-mapping': {
+    group: 'tenant',
+    desc: '维护事业部名称与 D365 事业部的映射，并配置 D365 产品组关联的事业部',
+    roles: ['admin'],
+  },
   '/general-config/agreement': {
     group: 'privacy',
     desc: '隐私政策、用户服务协议的多语言版本编辑、发布与生效',

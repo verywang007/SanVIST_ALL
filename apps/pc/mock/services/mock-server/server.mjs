@@ -129,6 +129,17 @@ function validateLegacy(key, previous, value) {
     )
   )
     fail("设备数据格式错误");
+  if (key === "devices") {
+    const previousById = new Map((previous || []).map((row) => [row.id, row]));
+    for (const row of value) {
+      if (!row.archiveUpdated || row.archiveUpdated === previousById.get(row.id)?.archiveUpdated)
+        continue;
+      if (typeof row.supplier !== "string" || !row.supplier.trim())
+        fail("请输入供应方");
+      if (!Number.isFinite(row.dailyHours) || row.dailyHours < 0 || row.dailyHours > 24)
+        fail("请输入 0 至 24 小时");
+    }
+  }
   if (key === "auditEvents") {
     for (const row of value) {
       if (!["待处理", "已处理", "已忽略"].includes(row.status))
@@ -190,7 +201,14 @@ function saveValue(tenant, key, value, revision, body, init = false) {
     const allowed = new Set(
       business.visibleDevices(tenant, a.user, a.role).map((x) => x.id),
     );
-    if (value.some((x) => !allowed.has(x.id))) fail("无此设备数据权限", 403);
+    const existing = new Set((previous.value || []).map((x) => x.id.toUpperCase()));
+    const added = value.filter((x) => !allowed.has(x.id));
+    const ids = value.map((x) => typeof x.id === "string" ? x.id.toUpperCase() : undefined);
+    if (new Set(ids).size !== ids.length) fail("该设备已绑定");
+    if (added.some((x) => typeof x.id !== "string" || !x.id.trim() || existing.has(x.id.toUpperCase())))
+      fail("无此设备数据权限", 403);
+    if (business.visibleDevices(tenant, a.user, a.role, added).length !== added.length)
+      fail("无此设备数据权限", 403);
     value = [
       ...value,
       ...(previous.value || []).filter((x) => !allowed.has(x.id)),

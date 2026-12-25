@@ -1,0 +1,83 @@
+.archive {
+  padding: 16px;
+  background: #fff;
+}
+.updated {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  margin-bottom: 16px;
+  color: var(--color-warning);
+  background: color-mix(in srgb, var(--color-warning) 9%, white);
+}
+.updated :global(.anticon) {
+  font-size: 17px;
+}
+.body {
+  padding: 16px;
+  background: var(--color-bg-soft);
+}
+.body section + section {
+  margin-top: 24px;
+}
+.body h3 {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 16px;
+  margin: 0 0 16px;
+}
+.body h3 button {
+  color: var(--color-primary);
+}
+.fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px 16px;
+  margin: 0;
+}
+.fields dt {
+  color: var(--color-text2);
+  margin-bottom: 8px;
+}
+.fields dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.fields dt :global(.anticon) {
+  margin-left: 3px;
+}
+.connected,
+.bound {
+  color: var(--color-primary);
+}
+.bound {
+  color: var(--color-success);
+}
+.connected::before,
+.bound::before {
+  content: '•';
+  margin-right: 8px;
+}
+.warranty {
+  border-radius: 12px;
+}
+.dialog :global(.ant-modal-body) {
+  max-height: calc(100vh - 220px);
+  overflow-y: auto;
+  padding: 2px;
+}
+.hours {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.hours :global(.ant-input-number) {
+  width: 88%;
+}
+@media (max-width: 900px) {
+  .fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

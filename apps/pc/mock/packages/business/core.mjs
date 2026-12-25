@@ -303,8 +303,7 @@ export class Business {
     });
     this.write(tenant, "messages", m);
   }
-  visibleDevices(tenant, user, role) {
-    const rows = this.read(tenant, "devices", []).value;
+  visibleDevices(tenant, user, role, rows = this.read(tenant, "devices", []).value) {
     if (["reviewer", "owner"].includes(role)) return rows;
     const person = this.read(tenant, "users", []).value.find(
       (x) => x.id === user,

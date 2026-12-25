@@ -1,8 +1,11 @@
 import { persistentRows } from '@/unified/shared';
 import dayjs from 'dayjs';
 import { delay, exact, fuzzy, inRange, paginate } from '@/mock/utils';
-import { accountSeed, countryTree } from '@/mock/customer/account';
+import { accountSeed, boundDeviceTypes, countryTree } from '@/mock/customer/account';
+import { getDivisionMappings } from '@/services/general-config/division-mapping';
 import type { ListFetcher } from '@/types/common';
+
+export { boundDeviceTypes };
 
 /** 已绑定的客户编码 */
 export interface CrmBind {
@@ -23,6 +26,8 @@ export interface Account {
   internationalCallPrefix: string;
   contactPhone: string;
   email: string;
+  boundDeviceTypes?: string[];
+  divisionId?: string;
   regionName: string;
   nationalRegionName: string;
   country: string;
@@ -85,6 +90,8 @@ export interface AccountQuery {
   alias?: string;
   authStatus?: string;
   authType?: string;
+  boundDeviceType?: string;
+  divisionId?: string;
   lockStatus?: string;
   deviceState?: boolean;
   orderByKey?: keyof Account;
@@ -94,6 +101,13 @@ export interface AccountQuery {
 
 const rowsCollection = persistentRows('admin.customer.account.rows', accountSeed.map((r) => ({ ...r, crmBindList: [...r.crmBindList] })));
 const rows: Account[] = rowsCollection.rows;
+// 兼容已保存但尚无事业部字段的本地样本。
+const seedDeviceTypes = new Map(accountSeed.map(({ id, boundDeviceTypes }) => [id, boundDeviceTypes]));
+const seedDivisionIds = new Map(accountSeed.map(({ id, divisionId }) => [id, divisionId]));
+
+export function getAccountDivisionOptions() {
+  return getDivisionMappings().divisions.map(({ id, name }) => ({ value: id, label: name }));
+}
 
 const find = (userId: string) => {
   const row = rows.find((r) => r.userId === userId);
@@ -129,6 +143,9 @@ export const fetchAccountList: ListFetcher<Account, AccountQuery> = async (q) =>
       (fuzzy(r.alias, q.alias) || fuzzy(r.loginName, q.alias)) &&
       exact(String(r.authStatus), q.authStatus) &&
       exact(r.authTypeCode, q.authType) &&
+      (!q.boundDeviceType ||
+        (r.boundDeviceTypes ?? seedDeviceTypes.get(r.id) ?? []).includes(q.boundDeviceType)) &&
+      exact(r.divisionId ?? seedDivisionIds.get(r.id) ?? '', q.divisionId) &&
       (q.lockStatus === 'CANCELLED'
         ? r.lockStatusCode === 'CANCELLED'
         : r.lockStatusCode !== 'CANCELLED' && exact(r.lockStatusCode, q.lockStatus)) &&

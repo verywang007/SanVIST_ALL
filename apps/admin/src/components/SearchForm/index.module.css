@@ -12,3 +12,25 @@
   gap: 8px;
   margin-bottom: 12px;
 }
+
+.inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 8px 16px;
+  margin-bottom: 16px;
+}
+
+.inline .fields {
+  flex: 1 1 640px;
+  min-width: 0;
+}
+
+.inline :global(.ant-form-item),
+.inline .actions {
+  margin-bottom: 0;
+}
+
+.inline .actions {
+  margin-left: auto;
+}
